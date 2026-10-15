@@ -1,7 +1,7 @@
 {
-  "run_id": "72a8307eef73393a7cf3831d88f57cbf659fb4efce303cf9ebefcf0545f5bf83",
-  "engine_version": "0.2.0",
-  "assumption_version": "AR-2026-10-15b",
+  "run_id": "08912ee8094ce81924407a3e3661d0014eb86ed7ae16fdbc470b7a61a1c30402",
+  "engine_version": "0.3.0",
+  "assumption_version": "AR-2026-10-15c",
   "mode": "SYNTHETIC_DEMONSTRATION",
   "case_id": "D-01",
   "banner": "Preliminary decision support. Not facility attribution, regulatory accounting, detailed design or investment approval.",
@@ -603,6 +603,22 @@
         "fuel_value",
         "capex"
       ],
+      "maintenance_scenario": {
+        "status": "scenario",
+        "evidence": "scenario",
+        "q_maintenance_mmscfd": 0.5,
+        "q_captured_mmscfd": 0.0,
+        "q_delivered_mmscfd": 0.0,
+        "controlling_constraint": "spare_destination_headroom",
+        "limits_mmscfd": {
+          "maintenance_capturable": 0.45,
+          "spare_recovery_capacity": 0.36842105263157876,
+          "spare_destination_headroom": 0.0
+        },
+        "incremental_net_musd_per_year": 0.0,
+        "incremental_npv_musd": 0.0,
+        "caveat": "Scenario only: valid if maintenance flaring occurs while the recovery package is available. Not added to routine economics; no extra capex assumed."
+      },
       "emissions": {
         "baseline_tco2_per_year": 58946.68466352252,
         "project_tco2_per_year": 5046.967917386658,
@@ -965,6 +981,22 @@
         }
       ],
       "verification_priorities": [],
+      "maintenance_scenario": {
+        "status": "scenario",
+        "evidence": "scenario",
+        "q_maintenance_mmscfd": 0.5,
+        "q_captured_mmscfd": 0.0,
+        "q_delivered_mmscfd": 0.0,
+        "controlling_constraint": "spare_destination_headroom",
+        "limits_mmscfd": {
+          "maintenance_capturable": 0.45,
+          "spare_recovery_capacity": 1.4210526315789473,
+          "spare_destination_headroom": 0.0
+        },
+        "incremental_net_musd_per_year": 0.0,
+        "incremental_npv_musd": 0.0,
+        "caveat": "Scenario only: valid if maintenance flaring occurs while the recovery package is available. Not added to routine economics; no extra capex assumed."
+      },
       "emissions": {
         "baseline_tco2_per_year": 35368.010798113515,
         "project_tco2_per_year": 3028.1807504319922,

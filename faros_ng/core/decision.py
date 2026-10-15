@@ -16,6 +16,7 @@ from .emissions import emissions_ledger
 from .evidence import combine
 from .flow import flow_balance
 from .gates import classify_duty, safety_gate, verification_gate
+from .maintenance import maintenance_scenario
 from .optimization import allocate
 from .routes import ENABLERS, Reason, RouteStatus, screen_routes
 from .sanitize import validate_case_mode
@@ -185,6 +186,7 @@ def evaluate_case(case: CaseInput, manifest: EvidenceManifest | None = None) -> 
             entry["ranges"] = {k: list(v) for k, v in ranges.items()}
             entry["voi"] = decision_thresholds(p, ranges)
             entry["verification_priorities"] = verification_priorities(entry["voi"])
+            entry["maintenance_scenario"] = maintenance_scenario(p, duty.maintenance)
             entry["emissions"] = emissions_ledger(p, econ["npv_musd"], econ["bridge"]["recovery_power_mwh"])
             b = econ["bridge"]
             unit_value = ((b["gross_value_musd"] - b["recovery_power_cost_musd"]) / b["q_captured_mmscfd"]

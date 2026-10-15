@@ -1,4 +1,4 @@
-"""Sentinel-5P TROPOMI CH4 and ERA5 wind via Google Earth Engine (regional context only).
+"""Sentinel-5P TROPOMI CH4 via Google Earth Engine (regional context only). Wind: see era5_gee.
 
 The 1.1 km GEE grid is a processing grid; the native footprint is about 7 x 5.5 km.
 Coverage is reported, never interpolated, and nothing here touches attribution.
@@ -11,11 +11,11 @@ import json
 from pathlib import Path
 
 from ...countries.ng.aoi import NIGER_DELTA_BBOX
+from . import era5_gee
 
 PROJECT = "loyal-glass25125"
 CH4 = "COPERNICUS/S5P/OFFL/L3_CH4"
 BAND = "CH4_column_volume_mixing_ratio_dry_air"
-ERA5 = "ECMWF/ERA5/HOURLY"
 SCALE = 1113.2
 SNAPSHOT = Path(__file__).resolve().parents[1] / "snapshots" / "tropomi_coverage_snapshot.json"
 LINEAGE_GROUP = "TROPOMI"
@@ -42,10 +42,8 @@ def coverage_summary(start: str, end: str) -> dict:
     pct = col.mean().reduceRegion(ee.Reducer.percentile([10, 50, 90]), aoi, SCALE * 5, maxPixels=1e9,
                                   bestEffort=True).getInfo()
     out["xch4_ppb_p10_p50_p90"] = [pct.get(f"{BAND}_p{p}") for p in (10, 50, 90)]
-    wind = ee.ImageCollection(ERA5).filterDate(start, end).select(
-        ["u_component_of_wind_10m", "v_component_of_wind_10m"]).mean().reduceRegion(
-        ee.Reducer.mean(), aoi, 25000, bestEffort=True).getInfo()
-    out["era5_mean_u10_v10"] = [wind.get("u_component_of_wind_10m"), wind.get("v_component_of_wind_10m")]
+    w = era5_gee.mean_wind(start, end, ee_module=ee)
+    out["era5_mean_u10_v10"] = [w["u10"], w["v10"]]
     return out
 
 

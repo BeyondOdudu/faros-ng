@@ -48,6 +48,38 @@ Missing is never zero, and unknown gates return `not_calculated`.
 `attribution_version, flare_site_id, candidate_asset, candidate_operator, field_type, method, distance_km, rank,
 evidence (inferred), note`. Indicative only.
 
+## Asset candidates (`countries/ng/asset_candidates.csv`) and alternatives
+
+`asset, operator, field_type, flare_site_id, lat, lon, source, evidence (inferred)`: one point per labelled World
+Bank flare site. Per site, `candidates()` returns `asset, operator, distance_km, distance_order,
+nearest_labelled_site, matches_source_label, attribution_version (geodesic-neighbour-k3-v2), evidence, note`, with
+the site itself excluded. `distance_order` is distance only, never likelihood.
+
+## Site context (`ng_site_context.csv`)
+
+`flare_site_id, lat, lon, location, etopo1_elevation_m, asset_context_inferred (onshore | shallow_water |
+deepwater | unknown), label_depth_conflict, context_evidence (inferred), context_source`.
+
+## Verification priority (per site, public mode)
+
+`archetype, break_even_mmscfd, rate_mmscfd (annual volume / 365, derived), required_routine_fraction,
+priority (high | medium | low | not_assessed), reason, evidence (assumed, or scenario after an edit)`. Never an
+economic result.
+
+## Reporting reconciliation
+
+Upload columns: `unit_id, year, reported_flare_volume_mm3, evidence, linked_flare_site_ids` (semicolon-separated
+`wb2026:` IDs). Output adds `satellite_mm3, satellite_status (complete | partial | not_observed |
+not_detected_during_valid_observation), ratio_reported_to_satellite, status, action, independent_lineages`.
+Statuses: `consistent_within_tolerance, reported_below_satellite, reported_above_satellite,
+satellite_not_detected, not_reported, none_reported_none_detected`.
+
+## Maintenance scenario (per admitted route)
+
+`status (scenario | not_applicable | not_calculated), q_maintenance_mmscfd, q_captured_mmscfd, q_delivered_mmscfd,
+controlling_constraint (maintenance_capturable | spare_recovery_capacity | spare_destination_headroom),
+incremental_net_musd_per_year, incremental_npv_musd, caveat`.
+
 ## Route statuses and reason codes
 
 Statuses: `screening_feasible`, `conditional`, `requires_verification`, `rejected`, `not_applicable`.

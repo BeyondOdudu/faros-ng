@@ -241,6 +241,21 @@ for tab, (rid, e) in zip(tabs, res["per_route"].items()):
                 st.caption(f"n = {mc['n']}, seed {mc['seed']}, correlations {mc['correlations']}. "
                            + mc["note"] + " P90 = low, P10 = high (petroleum convention).")
 
+        ms = e.get("maintenance_scenario") or {}
+        st.markdown("**Maintenance flaring: separate scenario** (not added to the routine economics above)")
+        if ms.get("status") != "scenario":
+            st.caption(f"{ms.get('status', 'not_calculated')}: {ms.get('reason', '')}")
+        else:
+            mc1, mc2, mc3 = st.columns(3)
+            mc1.metric("Maintenance flow", f"{ms['q_maintenance_mmscfd']:.2f} MMscfd")
+            mc2.metric("Recoverable with spare room", f"{ms['q_captured_mmscfd']:.2f} MMscfd")
+            mc3.metric("Incremental NPV (MUSD)", f"{ms['incremental_npv_musd']:.2f}")
+            lim = ms["limits_mmscfd"]
+            st.caption(f"Limited by **{ms['controlling_constraint'].replace('_', ' ')}** (capturable "
+                       f"{lim['maintenance_capturable']:.2f}, spare recovery capacity "
+                       f"{lim['spare_recovery_capacity']:.2f}, spare destination headroom "
+                       f"{lim['spare_destination_headroom']:.2f} MMscfd). {ms['caveat']}")
+
         em = e["emissions"]
         st.markdown("**Emissions ledger** (illustrative CO₂-only)")
         st.dataframe(pd.DataFrame([

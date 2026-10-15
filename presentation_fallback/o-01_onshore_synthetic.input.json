@@ -275,14 +275,14 @@
         "source_id": null,
         "note": null
       },
-      "benefit_basis": "gas sold to an existing power plant (energy basis)",
+      "benefit_basis": "gas sold to an existing power plant at the regulated domestic base price (energy basis)",
       "fuel_value_usd_per_mmbtu": {
-        "value": 3.0,
+        "value": 2.18,
         "unit": "USD/MMBtu",
-        "evidence": "scenario",
+        "evidence": "retrieved",
         "missing": null,
         "source_id": null,
-        "note": null
+        "note": "NMDPRA 2026 Domestic Base Price, effective 2026-04-01"
       }
     },
     {

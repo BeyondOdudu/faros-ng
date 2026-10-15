@@ -1,0 +1,419 @@
+asset,operator,field_type,flare_site_id,lat,lon,source,evidence
+Abana East,Moni Pulo,OIL,wb2026:s_3688,4.57719,8.42248,wb2026 source label of a neighbouring flare site,inferred
+Abiteye,NEPL,OIL,wb2026:s_3775,5.67359,5.27482,wb2026 source label of a neighbouring flare site,inferred
+Abo,Eni,OIL,wb2026:s_3926,5.70896,4.48136,wb2026 source label of a neighbouring flare site,inferred
+Adanga (Conc),NNPC Limited,OIL,wb2026:s_3962,4.31755,8.36609,wb2026 source label of a neighbouring flare site,inferred
+Adibawa,Renaissance Africa Energy ,OIL,wb2026:s_3687,5.1978,6.49068,wb2026 source label of a neighbouring flare site,inferred
+Afam Umuosi,NEPL,OIL,wb2026:s_3662,4.842,7.2542,wb2026 source label of a neighbouring flare site,inferred
+Afia,TotalEnergies,OIL,wb2026:s_3707,3.95586,7.75787,wb2026 source label of a neighbouring flare site,inferred
+Afiesere,Shoreline Natural Resources,OIL,wb2026:s_3803,5.54911,6.01307,wb2026 source label of a neighbouring flare site,inferred
+Afremo,Renaissance Africa Energy ,OIL,wb2026:s_4087b,5.49111,5.20032,wb2026 source label of a neighbouring flare site,inferred
+Agbada,Heirs Energies,OIL,wb2026:s_3792,4.93077,7.01603,wb2026 source label of a neighbouring flare site,inferred
+Agbada,Heirs Energies,OIL,wb2026:s_3806,4.93375,6.97632,wb2026 source label of a neighbouring flare site,inferred
+Agbami-Ekoli (OML 127),Chevron,OIL,wb2026:s_3957,3.46596,5.56154,wb2026 source label of a neighbouring flare site,inferred
+Agbara,NEPL,OIL,wb2026:s_3898,3.94079,6.39738,wb2026 source label of a neighbouring flare site,inferred
+Agu,Sterling Global,OIL,wb2026:s_3909,5.50463,6.83188,wb2026 source label of a neighbouring flare site,inferred
+Ahia,Renaissance Africa Energy ,OIL,wb2026:s_3884,5.19327,6.76198,wb2026 source label of a neighbouring flare site,inferred
+Ahia,Renaissance Africa Energy ,OIL,wb2026:s_4053,5.27332,6.75882,wb2026 source label of a neighbouring flare site,inferred
+Ahia,Renaissance Africa Energy ,OIL,wb2026:s_4202,5.26731,6.77592,wb2026 source label of a neighbouring flare site,inferred
+Ajapa,Brittania-U Nigeria,OIL,wb2026:s_3758,5.33126,5.20895,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_3677b,4.54067,6.98175,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_3760,4.52793,6.93332,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_3827,4.54698,6.94885,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_3965,4.5291,6.9576,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_4024,4.49097,7.0793,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_4078,4.5329,7.06069,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_4089,4.45795,7.02996,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_4090,4.47691,7.03208,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_4154,4.49198,6.96001,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_4159a,4.53065,7.03052,wb2026 source label of a neighbouring flare site,inferred
+Akaso,NNPC Limited,OIL,wb2026:s_4159b,4.53411,7.02179,wb2026 source label of a neighbouring flare site,inferred
+Akpo (Gas),TotalEnergies,GAS,wb2026:s_3842b,3.14407,6.81704,wb2026 source label of a neighbouring flare site,inferred
+Akpo (PSC),South Atlantic Petroleum,GAS,wb2026:s_3842a,3.14242,6.82344,wb2026 source label of a neighbouring flare site,inferred
+Akri,Oando Oil,OIL,wb2026:s_3946,5.63505,6.66951,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:m_61,4.65387,7.05958,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_3654,4.64615,7.07602,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_3674,4.69202,7.21598,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_3683,4.66261,7.07371,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_3690,4.69252,7.20707,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_3779,4.64177,7.05328,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_3848,4.62562,7.02397,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_3981,4.69345,7.01575,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_3982,4.64036,7.07942,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_4044,4.62874,7.04697,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_4052,4.71557,6.90229,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_4057,4.69236,7.22931,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_4070,4.66586,7.05412,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_4086,4.61894,7.01224,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_4168,4.64752,7.02051,wb2026 source label of a neighbouring flare site,inferred
+Alakiri,NNPC Limited,OIL,wb2026:s_4234,4.6993,6.97939,wb2026 source label of a neighbouring flare site,inferred
+Amenam-Kpono,TotalEnergies,OIL,wb2026:s_3678,4.136,7.51589,wb2026 source label of a neighbouring flare site,inferred
+Amenam-Kpono,TotalEnergies,OIL,wb2026:s_3907,4.10698,7.62474,wb2026 source label of a neighbouring flare site,inferred
+Amenam-Kpono,TotalEnergies,OIL,wb2026:s_4114,4.13851,7.5086,wb2026 source label of a neighbouring flare site,inferred
+Amukpe,SEPLAT Energy,OIL,wb2026:s_3621,5.8581,5.68532,wb2026 source label of a neighbouring flare site,inferred
+Amukpe,SEPLAT Energy,OIL,wb2026:s_3664,5.8645,5.69215,wb2026 source label of a neighbouring flare site,inferred
+Anieze,Sterling Global,OIL,wb2026:s_3844,5.78934,6.57476,wb2026 source label of a neighbouring flare site,inferred
+Anieze,Sterling Global,OIL,wb2026:s_3870,5.8039,6.56078,wb2026 source label of a neighbouring flare site,inferred
+Anieze,Sterling Global,OIL,wb2026:s_3888,5.77213,6.62706,wb2026 source label of a neighbouring flare site,inferred
+Anyala,FIRST E&P,OIL,wb2026:s_3977,3.93615,5.87066,wb2026 source label of a neighbouring flare site,inferred
+Asabo,ExxonMobil,OIL,wb2026:s_3935,4.10608,7.79967,wb2026 source label of a neighbouring flare site,inferred
+Awoba (OML 24),Newcross EP,OIL,wb2026:s_3984,4.53023,6.81854,wb2026 source label of a neighbouring flare site,inferred
+Awoba (OML 24),Newcross EP,OIL,wb2026:s_4147a,4.49524,6.83944,wb2026 source label of a neighbouring flare site,inferred
+Azuzuama,Oando Oil,OIL,wb2026:s_4101,4.70572,5.97338,wb2026 source label of a neighbouring flare site,inferred
+Azuzuama,Oando Oil,OIL,wb2026:s_4190,4.70668,5.95544,wb2026 source label of a neighbouring flare site,inferred
+Azuzuama,Oando Oil,OIL,wb2026:s_4215,4.67926,5.96044,wb2026 source label of a neighbouring flare site,inferred
+Azuzuama,Oando Oil,OIL,wb2026:s_4224,4.72234,5.97039,wb2026 source label of a neighbouring flare site,inferred
+Batan,NEPL,OIL,wb2026:s_3732,5.53538,5.53759,wb2026 source label of a neighbouring flare site,inferred
+Batan,NEPL,OIL,wb2026:s_4220,5.54093,5.59588,wb2026 source label of a neighbouring flare site,inferred
+Belema,Renaissance Africa Energy ,OIL,wb2026:s_3915,4.40141,6.64638,wb2026 source label of a neighbouring flare site,inferred
+Bella,ConOil,OIL,wb2026:s_3658,5.97414,4.84398,wb2026 source label of a neighbouring flare site,inferred
+Benin River,NEPL,OIL,wb2026:s_3814,5.86069,5.13307,wb2026 source label of a neighbouring flare site,inferred
+Benisede,Renaissance Africa Energy ,OIL,wb2026:s_3832,5.00177,5.68637,wb2026 source label of a neighbouring flare site,inferred
+Benisede,Renaissance Africa Energy ,OIL,wb2026:s_38324,5.02343,5.71091,wb2026 source label of a neighbouring flare site,inferred
+Bonga,Shell,OIL,wb2026:s_3861,4.55499,4.61575,wb2026 source label of a neighbouring flare site,inferred
+Bonny,NEPL,OIL,wb2026:s_3730,4.46926,7.1963,wb2026 source label of a neighbouring flare site,inferred
+Bonny,NEPL,OIL,wb2026:s_3942,4.4354,7.23557,wb2026 source label of a neighbouring flare site,inferred
+Bonny,NEPL,OIL,wb2026:s_4231,4.44415,7.2563,wb2026 source label of a neighbouring flare site,inferred
+Bonny North,NEPL,OIL,wb2026:s_4076,4.5288,7.14058,wb2026 source label of a neighbouring flare site,inferred
+Cawthorne Channel,NNPC Limited,OIL,wb2026:s_3639,4.55782,6.98841,wb2026 source label of a neighbouring flare site,inferred
+Cawthorne Channel,NNPC Limited,OIL,wb2026:s_3677a,4.55933,6.97488,wb2026 source label of a neighbouring flare site,inferred
+Cawthorne Channel,NNPC Limited,OIL,wb2026:s_38322,4.58105,7.03459,wb2026 source label of a neighbouring flare site,inferred
+Cawthorne Channel,NNPC Limited,OIL,wb2026:s_3849,4.54419,7.06001,wb2026 source label of a neighbouring flare site,inferred
+Cawthorne Channel,NNPC Limited,OIL,wb2026:s_3943a,4.55249,7.0452,wb2026 source label of a neighbouring flare site,inferred
+Cawthorne Channel,NNPC Limited,OIL,wb2026:s_3943b,4.54934,7.03439,wb2026 source label of a neighbouring flare site,inferred
+Cawthorne Channel,NNPC Limited,OIL,wb2026:s_3961,4.55698,7.00336,wb2026 source label of a neighbouring flare site,inferred
+Cawthorne Channel,NNPC Limited,OIL,wb2026:s_4026,4.5888,6.96598,wb2026 source label of a neighbouring flare site,inferred
+Cawthorne Channel,NNPC Limited,OIL,wb2026:s_4181,4.58557,7.00405,wb2026 source label of a neighbouring flare site,inferred
+Clough Creek,Oando Oil,OIL,wb2026:s_3865,4.85157,5.692,wb2026 source label of a neighbouring flare site,inferred
+Delta,NEPL,OIL,wb2026:s_4017,5.68607,5.05293,wb2026 source label of a neighbouring flare site,inferred
+Delta South,NEPL,OIL,wb2026:s_3823,5.60075,5.10897,wb2026 source label of a neighbouring flare site,inferred
+Dibi,NEPL,OIL,wb2026:s_3954,5.8173,5.20095,wb2026 source label of a neighbouring flare site,inferred
+Diebu Creek,Renaissance Africa Energy ,OIL,wb2026:s_3936,4.66188,6.07722,wb2026 source label of a neighbouring flare site,inferred
+EA,Renaissance Africa Energy ,OIL,wb2026:s_3903,4.80314,5.31192,wb2026 source label of a neighbouring flare site,inferred
+Ebendo,Energia,OIL,wb2026:s_3928,5.68535,6.35944,wb2026 source label of a neighbouring flare site,inferred
+Ebok,Oriental Energy,OIL,wb2026:s_3634,4.10113,8.17186,wb2026 source label of a neighbouring flare site,inferred
+Ebok,Oriental Energy,OIL,wb2026:s_4033,4.1086,8.16652,wb2026 source label of a neighbouring flare site,inferred
+Ebughu (Conc),NNPC Limited,OIL,wb2026:s_3866,4.27215,8.33777,wb2026 source label of a neighbouring flare site,inferred
+Ebughu (Conc),NNPC Limited,OIL,wb2026:s_4008,4.24503,8.32281,wb2026 source label of a neighbouring flare site,inferred
+Edikan,TotalEnergies,OIL,wb2026:s_3808,4.03549,7.68608,wb2026 source label of a neighbouring flare site,inferred
+Edop,ExxonMobil,OIL,wb2026:s_3938,4.14674,7.97224,wb2026 source label of a neighbouring flare site,inferred
+Efe,Newcross Petroleum,OIL,wb2026:s_38316,5.80831,5.96767,wb2026 source label of a neighbouring flare site,inferred
+Egbaoma,Platform Petroleum,OIL,wb2026:m_65,5.88237,6.21793,wb2026 source label of a neighbouring flare site,inferred
+Egbema,NEPL,OIL,wb2026:s_3615,5.54576,6.7645,wb2026 source label of a neighbouring flare site,inferred
+Egbema,NEPL,OIL,wb2026:s_4100,5.55101,6.77457,wb2026 source label of a neighbouring flare site,inferred
+Egbema,NEPL,OIL,wb2026:s_4113a,5.53456,6.77669,wb2026 source label of a neighbouring flare site,inferred
+Egbema,NEPL,OIL,wb2026:s_4113b,5.52079,6.78282,wb2026 source label of a neighbouring flare site,inferred
+Egbema,NEPL,OIL,wb2026:s_4172,5.57593,6.76414,wb2026 source label of a neighbouring flare site,inferred
+Egbema West,NEPL,OIL,wb2026:s_3973a,5.54533,6.68284,wb2026 source label of a neighbouring flare site,inferred
+Egbema West,NEPL,OIL,wb2026:s_3973b,5.53846,6.66937,wb2026 source label of a neighbouring flare site,inferred
+Egbema West,NEPL,OIL,wb2026:s_3973c,5.53931,6.68439,wb2026 source label of a neighbouring flare site,inferred
+Egbema West,NEPL,OIL,wb2026:s_4041a,5.52205,6.67444,wb2026 source label of a neighbouring flare site,inferred
+Egbema West,NEPL,OIL,wb2026:s_4041b,5.53062,6.67491,wb2026 source label of a neighbouring flare site,inferred
+Egbema West,NEPL,OIL,wb2026:s_4158a,5.52391,6.70896,wb2026 source label of a neighbouring flare site,inferred
+Egbema West,NEPL,OIL,wb2026:s_4158b,5.53244,6.699,wb2026 source label of a neighbouring flare site,inferred
+Egbema West,NEPL,OIL,wb2026:s_4233,5.53602,6.71868,wb2026 source label of a neighbouring flare site,inferred
+Egina (PSC),South Atlantic Petroleum,OIL,wb2026:s_4093,3.05319,6.69819,wb2026 source label of a neighbouring flare site,inferred
+Egwa,NEPL,OIL,wb2026:s_3665,5.59368,5.42662,wb2026 source label of a neighbouring flare site,inferred
+Egwa,NEPL,OIL,wb2026:s_3783,5.60055,5.45463,wb2026 source label of a neighbouring flare site,inferred
+Egwa,NEPL,OIL,wb2026:s_38309,5.55677,5.48917,wb2026 source label of a neighbouring flare site,inferred
+Egwa,NEPL,OIL,wb2026:s_3831,5.60384,5.42713,wb2026 source label of a neighbouring flare site,inferred
+Egwa,NEPL,OIL,wb2026:s_3960,5.60878,5.41586,wb2026 source label of a neighbouring flare site,inferred
+Egwa,NEPL,OIL,wb2026:s_4016,5.57633,5.42705,wb2026 source label of a neighbouring flare site,inferred
+Egwa,NEPL,OIL,wb2026:s_4110,5.62817,5.45466,wb2026 source label of a neighbouring flare site,inferred
+Ekulama,Newcross EP,OIL,wb2026:s_3834,4.54986,6.66546,wb2026 source label of a neighbouring flare site,inferred
+Ekulama,Newcross EP,OIL,wb2026:s_3847,4.56057,6.71034,wb2026 source label of a neighbouring flare site,inferred
+Enwhe,Renaissance Africa Energy ,OIL,wb2026:s_3876,4.96366,6.49712,wb2026 source label of a neighbouring flare site,inferred
+Enwhe,Renaissance Africa Energy ,OIL,wb2026:s_4067,4.95671,6.49894,wb2026 source label of a neighbouring flare site,inferred
+Enwhe,Renaissance Africa Energy ,OIL,wb2026:s_4117,4.97076,6.62226,wb2026 source label of a neighbouring flare site,inferred
+Eremor,Excel E&P,OIL,wb2026:s_3769,4.93824,5.60703,wb2026 source label of a neighbouring flare site,inferred
+Erha,ExxonMobil,OIL,wb2026:s_3950,5.35928,4.34237,wb2026 source label of a neighbouring flare site,inferred
+Eriemu,Shoreline Natural Resources,OIL,wb2026:s_3845,5.5226,6.05862,wb2026 source label of a neighbouring flare site,inferred
+Escravos Beach,Renaissance Africa Energy ,OIL,wb2026:s_3606,5.56442,5.22012,wb2026 source label of a neighbouring flare site,inferred
+Escravos Beach,Renaissance Africa Energy ,OIL,wb2026:s_3672,5.50631,5.18751,wb2026 source label of a neighbouring flare site,inferred
+Escravos Beach,Renaissance Africa Energy ,OIL,wb2026:s_3696,5.57502,5.21926,wb2026 source label of a neighbouring flare site,inferred
+Escravos Beach,Renaissance Africa Energy ,OIL,wb2026:s_3773,5.4971,5.19337,wb2026 source label of a neighbouring flare site,inferred
+Escravos Beach,Renaissance Africa Energy ,OIL,wb2026:s_3850,5.53654,5.19467,wb2026 source label of a neighbouring flare site,inferred
+Escravos Beach,Renaissance Africa Energy ,OIL,wb2026:s_3998a,5.58169,5.22379,wb2026 source label of a neighbouring flare site,inferred
+Escravos Beach,Renaissance Africa Energy ,OIL,wb2026:s_4020,5.51475,5.1826,wb2026 source label of a neighbouring flare site,inferred
+Etim,ExxonMobil,OIL,wb2026:s_4201,4.15729,8.04457,wb2026 source label of a neighbouring flare site,inferred
+Evwreni,Shoreline Natural Resources,OIL,wb2026:s_3613,5.37607,6.03973,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3610,5.41031,5.3184,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3622,5.36097,5.32471,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3624,5.41471,5.32274,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3666,5.33733,5.35249,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3671,5.43181,5.26786,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3691,5.42978,5.3817,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3772,5.37678,5.30784,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3777,5.41408,5.36403,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3919,5.47163,5.21139,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3979,5.34549,5.36718,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_3985,5.42762,5.33861,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_4037,5.41323,5.39178,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_4087a,5.48382,5.21085,wb2026 source label of a neighbouring flare site,inferred
+Forcados Yokri,Renaissance Africa Energy ,OIL,wb2026:s_4105,5.4083,5.39854,wb2026 source label of a neighbouring flare site,inferred
+Funiwa,NEPL,OIL,wb2026:s_3879,4.32696,5.82161,wb2026 source label of a neighbouring flare site,inferred
+Gbaran,Renaissance Africa Energy ,GAS,wb2026:s_3966,4.94139,6.43168,wb2026 source label of a neighbouring flare site,inferred
+Gbaran,Renaissance Africa Energy ,GAS,wb2026:s_4038,5.02015,6.29382,wb2026 source label of a neighbouring flare site,inferred
+Gbaran/Ubie Gas Plant,Renaissance Africa Energy ,OIL,wb2026:s_3635,5.0187,6.30014,wb2026 source label of a neighbouring flare site,inferred
+Gbaran/Ubie Gas Plant,Renaissance Africa Energy ,OIL,wb2026:s_3747,5.02567,6.35855,wb2026 source label of a neighbouring flare site,inferred
+Gbetiokun (OML 40),NEPL,OIL,wb2026:s_3969,5.92482,5.31571,wb2026 source label of a neighbouring flare site,inferred
+Gilli Gilli,Dubri Oil,OIL,wb2026:s_3735,6.15393,5.34244,wb2026 source label of a neighbouring flare site,inferred
+Gilli Gilli,Dubri Oil,OIL,wb2026:s_4111,6.14994,5.35504,wb2026 source label of a neighbouring flare site,inferred
+Ibewa,TotalEnergies,GAS,wb2026:s_3768,4.92729,6.8528,wb2026 source label of a neighbouring flare site,inferred
+Ibewa,TotalEnergies,GAS,wb2026:s_4023,4.92703,6.8598,wb2026 source label of a neighbouring flare site,inferred
+Ibewa,TotalEnergies,GAS,wb2026:s_4170a,4.92825,6.8352,wb2026 source label of a neighbouring flare site,inferred
+Ibewa,TotalEnergies,GAS,wb2026:s_4170b,4.9349,6.82255,wb2026 source label of a neighbouring flare site,inferred
+Ibewa,TotalEnergies,GAS,wb2026:s_4218,4.92467,6.88578,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_3660,4.66162,6.84666,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_3736,4.64186,6.8397,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_3790,4.67553,6.80936,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_3794,4.63514,6.83654,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_3829,4.65907,6.74485,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_3856,4.6264,6.81513,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_3899,4.61921,6.85379,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_3905,4.66233,6.80765,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_4015,4.68699,6.80133,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_4048,4.6763,6.73601,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_4060,4.66911,6.82263,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_4065,4.68934,6.84905,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_4068,4.70334,6.81163,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_4121,4.73607,6.88352,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_4150,4.68246,6.74611,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_4161,4.7174,6.87404,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_4195a,4.58999,6.84064,wb2026 source label of a neighbouring flare site,inferred
+Idama,SEPLAT Energy,OIL,wb2026:s_4195b,4.59768,6.84222,wb2026 source label of a neighbouring flare site,inferred
+Idoho,ExxonMobil,OIL,wb2026:s_3897,4.36554,7.99806,wb2026 source label of a neighbouring flare site,inferred
+Ime,TotalEnergies,OIL,wb2026:s_3782,3.9543,7.77491,wb2026 source label of a neighbouring flare site,inferred
+Imo River,NEPL,OIL,wb2026:s_3719,4.98095,7.18198,wb2026 source label of a neighbouring flare site,inferred
+Imo River,NEPL,OIL,wb2026:s_3813,4.98825,7.1681,wb2026 source label of a neighbouring flare site,inferred
+Imo River,NEPL,OIL,wb2026:s_3927,4.93075,7.19391,wb2026 source label of a neighbouring flare site,inferred
+Imo River,NEPL,OIL,wb2026:s_4036a,5.00272,7.16943,wb2026 source label of a neighbouring flare site,inferred
+Imo River,NEPL,OIL,wb2026:s_4036b,5.01531,7.17283,wb2026 source label of a neighbouring flare site,inferred
+Imo River,NEPL,OIL,wb2026:s_4075a,4.94083,7.19089,wb2026 source label of a neighbouring flare site,inferred
+Imo River,NEPL,OIL,wb2026:s_4075b,4.95002,7.19662,wb2026 source label of a neighbouring flare site,inferred
+Inda,SEPLAT Energy,OIL,wb2026:s_3774,4.3484,7.11166,wb2026 source label of a neighbouring flare site,inferred
+Irri,Oando Oil,GAS,wb2026:s_38328,5.93062,5.64834,wb2026 source label of a neighbouring flare site,inferred
+Irri,Oando Oil,GAS,wb2026:s_4035,6.12774,6.01519,wb2026 source label of a neighbouring flare site,inferred
+Irri,Oando Oil,GAS,wb2026:s_4137a,5.48221,5.89734,wb2026 source label of a neighbouring flare site,inferred
+Isan West,Chevron,OIL,wb2026:s_3921,5.91436,4.87997,wb2026 source label of a neighbouring flare site,inferred
+Iseni,Renaissance Africa Energy ,GAS,wb2026:s_38315,4.92207,5.93991,wb2026 source label of a neighbouring flare site,inferred
+Iseni,Renaissance Africa Energy ,GAS,wb2026:s_38323,4.94313,5.93575,wb2026 source label of a neighbouring flare site,inferred
+Iseni,Renaissance Africa Energy ,GAS,wb2026:s_4128,5.59043,5.62684,wb2026 source label of a neighbouring flare site,inferred
+Isimiri,NEPL,OIL,wb2026:s_3612,4.86555,7.24644,wb2026 source label of a neighbouring flare site,inferred
+Isimiri,NEPL,OIL,wb2026:s_3626,4.84985,7.25716,wb2026 source label of a neighbouring flare site,inferred
+Isimiri,NEPL,OIL,wb2026:s_3826,4.87009,7.25437,wb2026 source label of a neighbouring flare site,inferred
+Isimiri,NEPL,OIL,wb2026:s_3990,4.87386,7.23269,wb2026 source label of a neighbouring flare site,inferred
+Isoko,NEPL,OIL,wb2026:s_4212,5.51702,6.25081,wb2026 source label of a neighbouring flare site,inferred
+Isoko South,Oando Oil,OIL,wb2026:s_3649,5.4885,6.24423,wb2026 source label of a neighbouring flare site,inferred
+Izombe (Conc),NNPC Limited,OIL,wb2026:s_3916,5.61969,6.81477,wb2026 source label of a neighbouring flare site,inferred
+Jatumi,ConOil,OIL,wb2026:s_4122,5.74871,5.53897,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3602,5.66126,5.35178,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3608,5.65268,5.35526,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3609,5.66905,5.36142,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3617,5.66955,5.34855,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3648,5.64621,5.35989,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3657,5.72255,5.42225,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3776a,5.67712,5.36384,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3776b,5.67222,5.3817,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3791,5.67985,5.41709,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_38310,5.66075,5.39172,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3843a,5.68847,5.37718,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_3843b,5.69229,5.36961,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_4019,5.68685,5.34256,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_4025,5.7141,5.41257,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_4051a,5.6377,5.369,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_4051b,5.6442,5.3839,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_4054a,5.69779,5.42309,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_4054b,5.70473,5.42597,wb2026 source label of a neighbouring flare site,inferred
+Jones Creek,NEPL,OIL,wb2026:s_4059,5.68904,5.40969,wb2026 source label of a neighbouring flare site,inferred
+Kokori,Shoreline Natural Resources,OIL,wb2026:s_3805,5.65215,6.06938,wb2026 source label of a neighbouring flare site,inferred
+Kolo Creek,Renaissance Africa Energy ,OIL,wb2026:s_3787,4.88598,6.37203,wb2026 source label of a neighbouring flare site,inferred
+Kwale,Oando Oil,OIL,wb2026:s_3914,5.65995,6.51656,wb2026 source label of a neighbouring flare site,inferred
+M'Bede,Oando Oil,OIL,wb2026:s_3951,5.45971,6.69502,wb2026 source label of a neighbouring flare site,inferred
+M'Bede,Oando Oil,OIL,wb2026:s_4077,5.45626,6.76243,wb2026 source label of a neighbouring flare site,inferred
+M'Bede,Oando Oil,OIL,wb2026:s_4144a,5.49889,6.71466,wb2026 source label of a neighbouring flare site,inferred
+M'Bede,Oando Oil,OIL,wb2026:s_4144b,5.50427,6.71981,wb2026 source label of a neighbouring flare site,inferred
+M'Bede,Oando Oil,OIL,wb2026:s_4182,5.48979,6.75534,wb2026 source label of a neighbouring flare site,inferred
+M'Bede,Oando Oil,OIL,wb2026:s_4184,5.5033,6.69944,wb2026 source label of a neighbouring flare site,inferred
+Makaraba,NEPL,OIL,wb2026:s_38311,5.74731,5.46452,wb2026 source label of a neighbouring flare site,inferred
+Makaraba,NEPL,OIL,wb2026:s_3877,5.78427,5.42837,wb2026 source label of a neighbouring flare site,inferred
+Makaraba,NEPL,OIL,wb2026:s_4001,5.73039,5.428,wb2026 source label of a neighbouring flare site,inferred
+Malu,Chevron,OIL,wb2026:s_4003,5.82834,4.79662,wb2026 source label of a neighbouring flare site,inferred
+Meji,Chevron,OIL,wb2026:s_3656,5.43657,5.14048,wb2026 source label of a neighbouring flare site,inferred
+Meji,Chevron,OIL,wb2026:s_3809,5.43683,5.14665,wb2026 source label of a neighbouring flare site,inferred
+Meren,Chevron,OIL,wb2026:s_3820,5.77526,4.89001,wb2026 source label of a neighbouring flare site,inferred
+Meren,Chevron,OIL,wb2026:s_3864,5.72732,4.83122,wb2026 source label of a neighbouring flare site,inferred
+Meren,Chevron,OIL,wb2026:s_3901,5.75892,4.92343,wb2026 source label of a neighbouring flare site,inferred
+Mini Nta,Renaissance Africa Energy ,OIL,wb2026:s_3700,5.01419,6.70043,wb2026 source label of a neighbouring flare site,inferred
+Mini Nta,Renaissance Africa Energy ,OIL,wb2026:s_3871,5.00302,6.69623,wb2026 source label of a neighbouring flare site,inferred
+Mini Nta,Renaissance Africa Energy ,OIL,wb2026:s_4009a,5.03291,6.70188,wb2026 source label of a neighbouring flare site,inferred
+Mini Nta,Renaissance Africa Energy ,OIL,wb2026:s_4009b,5.04343,6.70311,wb2026 source label of a neighbouring flare site,inferred
+Mini Nta,Renaissance Africa Energy ,OIL,wb2026:s_4083,5.05311,6.70395,wb2026 source label of a neighbouring flare site,inferred
+Mini Nta,Renaissance Africa Energy ,OIL,wb2026:s_4119,5.07608,6.73357,wb2026 source label of a neighbouring flare site,inferred
+NLNG,Nigeria LNG,LNG,wb2026:m_62,4.42038,7.16177,wb2026 source label of a neighbouring flare site,inferred
+NLNG,Nigeria LNG,LNG,wb2026:s_3643,4.42513,7.15296,wb2026 source label of a neighbouring flare site,inferred
+NLNG,Nigeria LNG,LNG,wb2026:s_3731,4.42888,7.17076,wb2026 source label of a neighbouring flare site,inferred
+NLNG,Nigeria LNG,LNG,wb2026:s_3766,4.41419,7.1401,wb2026 source label of a neighbouring flare site,inferred
+Nembe Creek,Aiteo Eastern E&P Company,OIL,wb2026:s_3754,4.45211,6.28337,wb2026 source label of a neighbouring flare site,inferred
+Nembe Creek,Aiteo Eastern E&P Company,OIL,wb2026:s_3799,4.43363,6.32462,wb2026 source label of a neighbouring flare site,inferred
+Nembe Creek,Aiteo Eastern E&P Company,OIL,wb2026:s_3846,4.45343,6.32553,wb2026 source label of a neighbouring flare site,inferred
+Nembe Creek,Aiteo Eastern E&P Company,OIL,wb2026:s_3862,4.44167,6.36141,wb2026 source label of a neighbouring flare site,inferred
+Nkali,Heirs Energies,OIL,wb2026:s_3922,4.98259,7.11762,wb2026 source label of a neighbouring flare site,inferred
+North Apoi,NEPL,OIL,wb2026:s_3804,4.36738,5.79111,wb2026 source label of a neighbouring flare site,inferred
+Nun River,Renaissance Africa Energy ,OIL,wb2026:s_3894,4.80112,6.08989,wb2026 source label of a neighbouring flare site,inferred
+Nun River,Renaissance Africa Energy ,OIL,wb2026:s_4112,4.75293,6.02954,wb2026 source label of a neighbouring flare site,inferred
+Obagi,TotalEnergies,OIL,wb2026:s_3629,5.2479,6.66075,wb2026 source label of a neighbouring flare site,inferred
+Obagi,TotalEnergies,OIL,wb2026:s_3749,5.23764,6.6275,wb2026 source label of a neighbouring flare site,inferred
+Obagi,TotalEnergies,OIL,wb2026:s_3963,5.25093,6.59973,wb2026 source label of a neighbouring flare site,inferred
+Obama,Oando Oil,OIL,wb2026:s_3882,4.62925,6.26359,wb2026 source label of a neighbouring flare site,inferred
+Obele,Renaissance Africa Energy ,OIL,wb2026:s_3759,5.00731,6.81133,wb2026 source label of a neighbouring flare site,inferred
+Obele,Renaissance Africa Energy ,OIL,wb2026:s_4223,4.95486,6.74663,wb2026 source label of a neighbouring flare site,inferred
+Oben,SEPLAT Energy,OIL,wb2026:s_3948,6.01396,5.86558,wb2026 source label of a neighbouring flare site,inferred
+Obi Ayima,Pan Ocean Oil,OIL,wb2026:s_38320,10.14092,7.18873,wb2026 source label of a neighbouring flare site,inferred
+Obi Ayima,Pan Ocean Oil,OIL,wb2026:s_3891,6.04263,6.27619,wb2026 source label of a neighbouring flare site,inferred
+Obiafu-Obrikom,Oando Oil,OIL,wb2026:s_3971,5.3868,6.65725,wb2026 source label of a neighbouring flare site,inferred
+Obiafu-Obrikom,Oando Oil,OIL,wb2026:s_4205,5.42618,6.59443,wb2026 source label of a neighbouring flare site,inferred
+Obigbo North (OML 17),Heirs Energies,OIL,wb2026:s_3788,4.89291,7.11997,wb2026 source label of a neighbouring flare site,inferred
+Obigbo North (OML 17),Heirs Energies,OIL,wb2026:s_4056,4.9251,7.17662,wb2026 source label of a neighbouring flare site,inferred
+Obigbo North (OML 17),Heirs Energies,OIL,wb2026:s_4160,4.91467,7.1782,wb2026 source label of a neighbouring flare site,inferred
+Odeama Creek,Aiteo Eastern E&P Company,OIL,wb2026:s_3859,4.42064,6.51727,wb2026 source label of a neighbouring flare site,inferred
+Odidi,NEPL,OIL,wb2026:s_3941,5.52475,5.46801,wb2026 source label of a neighbouring flare site,inferred
+Odudu,TotalEnergies,OIL,wb2026:s_3705,3.97903,7.75771,wb2026 source label of a neighbouring flare site,inferred
+Ofon,TotalEnergies,OIL,wb2026:s_3868,4.12834,8.09599,wb2026 source label of a neighbouring flare site,inferred
+Ogbainbiri,Oando Oil,OIL,wb2026:s_3874,4.81433,5.96184,wb2026 source label of a neighbouring flare site,inferred
+Ogbainbiri,Oando Oil,OIL,wb2026:s_4186,4.7854,5.98016,wb2026 source label of a neighbouring flare site,inferred
+Ogbele,Aradel Holdings,OIL,wb2026:s_3697,4.90112,6.71498,wb2026 source label of a neighbouring flare site,inferred
+Ogbele,Aradel Holdings,OIL,wb2026:s_3734,4.96833,6.63943,wb2026 source label of a neighbouring flare site,inferred
+Ogbele,Aradel Holdings,OIL,wb2026:s_3860,4.9816,6.68347,wb2026 source label of a neighbouring flare site,inferred
+Ogbele,Aradel Holdings,OIL,wb2026:s_3889,4.9653,6.64954,wb2026 source label of a neighbouring flare site,inferred
+Ogbele,Aradel Holdings,OIL,wb2026:s_4107b,4.97508,6.66972,wb2026 source label of a neighbouring flare site,inferred
+Ogbele,Aradel Holdings,OIL,wb2026:s_4204,5.00041,6.66716,wb2026 source label of a neighbouring flare site,inferred
+Ogbotobo,Renaissance Africa Energy ,OIL,wb2026:s_3753,4.99351,5.55484,wb2026 source label of a neighbouring flare site,inferred
+Ogbotobo,Renaissance Africa Energy ,OIL,wb2026:s_4088,5.03001,5.56822,wb2026 source label of a neighbouring flare site,inferred
+Ogharefe,NEPL,OIL,wb2026:s_3625,6.03776,5.71805,wb2026 source label of a neighbouring flare site,inferred
+Ogharefe,NEPL,OIL,wb2026:s_3636,6.04462,5.71487,wb2026 source label of a neighbouring flare site,inferred
+Ogini,NEPL,OIL,wb2026:s_3880,5.56898,6.30497,wb2026 source label of a neighbouring flare site,inferred
+Oguali,Sterling Global,OIL,wb2026:s_3816,5.30542,6.84029,wb2026 source label of a neighbouring flare site,inferred
+Oguali,Sterling Global,OIL,wb2026:s_38317,5.34167,6.86688,wb2026 source label of a neighbouring flare site,inferred
+Oguali,Sterling Global,OIL,wb2026:s_4091,5.32536,6.83401,wb2026 source label of a neighbouring flare site,inferred
+Oguta,Renaissance Africa Energy ,OIL,wb2026:s_3872,5.66187,6.70612,wb2026 source label of a neighbouring flare site,inferred
+Okan,Chevron,OIL,wb2026:s_3675,5.57546,5.05819,wb2026 source label of a neighbouring flare site,inferred
+Okan,Chevron,OIL,wb2026:s_3712,5.53767,5.09185,wb2026 source label of a neighbouring flare site,inferred
+Okan,Chevron,OIL,wb2026:s_3857,5.59785,4.989,wb2026 source label of a neighbouring flare site,inferred
+Okan,Chevron,OIL,wb2026:s_3913,5.55998,5.0725,wb2026 source label of a neighbouring flare site,inferred
+Okono,NEPL,OIL,wb2026:s_3992,3.98995,7.29022,wb2026 source label of a neighbouring flare site,inferred
+Okoro,Amni International,OIL,wb2026:s_3708,4.40425,7.82841,wb2026 source label of a neighbouring flare site,inferred
+Okwori (Conc),NNPC Limited,OIL,wb2026:s_3883,3.85501,6.98046,wb2026 source label of a neighbouring flare site,inferred
+Okwuibome,Sterling Global,OIL,wb2026:s_4149,5.72471,6.51834,wb2026 source label of a neighbouring flare site,inferred
+Olomoro-Oleh,Shoreline Natural Resources,OIL,wb2026:s_3812,5.45977,6.17974,wb2026 source label of a neighbouring flare site,inferred
+Omerelu,Aradel Holdings,OIL,wb2026:s_3953,5.15178,6.86197,wb2026 source label of a neighbouring flare site,inferred
+Opolo,Chevron,OIL,wb2026:s_3887,5.73864,4.72571,wb2026 source label of a neighbouring flare site,inferred
+Opuama,NEPL,OIL,wb2026:s_3939,5.95164,5.05056,wb2026 source label of a neighbouring flare site,inferred
+Opuekeba,NEPL,OIL,wb2026:s_3944,5.91629,5.01597,wb2026 source label of a neighbouring flare site,inferred
+Opukushi,Renaissance Africa Energy ,OIL,wb2026:s_3851,4.9133,5.77311,wb2026 source label of a neighbouring flare site,inferred
+Oredo,NEPL,OIL,wb2026:s_3978,6.06288,5.58653,wb2026 source label of a neighbouring flare site,inferred
+Oron West (Conc),NNPC Limited,OIL,wb2026:s_3841,4.35422,8.24546,wb2026 source label of a neighbouring flare site,inferred
+Oroni,Shoreline Natural Resources,OIL,wb2026:s_3720,5.3566,6.1441,wb2026 source label of a neighbouring flare site,inferred
+Oshi,Oando Oil,OIL,wb2026:s_3739,5.10009,6.50664,wb2026 source label of a neighbouring flare site,inferred
+Oshi,Oando Oil,OIL,wb2026:s_4050,5.08975,6.52646,wb2026 source label of a neighbouring flare site,inferred
+Oshi,Oando Oil,OIL,wb2026:s_4133,5.11101,6.50244,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_38312,4.2309,7.83741,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_3964,4.67859,7.2366,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_3975,4.6551,7.21309,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_3987,4.30511,7.65995,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_4055,4.45855,7.05263,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_4071,4.6616,7.19917,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_4085,4.65091,7.23596,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_4102,4.48587,7.08889,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_4162,4.67792,7.18719,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_4167,4.59838,7.11113,wb2026 source label of a neighbouring flare site,inferred
+Oso,ExxonMobil,GAS,wb2026:s_4183,4.70017,7.11711,wb2026 source label of a neighbouring flare site,inferred
+Otakikpo,Lekoil Nigeria,OIL,wb2026:s_3988,4.46011,7.46833,wb2026 source label of a neighbouring flare site,inferred
+Otumara,Renaissance Africa Energy ,OIL,wb2026:s_3726,5.6512,5.19209,wb2026 source label of a neighbouring flare site,inferred
+Otumara,Renaissance Africa Energy ,OIL,wb2026:s_3751,5.63032,5.15664,wb2026 source label of a neighbouring flare site,inferred
+Otumara,Renaissance Africa Energy ,OIL,wb2026:s_3835,5.65555,5.14725,wb2026 source label of a neighbouring flare site,inferred
+Otumara,Renaissance Africa Energy ,OIL,wb2026:s_4136,5.68407,5.16953,wb2026 source label of a neighbouring flare site,inferred
+Otumara,Renaissance Africa Energy ,OIL,wb2026:s_4177,5.67538,5.15232,wb2026 source label of a neighbouring flare site,inferred
+Otumara,Renaissance Africa Energy ,OIL,wb2026:s_4194a,5.65119,5.12358,wb2026 source label of a neighbouring flare site,inferred
+Otumara,Renaissance Africa Energy ,OIL,wb2026:s_4194b,5.6706,5.11718,wb2026 source label of a neighbouring flare site,inferred
+Otuo,ConOil,OIL,wb2026:s_3923,4.3387,5.92547,wb2026 source label of a neighbouring flare site,inferred
+Oweh,Shoreline Natural Resources,OIL,wb2026:s_3767,5.49009,6.13561,wb2026 source label of a neighbouring flare site,inferred
+Oyo,General Hydrocarbons,OIL,wb2026:s_3947a,5.38691,4.58989,wb2026 source label of a neighbouring flare site,inferred
+Oyo,General Hydrocarbons,OIL,wb2026:s_3947b,5.38801,4.58229,wb2026 source label of a neighbouring flare site,inferred
+Oza,Millenium Oil and Gas,OIL,wb2026:s_4046,4.93576,7.28349,wb2026 source label of a neighbouring flare site,inferred
+Oziengbe South,Sahara Energy,OIL,wb2026:s_3885,6.06571,5.43746,wb2026 source label of a neighbouring flare site,inferred
+Parabe,Chevron,OIL,wb2026:s_3997,5.88161,4.83396,wb2026 source label of a neighbouring flare site,inferred
+Robertkiri,SEPLAT Energy,OIL,wb2026:s_3934,4.52692,6.63213,wb2026 source label of a neighbouring flare site,inferred
+Saghara,Renaissance Africa Energy ,OIL,wb2026:s_3780,5.62452,5.17244,wb2026 source label of a neighbouring flare site,inferred
+Saghara,Renaissance Africa Energy ,OIL,wb2026:s_3959,5.63561,5.20608,wb2026 source label of a neighbouring flare site,inferred
+Saghara,Renaissance Africa Energy ,OIL,wb2026:s_3986,5.61519,5.20178,wb2026 source label of a neighbouring flare site,inferred
+Saghara,Renaissance Africa Energy ,OIL,wb2026:s_3998b,5.58959,5.22245,wb2026 source label of a neighbouring flare site,inferred
+Santa Barbara,Aiteo Eastern E&P Company,OIL,wb2026:s_3801,4.54027,6.50331,wb2026 source label of a neighbouring flare site,inferred
+Sapele,SEPLAT Energy,OIL,wb2026:s_3925,5.90096,5.58274,wb2026 source label of a neighbouring flare site,inferred
+Soku,Renaissance Africa Energy,GAS,wb2026:s_3716,4.64895,6.63256,wb2026 source label of a neighbouring flare site,inferred
+Soku,Renaissance Africa Energy,GAS,wb2026:s_3895,4.6561,6.61511,wb2026 source label of a neighbouring flare site,inferred
+Sonam,Chevron,GAS,wb2026:s_3680,5.43831,5.37492,wb2026 source label of a neighbouring flare site,inferred
+Sonam,Chevron,GAS,wb2026:s_3689,5.42139,5.35608,wb2026 source label of a neighbouring flare site,inferred
+Sonam,Chevron,GAS,wb2026:s_4069,5.45584,5.37725,wb2026 source label of a neighbouring flare site,inferred
+Stubb Creek,Savannah Energy,OIL,wb2026:s_3836,4.58221,8.19048,wb2026 source label of a neighbouring flare site,inferred
+Tapa,Chevron,OIL,wb2026:s_3956,5.71774,5.00437,wb2026 source label of a neighbouring flare site,inferred
+Tebidaba,Oando Oil,OIL,wb2026:s_3631,4.55654,5.92119,wb2026 source label of a neighbouring flare site,inferred
+Tebidaba,Oando Oil,OIL,wb2026:s_4148,4.55867,5.91615,wb2026 source label of a neighbouring flare site,inferred
+Tebidaba,Oando Oil,OIL,wb2026:s_4209,4.52834,5.9282,wb2026 source label of a neighbouring flare site,inferred
+Tubu,Amni International,OIL,wb2026:s_3906,4.34998,7.31197,wb2026 source label of a neighbouring flare site,inferred
+Tunu,Renaissance Africa Energy ,GAS,wb2026:s_3949,4.87987,5.61539,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_3676,4.95967,6.77358,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_38319,4.83728,6.67076,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_3833,4.55487,6.90056,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_38332,4.8604,6.70493,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_3955,4.58825,6.94983,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_3989,4.55609,6.92951,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_4081,4.58082,6.92957,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_4107a,4.96679,6.66662,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_4107c,4.97621,6.66167,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_4116,4.57127,6.90373,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_4156a,4.95849,6.78857,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_4156b,4.93895,6.80037,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_4192,4.52108,6.91862,wb2026 source label of a neighbouring flare site,inferred
+Ubeta,TotalEnergies,GAS,wb2026:s_4226,5.14868,6.58026,wb2026 source label of a neighbouring flare site,inferred
+Ubie,Renaissance Africa Energy ,OIL,wb2026:s_3830,5.11293,6.55671,wb2026 source label of a neighbouring flare site,inferred
+Ubie,Renaissance Africa Energy ,OIL,wb2026:s_4058a,5.09629,6.56585,wb2026 source label of a neighbouring flare site,inferred
+Ubie,Renaissance Africa Energy ,OIL,wb2026:s_4058b,5.0867,6.56263,wb2026 source label of a neighbouring flare site,inferred
+Ubie,Renaissance Africa Energy ,OIL,wb2026:s_4139,5.06842,6.57595,wb2026 source label of a neighbouring flare site,inferred
+Ubima,All Grace Energy,OIL,wb2026:s_3807,5.14419,6.92035,wb2026 source label of a neighbouring flare site,inferred
+Ubit,ExxonMobil,OIL,wb2026:s_3911,4.2721,8.16601,wb2026 source label of a neighbouring flare site,inferred
+Ughelli East,NEPL,OIL,wb2026:s_3929,5.51635,5.93776,wb2026 source label of a neighbouring flare site,inferred
+Ughelli East,NEPL,OIL,wb2026:s_4137b,5.48809,5.89945,wb2026 source label of a neighbouring flare site,inferred
+Ughelli West,NEPL,OIL,wb2026:s_3784,5.53906,5.89437,wb2026 source label of a neighbouring flare site,inferred
+Umuechem,Heirs Energies,OIL,wb2026:s_3728,5.00827,7.01907,wb2026 source label of a neighbouring flare site,inferred
+Umusadege,Midwestern O&G,OIL,wb2026:s_3627a,5.7146,6.38331,wb2026 source label of a neighbouring flare site,inferred
+Umusadege,Midwestern O&G,OIL,wb2026:s_3627b,5.71427,6.39366,wb2026 source label of a neighbouring flare site,inferred
+Umusadege,Midwestern O&G,OIL,wb2026:s_3852,5.71609,6.42114,wb2026 source label of a neighbouring flare site,inferred
+Umusadege,Midwestern O&G,OIL,wb2026:s_3908,5.7338,6.39482,wb2026 source label of a neighbouring flare site,inferred
+Umuseti,Pillar Oil,OIL,wb2026:m_64a,5.66675,6.39404,wb2026 source label of a neighbouring flare site,inferred
+Umuseti,Pillar Oil,OIL,wb2026:m_64b,5.67896,6.3908,wb2026 source label of a neighbouring flare site,inferred
+Unam,ExxonMobil,OIL,wb2026:s_3967,4.29073,8.16697,wb2026 source label of a neighbouring flare site,inferred
+Upomami,ConOil,OIL,wb2026:s_3717,5.71247,5.57221,wb2026 source label of a neighbouring flare site,inferred
+Upomami,ConOil,OIL,wb2026:s_3881,5.67024,5.57854,wb2026 source label of a neighbouring flare site,inferred
+Upomami,ConOil,OIL,wb2026:s_4062,5.70393,5.54115,wb2026 source label of a neighbouring flare site,inferred
+Uquo,Frontier Oil Ltd,GAS,wb2026:s_3781,4.60624,8.01567,wb2026 source label of a neighbouring flare site,inferred
+Uquo,Frontier Oil Ltd,GAS,wb2026:s_4002,4.64441,8.04696,wb2026 source label of a neighbouring flare site,inferred
+Usan,ExxonMobil,OIL,wb2026:s_3980a,3.57603,7.39414,wb2026 source label of a neighbouring flare site,inferred
+Usan,ExxonMobil,OIL,wb2026:s_3980b,3.57785,7.38798,wb2026 source label of a neighbouring flare site,inferred
+Usari,ExxonMobil,OIL,wb2026:s_3824,4.24305,7.79427,wb2026 source label of a neighbouring flare site,inferred
+Utapate,Sterling Global,OIL,wb2026:s_3991,4.51672,7.75796,wb2026 source label of a neighbouring flare site,inferred
+Utonana,NEPL,OIL,wb2026:s_3618,5.71001,5.33616,wb2026 source label of a neighbouring flare site,inferred
+Utorogu,NEPL,OIL,wb2026:s_3709,5.44932,5.87982,wb2026 source label of a neighbouring flare site,inferred
+Utorogu,NEPL,OIL,wb2026:s_3798,5.43448,5.88433,wb2026 source label of a neighbouring flare site,inferred
+Utorogu,NEPL,OIL,wb2026:s_3920,5.46582,5.90275,wb2026 source label of a neighbouring flare site,inferred
+Uzere West,Shoreline Natural Resources,OIL,wb2026:s_3828,5.32771,6.24179,wb2026 source label of a neighbouring flare site,inferred
+Warri River (OML 42),NEPL,OIL,wb2026:s_3659a,5.55384,5.62876,wb2026 source label of a neighbouring flare site,inferred
+Warri River (OML 42),NEPL,OIL,wb2026:s_3659b,5.54977,5.63654,wb2026 source label of a neighbouring flare site,inferred
+Warri River (OML 42),NEPL,OIL,wb2026:s_3893,5.54842,5.64446,wb2026 source label of a neighbouring flare site,inferred
+Warri River (OML 42),NEPL,OIL,wb2026:s_3970,5.52766,5.67029,wb2026 source label of a neighbouring flare site,inferred
+Warri River (OML 42),NEPL,OIL,wb2026:s_3995,5.55825,5.61645,wb2026 source label of a neighbouring flare site,inferred
+Warri River (OML 42),NEPL,OIL,wb2026:s_4043,5.56094,5.64155,wb2026 source label of a neighbouring flare site,inferred
+Yoho,ExxonMobil,OIL,wb2026:s_3930,4.01752,7.49215,wb2026 source label of a neighbouring flare site,inferred
+Zarama,Renaissance Africa Energy ,GAS,wb2026:s_3740,4.95147,6.43527,wb2026 source label of a neighbouring flare site,inferred
+Zarama,Renaissance Africa Energy ,GAS,wb2026:s_3910,4.80253,6.66491,wb2026 source label of a neighbouring flare site,inferred
+Zarama,Renaissance Africa Energy ,GAS,wb2026:s_3918,4.96356,6.43899,wb2026 source label of a neighbouring flare site,inferred

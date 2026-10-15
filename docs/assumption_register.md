@@ -1,6 +1,6 @@
 # Assumption register
 
-Version `AR-2026-10-15b`. Author: Oduduabasi Uwah. Every value is tagged with an evidence class. A value marked
+Version `AR-2026-10-15c`. Author: Oduduabasi Uwah. Every value is tagged with an evidence class. A value marked
 `assumed` here is an engineering default, not a measurement.
 
 ## Engineering and economic defaults (D-01 synthetic case)
@@ -48,7 +48,7 @@ an edited archetype becomes `scenario` and the edit is logged.
 |---|---|---|---|---|---|---|---|
 | G-01 | DW-FGS: LP FGR + onboard fuel-gas substitution | deepwater | 3.0 / 2.5 | 12.0 | 0.9 | 4.0 | 2.30 MMscfd |
 | G-02 | SW-TIE: LP FGR + tie-in to existing gathering | shallow water | 5.0 / 4.5 | 20.0 | 1.5 | 2.8 | not reached |
-| G-03 | ON-G2P: LP FGR + gas-to-power | onshore | 3.8 / 3.0 | 14.0 | 1.1 | 3.0 | not reached |
+| G-03 | ON-G2P: LP FGR + gas-to-power | onshore | 3.8 / 3.0 | 14.0 | 1.1 | 2.18 (NMDPRA 2026 domestic base price, retrieved) | not reached |
 | G-04 | ON-CNG-S: small skid CNG (diesel displacement) | onshore | 0.6 / 0.5 | 3.5 | 0.35 | 7.0 | 0.41 MMscfd |
 
 Priority rules (P-01): **high** if break-even needs at most 50 % of the site's observed annual-average flaring to
@@ -71,7 +71,7 @@ context is used. This is a value-of-information statement, never an economic res
 | O-01b | FGR capacity (shared constraint) | 3.8 MMscfd | synthetic |
 | O-01c | Capture / conditioning / availability | 0.92 / 0.93 / 0.90 | assumed |
 | O-01d | LHV recovered | 1250 Btu/scf | synthetic |
-| O-01e | Gas-to-power: demand, capex, opex, value | 3.0 MMscfd, 4 MUSD, 0.5 MUSD/yr, 3.0 USD/MMBtu | synthetic / scenario |
+| O-01e | Gas-to-power: demand, capex, opex, value | 3.0 MMscfd, 4 MUSD, 0.5 MUSD/yr, 2.18 USD/MMBtu (NMDPRA 2026 domestic base price) | synthetic / retrieved |
 | O-01f | CNG: demand, capex, opex, value | 1.0 MMscfd, 8 MUSD, 1.0 MUSD/yr, 7.0 USD/MMBtu (diesel displacement) | synthetic / scenario |
 | O-01g | Enabler (LP FGR) capex, opex | 10 MUSD, 0.6 MUSD/yr | synthetic |
 | O-01h | Route outcomes forced for demonstration | pipeline destination unknown; mini-LNG destination unavailable; LPG/NGL compression power insufficient; export tie-in not applicable onshore | synthetic |
@@ -99,3 +99,7 @@ context is used. This is a value-of-information statement, never an economic res
 | D-17 | Reconciliation compares operator-reported annual volumes with the sum of World Bank estimates for the public site IDs the operator links to each reporting unit. A non-detection is never summed as zero | Operator links are the attribution; FAROS never auto-assigns sites to units |
 | D-18 | The synthetic reconciliation demo uses synthetic units and synthetic satellite values, never real public sites | Fabricated reports must never sit next to a real operator's flares |
 | D-19 | Reported-volume uploads accept only de-identified unit IDs, the five template columns, known public site IDs and non-synthetic evidence classes | Confidentiality and mode integrity |
+| D-20 | Attribution alternatives (`geodesic-neighbour-k3-v2`) are the field labels of neighbouring labelled flare sites, each at the geodesic distance of its nearest labelled neighbour, with the site itself excluded. Up to 3 within 25 km are listed by distance and none is selected. 418 labelled sites, 170 labels; the placeholder "*" is treated as unlabelled | Public data only. Field centroids were tried and rejected: a label such as Oso spans 11 flares over about 80 km, so its centroid misleads |
+| D-21 | Maintenance flaring is a separate scenario: only the recovery capacity and destination headroom left after routine flow, no extra capex, evidence `scenario` | Valid only if maintenance events occur while the package runs; never blended into routine economics |
+| D-22 | Gas values live in `countries/ng/prices.py`: dated, sourced references (`retrieved`) are kept apart from FAROS scenario values (`scenario`). Gas-to-power uses the NMDPRA 2026 domestic base price (2.18 USD/MMBtu, effective 2026-04-01, from secondary summaries; confirm against the circular) | One source for every price, and no invented price where a regulated one exists. This moved O-01 gas-to-power from +0.2 to -6.0 MUSD |
+| D-23 | NOSDRA, ERA5 and VNF have their own adapters. NOSDRA reports `not_available` (host did not resolve on 2026-10-15). VNF refuses to load until the licence flag and local files exist, and enforces the licence's weekly public-profile limit | Status visible in the lineage panel; the VNF notice switches on automatically when VNF is in use |

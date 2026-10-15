@@ -5,7 +5,9 @@ Author: Oduduabasi Uwah (FAROS-NG)
 import plotly.express as px
 import streamlit as st
 
+from faros_ng.audit import record
 from faros_ng.core.evidence import OperatingMode
+from faros_ng.core.export import export_screening_csv, export_screening_markdown
 from faros_ng.core.persistence import LOW_COVERAGE, annual_persistence
 from faros_ng.core.priority import NOTE as PRIORITY_NOTE
 from faros_ng.core.priority import evidence_for, portfolio
@@ -116,6 +118,17 @@ st.dataframe(yr.sort_values("value", ascending=False)[cols].rename(columns={"val
                  "routine share needed for break-even", format="%.2f"),
                  "persistence": st.column_config.NumberColumn(format="%.2f"),
                  "coverage": st.column_config.NumberColumn(format="%.2f")})
+export_table = yr.sort_values("value", ascending=False)[cols]
+x1, x2, _ = st.columns([1, 1, 2])
+x1.download_button("Candidates .csv", export_screening_csv(export_table, year, mode.value, window, evidence_for(ov)),
+                   file_name=f"faros_screening_{year}_{mode.value.lower()}.csv", mime="text/csv",
+                   icon=":material/download:", use_container_width=True,
+                   on_click=record, args=("export_screening_csv", mode.value), kwargs={"year": year})
+x2.download_button("Summary .md", export_screening_markdown(export_table, year, mode.value, window, evidence_for(ov),
+                                                            "value"),
+                   file_name=f"faros_screening_{year}_{mode.value.lower()}.md", icon=":material/download:",
+                   use_container_width=True,
+                   on_click=record, args=("export_screening_md", mode.value), kwargs={"year": year})
 
 st.subheader("National trend")
 trend = obs.groupby(["year", "location"], as_index=False)["value"].sum()

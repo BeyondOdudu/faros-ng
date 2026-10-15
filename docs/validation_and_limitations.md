@@ -21,6 +21,17 @@ Author: Oduduabasi Uwah.
   EVPPI ≥ 0.
 * **Operator upload**: unknown keys, synthetic values, names, coordinates and licence numbers are refused. The
   template round-trips and is blocked until filled. Exports carry the banner, mode, run_id and credit.
+* **Verification priority**: archetype break-evens give NPV ≈ 0; the deepwater archetype reproduces D-01's
+  break-even exactly; non-detections and low coverage are `not_assessed`, never low by default; edits turn
+  evidence to `scenario`.
+* **Reconciliation**: every status is tested; a satellite non-detection is never summed as zero; uploads with
+  identifying unit IDs, extra columns, unknown site IDs or synthetic evidence are refused.
+* **Attribution alternatives**: ordered by geodesic distance, capped at 3 within 25 km, never selected; the site
+  itself is excluded so its own label is never self-confirming; placeholder labels removed. Across all 476 sites:
+  304 of 418 labelled sites have their label carried by a nearby flare, all 57 unlabelled sites get alternatives,
+  and 11 sites have no labelled neighbour within 25 km.
+* **Maintenance scenario**: uses only spare capacity and headroom, missing maintenance flow is `not_calculated`,
+  and routine economics are unchanged by it.
 
 ## Known limitations
 
@@ -33,3 +44,7 @@ Author: Oduduabasi Uwah.
 * The land/sea split for coverage reporting uses ETOPO1 elevation, which is approximate in mangrove areas.
 * Economics are screening level (±40-50 %). The stress cases have no assigned probabilities.
 * D-01 is synthetic and is not calibrated to any real facility.
+* Archetype costs are generic assumptions. Shallow-water priority in particular depends on them.
+* Neighbouring labels show which fields' flares sit nearby, not which facility a flare serves.
+* Gas-to-power uses the NMDPRA 2026 domestic base price taken from secondary summaries of the circular.
+* In all demo cases routine flow already fills the destination, so the maintenance scenario adds nothing.

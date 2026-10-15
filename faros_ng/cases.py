@@ -17,6 +17,7 @@ from .core.evidence import EvidenceClass as E
 from .core.evidence import OperatingMode
 from .core.missingness import Missing
 from .core.schemas import Quantity
+from .countries.ng import prices
 
 SYN = E.SYNTHETIC
 
@@ -95,13 +96,13 @@ def d01_synthetic() -> CaseInput:
                        compression_power_sufficient=g(Tri.PASS), space_weight_verified=g(Tri.PASS),
                        demand=q(2.5, "MMscfd"), capex_musd=q(4.0, "MUSD"), opex_musd_per_year=q(0.4, "MUSD/yr"),
                        benefit_basis="released process gas valued at export netback (energy basis)",
-                       fuel_value_usd_per_mmbtu=q(4.0, "USD/MMBtu", E.SCENARIO)),
+                       fuel_value_usd_per_mmbtu=q(prices.value("export_netback_fuel_substitution"), "USD/MMBtu", E.SCENARIO)),
             RouteInput(route=RouteId.EXPORT_TIE_IN,
                        destination_available=g(Tri.PASS), gas_specification_known=g(Tri.UNKNOWN),
                        compression_power_sufficient=g(Tri.PASS), space_weight_verified=g(Tri.PASS),
                        demand=q(1.5, "MMscfd"), capex_musd=q(9.0, "MUSD"), opex_musd_per_year=q(0.6, "MUSD/yr"),
                        benefit_basis="export sales gas netback (energy basis)",
-                       fuel_value_usd_per_mmbtu=q(3.2, "USD/MMBtu", E.SCENARIO)),
+                       fuel_value_usd_per_mmbtu=q(prices.value("export_netback_tie_in"), "USD/MMBtu", E.SCENARIO)),
             RouteInput(route=RouteId.GAS_REINJECTION,
                        destination_available=g(Tri.PASS), gas_specification_known=g(Tri.PASS),
                        compression_power_sufficient=g(Tri.UNKNOWN), space_weight_verified=g(Tri.PASS),
@@ -208,13 +209,19 @@ def o01_onshore_synthetic() -> CaseInput:
             route(RouteId.LP_FLARE_GAS_RECOVERY, P, P, P, P, 3.8, 10.0, 0.6, "enabler: no benefit of its own",
                   NA_VALUE),
             route(RouteId.GAS_TO_POWER, P, P, P, P, 3.0, 4.0, 0.5,
-                  "gas sold to an existing power plant (energy basis)", 3.0),
+                  "gas sold to an existing power plant at the regulated domestic base price (energy basis)",
+                  q(prices.GAS_TO_POWER, "USD/MMBtu", E.RETRIEVED,
+                    note="NMDPRA 2026 Domestic Base Price, effective 2026-04-01")),
             route(RouteId.CNG, P, U, P, P, 1.0, 8.0, 1.0, "CNG displacing diesel for industrial users (energy basis)",
-                  7.0),
-            route(RouteId.PIPELINE, U, P, P, P, 4.0, 12.0, 0.4, "sales gas into a trunk line (energy basis)", 2.8),
-            route(RouteId.MINI_LNG, F, P, P, P, 2.0, 40.0, 2.5, "small-scale LNG to off-grid buyers", 8.0),
-            route(RouteId.LPG_NGL, P, P, F, P, 1.5, 15.0, 1.2, "LPG/NGL liquids value (energy basis)", 9.0),
-            route(RouteId.EXPORT_TIE_IN, P, P, P, P, 2.0, 9.0, 0.6, "deepwater export route", 3.2),
+                  prices.value("cng_diesel_displacement")),
+            route(RouteId.PIPELINE, U, P, P, P, 4.0, 12.0, 0.4, "sales gas into a trunk line (energy basis)",
+                  prices.value("pipeline_sales")),
+            route(RouteId.MINI_LNG, F, P, P, P, 2.0, 40.0, 2.5, "small-scale LNG to off-grid buyers",
+                  prices.value("mini_lng")),
+            route(RouteId.LPG_NGL, P, P, F, P, 1.5, 15.0, 1.2, "LPG/NGL liquids value (energy basis)",
+                  prices.value("lpg_ngl_liquids")),
+            route(RouteId.EXPORT_TIE_IN, P, P, P, P, 2.0, 9.0, 0.6, "deepwater export route",
+                  prices.value("export_netback_tie_in")),
         ],
         stress_low_high=STRESS,
     )

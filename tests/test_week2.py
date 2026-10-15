@@ -167,7 +167,7 @@ def test_onshore_case_routes_and_context_gate():
 
 
 def test_overall_label_reports_best_route():
-    r = evaluate_case(o01_onshore_synthetic())
+    r = evaluate_case(d01_synthetic())
     labels = {e["economics"]["label"] for e in r["per_route"].values()}
-    assert "economic_screen_negative" in labels
-    assert r["economics_label"] != "economic_screen_negative"
+    assert "economic_screen_negative" in labels  # export tie-in
+    assert r["economics_label"] == "economic_screen_positive_but_sensitive"  # fuel-gas route wins

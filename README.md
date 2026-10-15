@@ -86,9 +86,10 @@ Keep the venv outside OneDrive, because sync locks files during installs. The pi
 streamlit_app.py            entry point (st.Page + st.navigation)
 faros_ng/core/              engine, independent of Streamlit: schemas, evidence, missingness, persistence,
                             attribution, gates, flow, routes, economics, emissions, optimization, decision
-faros_ng/data/adapters/     worldbank, (nosdra, tropomi_gee, era5_gee, vnf_deferred)
+faros_ng/data/adapters/     worldbank, tropomi_gee, era5_gee, nosdra (not_available), vnf_deferred (licence-gated)
 faros_ng/data/snapshots/    immutable raw data (gitignored if large) + Nigeria extracts + checksum manifests
-faros_ng/countries/ng/      country pack: AOI, prices, regulations as dated context, asset candidates
+faros_ng/countries/ng/      country pack: AOI, prices (dated references vs scenarios), regulations as dated
+                            context, archetypes, asset candidates (field-label centroids), sanitization deny-list
 faros_ng/pages/             Streamlit pages
 faros_ng/cases.py           D-01 synthetic / public view, D-02 and D-03 failure cases, O-01 onshore,
                             blank operator template

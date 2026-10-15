@@ -6,13 +6,15 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from faros_ng.core.attribution import ATTRIBUTION_VERSION, DEFAULT_MAX_KM, candidates
 from faros_ng.core.confidence import assess_site, independent_lineages, mm3_per_year_to_mmscfd
 from faros_ng.core.persistence import annual_persistence
 from faros_ng.core.priority import NOTE as PRIORITY_NOTE
 from faros_ng.core.priority import archetype_table, evidence_for, site_priority
+from faros_ng.data.adapters import nosdra, vnf_deferred
 from faros_ng.data.adapters.worldbank import complete_site_years
-from faros_ng.ui import (archetype_overrides, footer, header, load_site_context, load_wb_attribution,
-                         load_wb_observations, wb_manifest)
+from faros_ng.ui import (archetype_overrides, footer, header, load_asset_candidates, load_site_context,
+                         load_wb_attribution, load_wb_observations, wb_manifest)
 
 header("Site assessment")
 
@@ -45,9 +47,11 @@ v_status = None if v is not None else (hist.loc[hist["year"] == last, "missing"]
 
 sources = [
     {"source": "World Bank GGFT 2026 site estimate", "lineage_group": "VIIRS", "available": True, "status": "in use"},
-    {"source": "NOSDRA Gas Flare Tracker", "lineage_group": "VIIRS", "available": False, "status": "not_available"},
-    {"source": "VIIRS Nightfire nightly (EOG)", "lineage_group": "VIIRS", "available": False,
-     "status": "deferred (licence pending)"},
+    {"source": "NOSDRA Gas Flare Tracker", "lineage_group": nosdra.LINEAGE_GROUP, "available": False,
+     "status": f"{nosdra.LAST_STATUS} (checked {nosdra.LAST_CHECKED})"},
+    {"source": "VIIRS Nightfire nightly (EOG)", "lineage_group": vnf_deferred.LINEAGE_GROUP,
+     "available": vnf_deferred.in_use(),
+     "status": "in use" if vnf_deferred.in_use() else "deferred (licence pending)"},
     {"source": "Sentinel-5P TROPOMI CH4", "lineage_group": "TROPOMI (context only)", "available": False,
      "status": "regional context; never counts toward attribution"},
     {"source": "Operator records", "lineage_group": "operator", "available": False, "status": "not in public mode"},
@@ -78,11 +82,33 @@ st.dataframe(pd.DataFrame(sources), hide_index=True, use_container_width=True)
 st.caption("World Bank, NOSDRA and VNF all derive from VIIRS: together they count as one confirmation.")
 
 st.subheader("Indicative attribution")
+src_label = lab.get("candidate_asset") if lab is not None and isinstance(lab.get("candidate_asset"), str) else None
 if lab is not None:
-    st.markdown(f"Source label: **{lab.get('candidate_asset') or 'not_available'}** · operator label "
-                f"**{lab.get('candidate_operator') or 'not_available'}** · version `{lab['attribution_version']}` · "
-                f"evidence *inferred*.")
-st.caption("Labels are indicative, versioned separately from observations, and never auto-selected by proximity.")
+    st.markdown(f"Source label: **{src_label or 'not_available'}** · operator label "
+                f"**{lab.get('candidate_operator') if isinstance(lab.get('candidate_operator'), str) else 'not_available'}**"
+                f" · version `{lab['attribution_version']}` · evidence *inferred*.")
+srow = hist.iloc[0]
+alts = candidates(float(srow["lat"]), float(srow["lon"]), load_asset_candidates(sha), source_label=src_label,
+                  exclude_site_id=site)
+st.markdown(f"**Alternatives by distance** (version `{ATTRIBUTION_VERSION}`: labels of neighbouring flare sites within "
+            f"{DEFAULT_MAX_KM:.0f} km, geodesic):")
+ac = load_asset_candidates(sha)
+label_elsewhere = bool(src_label) and ((ac["asset"] == src_label) & (ac["flare_site_id"] != site)).any()
+if alts.empty:
+    st.info(f"No labelled flare lies within {DEFAULT_MAX_KM:.0f} km (not_available). Attribution stays unknown.")
+else:
+    st.dataframe(alts, hide_index=True, use_container_width=True,
+                 column_config={"distance_km": st.column_config.NumberColumn(format="%.1f")})
+if src_label and not label_elsewhere:
+    st.info("No other flare carries this source label, so proximity neither supports nor contradicts it.")
+elif src_label and (alts.empty or not alts["matches_source_label"].any()):
+    st.warning("Nearby flares carry other labels and none nearby carries this one. Treat attribution as "
+               "unresolved.")
+elif src_label and len(alts) > 1:
+    st.caption("Other labels also sit nearby: attribution remains indicative.")
+st.caption("Labels are indicative and versioned separately from observations. Alternatives are listed by distance "
+           "only: proximity is not attribution, and no candidate is ever selected automatically. Only an operator "
+           "confirmation (sanitized review) can resolve attribution.")
 
 st.subheader("Verification priority")
 ov = archetype_overrides()

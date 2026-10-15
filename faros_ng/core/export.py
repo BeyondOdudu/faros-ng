@@ -89,3 +89,44 @@ def export_markdown(case, result: dict) -> str:
         L.append("")
     L += ["---", f"{CREDIT}. {BANNER}"]
     return "\n".join(L)
+
+
+def export_screening_csv(table, year: int, mode: str, window: int, priority_evidence: str) -> str:
+    """Screening candidates as CSV. Header lines start with '#' so the banner travels with the data."""
+    head = [
+        f"# FAROS-NG national screening export: {year}",
+        f"# {BANNER}",
+        f"# Mode: {mode} · persistence window {window} years · priority evidence: {priority_evidence} · "
+        f"exported {date.today().isoformat()}",
+        "# Flare data: World Bank Global Gas Flaring Tracker, 23 June 2026 release (site-level 2012-2025). "
+        "Labels are indicative; proximity is not attribution; priority is not an economic result.",
+        f"# {CREDIT}",
+    ]
+    return "\n".join(head) + "\n" + table.to_csv(index=False)
+
+
+def export_screening_markdown(table, year: int, mode: str, window: int, priority_evidence: str,
+                              volume_col: str) -> str:
+    total = table[volume_col].sum()
+    L = [f"# FAROS-NG national screening summary: {year}", "", f"> **{BANNER}**", "",
+         f"Mode: **{mode}** · persistence window {window} years · exported {date.today().isoformat()}", "",
+         f"- Sites detected: {len(table)} · volume {total / 1000:.2f} bcm (World Bank GGFT 2026, retrieved)",
+         ""]
+    if "priority" in table:
+        L += ["## Verification priority (not an economic result; evidence: " + priority_evidence + ")", "",
+              "| Priority | Sites | Volume (million m³) | Share |", "|---|---|---|---|"]
+        g = table.groupby("priority")[volume_col].agg(["size", "sum"])
+        for lvl in ("high", "medium", "low", "not_assessed"):
+            if lvl in g.index:
+                L.append(f"| {lvl} | {int(g.loc[lvl, 'size'])} | {g.loc[lvl, 'sum']:,.0f} | "
+                         f"{g.loc[lvl, 'sum'] / total:.0%} |")
+        L.append("")
+    L += ["## Ten largest detected sites (ordered by volume only; not a recommendation)", "",
+          "| Site | Location | Volume (million m³) | Persistence | Priority |", "|---|---|---|---|---|"]
+    for r in table.sort_values(volume_col, ascending=False).head(10).itertuples():
+        d = r._asdict()
+        L.append(f"| {d['flare_site_id']} | {d['location']} | {d[volume_col]:,.1f} | "
+                 f"{d.get('persistence', float('nan')):.2f} | {d.get('priority', '-')} |")
+    L += ["", "Labels and operator names are the tracker's indicative source labels; proximity is not attribution.",
+          "", "---", f"{CREDIT}. {BANNER}"]
+    return "\n".join(L)

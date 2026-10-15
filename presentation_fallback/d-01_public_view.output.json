@@ -1,7 +1,7 @@
 {
-  "run_id": "ac559c03e1d604c772c2b23385b8710f13dd8ef574e1740de12a1faae3b69bbb",
-  "engine_version": "0.2.0",
-  "assumption_version": "AR-2026-10-15b",
+  "run_id": "7b48eddc85d5f6e841d5651aee8099c25b3f7d18beee63fc4c209d52630e03e4",
+  "engine_version": "0.3.0",
+  "assumption_version": "AR-2026-10-15c",
   "mode": "PUBLIC_SCREENING",
   "case_id": "D-01",
   "banner": "Preliminary decision support. Not facility attribution, regulatory accounting, detailed design or investment approval.",

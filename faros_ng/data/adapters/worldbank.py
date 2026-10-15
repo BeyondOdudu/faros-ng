@@ -100,7 +100,7 @@ def to_observations(df: pd.DataFrame) -> pd.DataFrame:
 def to_attribution(df: pd.DataFrame) -> pd.DataFrame:
     """Source-label attribution candidates (indicative, versioned separately)."""
     a = df[["id", "Field name", "Operator", "Field type"]].drop_duplicates("id").copy()
-    a = a.replace({"NA": None})
+    a = a.replace({"NA": None, "*": None})  # "*" is a placeholder in the source, not a field name
     return pd.DataFrame({
         "attribution_version": ATTRIBUTION_VERSION,
         "flare_site_id": "wb2026:" + a["id"].astype(str),

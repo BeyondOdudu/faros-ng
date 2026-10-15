@@ -1,4 +1,4 @@
-﻿"""Shared Streamlit chrome: banner, mode selector, footer, data loaders.
+"""Shared Streamlit chrome: banner, mode selector, footer, data loaders.
 
 Author: Oduduabasi Uwah (FAROS-NG)
 """
@@ -12,11 +12,11 @@ import streamlit as st
 
 from .core.evidence import MODE_LABELS, OperatingMode
 from .core.schemas import BANNER, ENGINE_VERSION, SUBTITLE
+from .data.adapters import vnf_deferred
 
 SNAP = Path(__file__).resolve().parent / "data" / "snapshots"
-VNF_NOTICE = ("This product was made utilizing VIIRS Nightfire (VNF) nightly data produced by the Earth "
-              "Observation Group, Payne Institute for Public Policy, Colorado School of Mines.")
-VNF_IN_USE = False  # set True only once licensed VNF data actually feeds a page
+VNF_NOTICE = vnf_deferred.NOTICE
+VNF_IN_USE = vnf_deferred.in_use()  # True only once licensed VNF files actually feed the app
 
 MODE_COLOURS = {
     OperatingMode.PUBLIC_SCREENING: "#1f6f8b",
@@ -118,3 +118,8 @@ def archetype_editor() -> tuple:
         st.session_state.pop("archetype_editor_widget", None)
         st.rerun()
     return ov
+
+
+@st.cache_data(show_spinner=False)
+def load_asset_candidates(manifest_sha: str) -> pd.DataFrame:
+    return pd.read_csv(Path(__file__).resolve().parent / "countries" / "ng" / "asset_candidates.csv")

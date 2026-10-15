@@ -3,7 +3,7 @@
 **Oduduabasi Uwah**
 
 *Draft note in SPE paper format, October 2026. Figures reproduce with `python -m scripts.note_figures`
-(engine 0.2.0, assumption register AR-2026-10-15b).*
+(engine 0.3.0, assumption register AR-2026-10-15c).*
 
 > Preliminary decision support. Not facility attribution, regulatory accounting, detailed design or investment
 > approval.
@@ -88,7 +88,8 @@ even. Monte Carlo (triangular inputs, Gaussian-copula correlations, fixed seed) 
 | Shallow water | 0 | 0 | 61 sites, 1,980 Mm³ |
 
 The deepwater fuel-gas archetype breaks even at 2.30 MMscfd of routine flow and the small onshore CNG skid at 0.41
-MMscfd. The shallow-water tie-in and onshore gas-to-power archetypes do not break even at their assumed costs. All
+MMscfd. The shallow-water tie-in does not break even at its assumed cost, and onshore gas-to-power does not break
+even at the regulated 2026 domestic base price for power (USD 2.18/MMBtu; NMDPRA, reported). All
 shallow-water sites therefore read as low priority, a result driven by assumed package cost rather than flare data
 and flagged as such in the tool.
 
@@ -149,6 +150,10 @@ IGES.
 Lorente, A., Borsdorff, T., Butz, A., et al. 2021. Methane Retrieved from TROPOMI: Improvement of the Data Product
 and Validation of the First 2 Years of Measurements. *Atmospheric Measurement Techniques* **14**: 665-684.
 https://doi.org/10.5194/amt-14-665-2021.
+
+NMDPRA. 2026. Domestic Base Price and Wholesale Pricing Framework for Natural Gas for the Strategic Sectors
+(effective 1 April 2026). Nigerian Midstream and Downstream Petroleum Regulatory Authority. As summarised in
+Mondaq, https://www.mondaq.com/nigeria/oil-gas-electricity/1769114/.
 
 NUPRC. 2026. Directive on Implementing Standardized Templates and Transitioning to Measurement-Based Methane and
 GHG Reporting. Nigerian Upstream Petroleum Regulatory Commission, 11 April 2026.
