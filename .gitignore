@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.streamlit/secrets.toml
+# Raw global World Bank workbook (47 MB): fetched and checksum-verified by scripts/fetch_raw.py.
+# The Nigeria extract, manifest and checksums are committed.
+faros_ng/data/snapshots/raw/worldbank_2026/*.xlsx
+# VNF data may never be committed (licence forbids machine-readable redistribution).
+faros_ng/data/snapshots/raw/vnf/
+*.log
+.claude/

@@ -1,0 +1,10 @@
+[project]
+name = "faros-ng"
+version = "0.1.0"
+description = "FAROS-NG: Flare Analytics and Recovery Opportunity Screening, Nigeria"
+authors = [{ name = "Oduduabasi Uwah" }]
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

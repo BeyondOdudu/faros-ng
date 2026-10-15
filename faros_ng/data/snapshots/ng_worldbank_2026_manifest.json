@@ -1,0 +1,17 @@
+{
+  "raw": {
+    "source_id": "worldbank_ggft_2026",
+    "title": "2012-2025 Flare Volume Estimates by Individual Flare Location",
+    "release": "Global Gas Flaring Tracker, World Bank GFMR, 23 June 2026",
+    "methodology_version": "2026 enhanced methodology (three NOAA VIIRS satellites, revised catalog and calibration)",
+    "url": "https://thedocs.worldbank.org/en/doc/b34e0c054bb3fe3695e70154c28eef3f-0400072026/related/Flare-Volume-Estimates-by-individual-Flare-Location-2012-2025.xlsx",
+    "downloaded": "2026-10-15",
+    "sha256": "8b6052d23c09584d5964d6549026961b5ee8529b9b882edb4073fd6e9bc40354",
+    "lineage_group": "VIIRS",
+    "licence_note": "World Bank GFMR / Payne Institute EOG; cite release, methodology, download date and checksum."
+  },
+  "derived": {
+    "ng_worldbank_2026_observations.csv": "06e7c8a8236b99397d8713ce8425e8d0ac2f1d97a44e0fd9e1afac7acae3ea61",
+    "ng_worldbank_2026_attribution.csv": "16f619cbe45b1b36638d3ac8601609b435a654d331cdce6dca28f619f7ed84b1"
+  }
+}

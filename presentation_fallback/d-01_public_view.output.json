@@ -1,0 +1,190 @@
+{
+  "run_id": "07df8183b963d412cd95e610ae20d6643a1cf5e05582da882151957df7931627",
+  "engine_version": "0.1.0",
+  "assumption_version": "AR-2026-10-15",
+  "mode": "PUBLIC_SCREENING",
+  "case_id": "D-01",
+  "banner": "Preliminary decision support. Not facility attribution, regulatory accounting, detailed design or investment approval.",
+  "safety": {
+    "state": "unknown",
+    "gates": [
+      {
+        "key": "safe_bypass_to_flare_retained",
+        "label": "Safe bypass to flare retained when recovery trips",
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": "operator confirmation required"
+      },
+      {
+        "key": "emergency_relief_capacity_unaffected",
+        "label": "Emergency relief capacity unaffected",
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": "operator confirmation required"
+      },
+      {
+        "key": "purge_and_pilot_retained",
+        "label": "Flare purge and pilot retained",
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": "operator confirmation required"
+      },
+      {
+        "key": "oxygen_ingress_controlled",
+        "label": "Oxygen ingress into recovered gas controlled",
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": "operator confirmation required"
+      }
+    ]
+  },
+  "verification": {
+    "state": "unknown",
+    "gates": [
+      {
+        "key": "flare_duty_classification_verified",
+        "label": "Flare-duty classification verified (routine vs non-routine)",
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      {
+        "key": "routine_flow_basis_verified",
+        "label": "Routine flare flow basis verified (metered or reconciled)",
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      }
+    ]
+  },
+  "duty": {
+    "eligible_routine": {
+      "value": 0.0,
+      "unit": "MMscfd",
+      "evidence": "derived",
+      "missing": "zero",
+      "source_id": null,
+      "note": "no stream of this duty in the case"
+    },
+    "maintenance": {
+      "value": 0.0,
+      "unit": "MMscfd",
+      "evidence": "derived",
+      "missing": "zero",
+      "source_id": null,
+      "note": "no stream of this duty in the case"
+    },
+    "excluded_safety_locked": {
+      "value": 0.0,
+      "unit": "MMscfd",
+      "evidence": "derived",
+      "missing": "zero",
+      "source_id": null,
+      "note": "no stream of this duty in the case"
+    },
+    "unknown_duty": {
+      "value": null,
+      "unit": "MMscfd",
+      "evidence": "assumed",
+      "missing": "not_calculated",
+      "source_id": null,
+      "note": "a contributing stream is not_available"
+    },
+    "has_unknown_duty": true,
+    "rows": [
+      {
+        "stream": "Satellite-detected offshore flare signal (duty unknown)",
+        "duty": "unknown",
+        "treatment": "requires verification: no route ranked",
+        "flow": null,
+        "missing": "not_available",
+        "evidence": "assumed"
+      }
+    ]
+  },
+  "routes": [
+    {
+      "route": "lp_flare_gas_recovery",
+      "label": "Low-pressure flare-gas recovery (enabler)",
+      "status": "requires_verification",
+      "reasons": [
+        "SAFE_BYPASS_UNCONFIRMED",
+        "FLARE_DUTY_UNVERIFIED"
+      ],
+      "conditions": [],
+      "is_enabler": true
+    },
+    {
+      "route": "fuel_gas_substitution",
+      "label": "Onboard fuel-gas / power substitution",
+      "status": "requires_verification",
+      "reasons": [
+        "SAFE_BYPASS_UNCONFIRMED",
+        "DESTINATION_AVAILABILITY_UNKNOWN",
+        "FLARE_DUTY_UNVERIFIED"
+      ],
+      "conditions": [],
+      "is_enabler": false
+    },
+    {
+      "route": "export_tie_in",
+      "label": "Export / pipeline tie-in",
+      "status": "requires_verification",
+      "reasons": [
+        "SAFE_BYPASS_UNCONFIRMED",
+        "DESTINATION_AVAILABILITY_UNKNOWN",
+        "FLARE_DUTY_UNVERIFIED"
+      ],
+      "conditions": [],
+      "is_enabler": false
+    },
+    {
+      "route": "gas_reinjection",
+      "label": "Gas reinjection",
+      "status": "requires_verification",
+      "reasons": [
+        "SAFE_BYPASS_UNCONFIRMED",
+        "DESTINATION_AVAILABILITY_UNKNOWN",
+        "RESERVOIR_ACCEPTANCE_UNKNOWN",
+        "FLARE_DUTY_UNVERIFIED"
+      ],
+      "conditions": [],
+      "is_enabler": false
+    }
+  ],
+  "flow": null,
+  "economics": {},
+  "emissions": {},
+  "optimization": null,
+  "required_confirmations": [
+    {
+      "group": "Safety design confirmation (operator)",
+      "items": [
+        "Safe bypass to flare retained when recovery trips",
+        "Emergency relief capacity unaffected",
+        "Flare purge and pilot retained",
+        "Oxygen ingress into recovered gas controlled"
+      ]
+    },
+    {
+      "group": "Flare-duty classification and routine flow basis",
+      "items": [
+        "Flare-duty classification verified (routine vs non-routine)",
+        "Routine flare flow basis verified (metered or reconciled)",
+        "Classify flare streams of unknown duty (routine / maintenance / upset / emergency)"
+      ]
+    },
+    {
+      "group": "Destination and route verification",
+      "items": [
+        "DESTINATION_AVAILABILITY_UNKNOWN: Onboard fuel-gas / power substitution, Export / pipeline tie-in, Gas reinjection",
+        "RESERVOIR_ACCEPTANCE_UNKNOWN: Gas reinjection"
+      ]
+    }
+  ],
+  "regulatory_cost_included": false,
+  "carbon_credit_included": false,
+  "decision": "economics_blocked",
+  "economics_label": "economics_blocked",
+  "headline": "Economics blocked; these 3 confirmations are required: Safety design confirmation (operator); Flare-duty classification and routine flow basis; Destination and route verification."
+}

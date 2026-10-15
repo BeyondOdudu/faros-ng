@@ -1,0 +1,14 @@
+# Pinned to versions that load under Windows Smart App Control on the build machine.
+streamlit==1.66.0
+pandas==2.2.3
+numpy==2.2.6
+pydantic==2.14.1
+plotly==7.1.0
+pydeck==0.9.3
+pyproj==3.7.1
+pyarrow==19.0.1
+pulp==2.9.0
+openpyxl==3.1.5
+requests==2.34.2
+earthengine-api==1.7.48
+pytest==9.1.1

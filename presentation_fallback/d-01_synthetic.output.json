@@ -1,0 +1,684 @@
+{
+  "run_id": "0c2b6a054a78b2d35ab61a1f8213d0039c97b248b6b958bdae69b84aad7c0867",
+  "engine_version": "0.1.0",
+  "assumption_version": "AR-2026-10-15",
+  "mode": "SYNTHETIC_DEMONSTRATION",
+  "case_id": "D-01",
+  "banner": "Preliminary decision support. Not facility attribution, regulatory accounting, detailed design or investment approval.",
+  "safety": {
+    "state": "pass",
+    "gates": [
+      {
+        "key": "safe_bypass_to_flare_retained",
+        "label": "Safe bypass to flare retained when recovery trips",
+        "state": "pass",
+        "evidence": "synthetic",
+        "note": null
+      },
+      {
+        "key": "emergency_relief_capacity_unaffected",
+        "label": "Emergency relief capacity unaffected",
+        "state": "pass",
+        "evidence": "synthetic",
+        "note": null
+      },
+      {
+        "key": "purge_and_pilot_retained",
+        "label": "Flare purge and pilot retained",
+        "state": "pass",
+        "evidence": "synthetic",
+        "note": null
+      },
+      {
+        "key": "oxygen_ingress_controlled",
+        "label": "Oxygen ingress into recovered gas controlled",
+        "state": "pass",
+        "evidence": "synthetic",
+        "note": null
+      }
+    ]
+  },
+  "verification": {
+    "state": "pass",
+    "gates": [
+      {
+        "key": "flare_duty_classification_verified",
+        "label": "Flare-duty classification verified (routine vs non-routine)",
+        "state": "pass",
+        "evidence": "synthetic",
+        "note": null
+      },
+      {
+        "key": "routine_flow_basis_verified",
+        "label": "Routine flare flow basis verified (metered or reconciled)",
+        "state": "pass",
+        "evidence": "synthetic",
+        "note": null
+      }
+    ]
+  },
+  "duty": {
+    "eligible_routine": {
+      "value": 4.0,
+      "unit": "MMscfd",
+      "evidence": "synthetic",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "maintenance": {
+      "value": 0.5,
+      "unit": "MMscfd",
+      "evidence": "synthetic",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "excluded_safety_locked": {
+      "value": 0.5,
+      "unit": "MMscfd",
+      "evidence": "synthetic",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "unknown_duty": {
+      "value": 0.0,
+      "unit": "MMscfd",
+      "evidence": "derived",
+      "missing": "zero",
+      "source_id": null,
+      "note": "no stream of this duty in the case"
+    },
+    "has_unknown_duty": false,
+    "rows": [
+      {
+        "stream": "LP separator off-gas (HP/LP flare header, continuous)",
+        "duty": "routine",
+        "treatment": "eligible for recovery screening",
+        "flow": 4.0,
+        "missing": null,
+        "evidence": "synthetic"
+      },
+      {
+        "stream": "Compressor maintenance blowdowns",
+        "duty": "maintenance",
+        "treatment": "separate maintenance scenario",
+        "flow": 0.5,
+        "missing": null,
+        "evidence": "synthetic"
+      },
+      {
+        "stream": "Purge and pilot",
+        "duty": "pilot",
+        "treatment": "excluded: safety-locked",
+        "flow": 0.15,
+        "missing": null,
+        "evidence": "synthetic"
+      },
+      {
+        "stream": "Process upset relief (annualised)",
+        "duty": "process_upset",
+        "treatment": "excluded: safety-locked",
+        "flow": 0.35,
+        "missing": null,
+        "evidence": "synthetic"
+      }
+    ]
+  },
+  "routes": [
+    {
+      "route": "lp_flare_gas_recovery",
+      "label": "Low-pressure flare-gas recovery (enabler)",
+      "status": "conditional",
+      "reasons": [
+        "SPACE_WEIGHT_UNVERIFIED"
+      ],
+      "conditions": [
+        "Confirm deck space and weight allowance for recovery package"
+      ],
+      "is_enabler": true
+    },
+    {
+      "route": "fuel_gas_substitution",
+      "label": "Onboard fuel-gas / power substitution",
+      "status": "conditional",
+      "reasons": [
+        "SPACE_WEIGHT_UNVERIFIED"
+      ],
+      "conditions": [
+        "Enabler: Confirm deck space and weight allowance for recovery package"
+      ],
+      "is_enabler": false
+    },
+    {
+      "route": "export_tie_in",
+      "label": "Export / pipeline tie-in",
+      "status": "conditional",
+      "reasons": [
+        "GAS_SPECIFICATION_UNKNOWN",
+        "SPACE_WEIGHT_UNVERIFIED"
+      ],
+      "conditions": [
+        "Confirm recovered-gas composition meets destination specification",
+        "Enabler: Confirm deck space and weight allowance for recovery package"
+      ],
+      "is_enabler": false
+    },
+    {
+      "route": "gas_reinjection",
+      "label": "Gas reinjection",
+      "status": "requires_verification",
+      "reasons": [
+        "RESERVOIR_ACCEPTANCE_UNKNOWN"
+      ],
+      "conditions": [],
+      "is_enabler": false
+    }
+  ],
+  "flow": {
+    "q_routine": {
+      "value": 4.0,
+      "unit": "MMscfd",
+      "evidence": "synthetic",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "q_capturable_by_efficiency": {
+      "value": 3.6,
+      "unit": "MMscfd",
+      "evidence": "synthetic",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "q_captured": {
+      "value": 2.6315789473684212,
+      "unit": "MMscfd",
+      "evidence": "synthetic",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "q_delivered": {
+      "value": 2.5,
+      "unit": "MMscfd",
+      "evidence": "synthetic",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "q_unrecovered": {
+      "value": 1.3684210526315788,
+      "unit": "MMscfd",
+      "evidence": "synthetic",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "q_conditioning_reject": {
+      "value": 0.13157894736842124,
+      "unit": "MMscfd",
+      "evidence": "synthetic",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "annual_delivered_mmscf": {
+      "value": 839.5,
+      "unit": "MMscf/yr",
+      "evidence": "synthetic",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "controlling_constraint": "destination_demand",
+    "balance_residual": 0.0
+  },
+  "economics": {},
+  "emissions": {},
+  "optimization": {
+    "solver": "pulp_cbc",
+    "allocation_mmscfd": {
+      "fuel_gas_substitution": 2.6315789,
+      "export_tie_in": 0.36842105
+    },
+    "residual_safe_disposal_mmscfd": 0.0
+  },
+  "required_confirmations": [],
+  "regulatory_cost_included": false,
+  "carbon_credit_included": false,
+  "per_route": {
+    "fuel_gas_substitution": {
+      "flow": {
+        "q_routine": {
+          "value": 4.0,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "q_capturable_by_efficiency": {
+          "value": 3.6,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "q_captured": {
+          "value": 2.6315789473684212,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "q_delivered": {
+          "value": 2.5,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "q_unrecovered": {
+          "value": 1.3684210526315788,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "q_conditioning_reject": {
+          "value": 0.13157894736842124,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "annual_delivered_mmscf": {
+          "value": 839.5,
+          "unit": "MMscf/yr",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "controlling_constraint": "destination_demand",
+        "balance_residual": 0.0
+      },
+      "conditions": [
+        "Enabler: Confirm deck space and weight allowance for recovery package"
+      ],
+      "status": "conditional",
+      "economics": {
+        "label": "economic_screen_positive_but_sensitive",
+        "bridge": {
+          "q_captured_mmscfd": 2.6315789473684212,
+          "q_delivered_mmscfd": 2.5,
+          "controlling_constraint": "destination_demand",
+          "annual_delivered_mmscf": 839.5,
+          "lhv_ratio": 1.15,
+          "reference_equivalent_mmscf": 965.425,
+          "energy_mmbtu": 965425.0,
+          "gross_value_musd": 3.8617,
+          "recovery_power_mwh": 3817.515789473685,
+          "recovery_power_cost_musd": 0.2290509473684211,
+          "opex_musd": 0.9,
+          "net_annual_musd": 2.732649052631579
+        },
+        "cashflows_musd": [
+          -12.0,
+          2.732649052631579,
+          2.732649052631579,
+          2.732649052631579,
+          2.732649052631579,
+          2.732649052631579,
+          2.732649052631579,
+          2.732649052631579,
+          2.732649052631579,
+          2.732649052631579,
+          2.732649052631579
+        ],
+        "npv_musd": 4.790945480235057,
+        "irr": 0.18655677081318567,
+        "payback_years": 4.391343260285778,
+        "break_even_flow_mmscfd": 2.29638010263443,
+        "break_even_fuel_value_usd_mmbtu": 3.192372154444456,
+        "tornado": [
+          {
+            "parameter": "fuel_value",
+            "unit": "USD/MMBtu",
+            "low_value": 2.5,
+            "high_value": 6.0,
+            "npv_at_low": -4.107232566802354,
+            "npv_at_high": 16.65518287628494,
+            "base_npv": 4.790945480235057,
+            "swing": 20.762415443087292
+          },
+          {
+            "parameter": "capex",
+            "unit": "MUSD",
+            "low_value": 18.0,
+            "high_value": 9.0,
+            "npv_at_low": -1.2090545197649434,
+            "npv_at_high": 7.790945480235057,
+            "base_npv": 4.790945480235057,
+            "swing": 9.0
+          },
+          {
+            "parameter": "opex",
+            "unit": "MUSD/yr",
+            "low_value": 1.4,
+            "high_value": 0.7,
+            "npv_at_low": 1.7186619273827168,
+            "npv_at_high": 6.019858901375992,
+            "base_npv": 4.790945480235057,
+            "swing": 4.3011969739932745
+          },
+          {
+            "parameter": "discount_rate",
+            "unit": "fraction",
+            "low_value": 0.12,
+            "high_value": 0.08,
+            "npv_at_low": 3.440076605744075,
+            "npv_at_high": 6.336297577898112,
+            "base_npv": 4.790945480235057,
+            "swing": 2.896220972154037
+          },
+          {
+            "parameter": "availability",
+            "unit": "fraction",
+            "low_value": 0.85,
+            "high_value": 0.96,
+            "npv_at_low": 3.0926042723265237,
+            "npv_at_high": 5.761426170468507,
+            "base_npv": 4.790945480235057,
+            "swing": 2.6688218981419833
+          },
+          {
+            "parameter": "q_routine",
+            "unit": "MMscfd",
+            "low_value": 2.8,
+            "high_value": 5.0,
+            "npv_at_low": 3.8445327111193968,
+            "npv_at_high": 4.790945480235057,
+            "base_npv": 4.790945480235057,
+            "swing": 0.9464127691156601
+          },
+          {
+            "parameter": "capture_efficiency",
+            "unit": "fraction",
+            "low_value": 0.8,
+            "high_value": 0.95,
+            "npv_at_low": 4.790945480235057,
+            "npv_at_high": 4.790945480235057,
+            "base_npv": 4.790945480235057,
+            "swing": 0.0
+          }
+        ],
+        "stress": {
+          "low": {
+            "label": "Low (P90)",
+            "npv_musd": -16.20336542814747,
+            "irr": -0.23298123100656085,
+            "payback_years": null,
+            "note": "Stress cases: probability not assigned."
+          },
+          "base": {
+            "label": "Base (P50)",
+            "npv_musd": 4.790945480235057,
+            "irr": 0.18655677081318567,
+            "payback_years": 4.391343260285778,
+            "note": "Stress cases: probability not assigned."
+          },
+          "high": {
+            "label": "High (P10)",
+            "npv_musd": 25.25758459231472,
+            "irr": 0.5606474104896189,
+            "payback_years": 1.7628426904336074,
+            "note": "Stress cases: probability not assigned."
+          }
+        },
+        "regulatory_cost_included": false,
+        "carbon_credit_included": false,
+        "notes": [
+          "Stress cases: probability not assigned.",
+          "Petroleum convention: P90 = low, P50 = base, P10 = high."
+        ],
+        "evidence": "synthetic"
+      },
+      "emissions": {
+        "baseline_tco2_per_year": 58946.68466352252,
+        "project_tco2_per_year": 5046.967917386658,
+        "project_reject_flared_tco2": 2947.334233176131,
+        "project_recovery_power_tco2": 2099.633684210527,
+        "net_co2_avoided_t_per_year": 53899.71674613586,
+        "basis": "illustrative CO2-only",
+        "carbon_credit_eligibility": "not_assessed",
+        "abatement_cost_usd_per_t": -14.465833238304283
+      }
+    },
+    "export_tie_in": {
+      "flow": {
+        "q_routine": {
+          "value": 4.0,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "q_capturable_by_efficiency": {
+          "value": 3.6,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "q_captured": {
+          "value": 1.5789473684210527,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "q_delivered": {
+          "value": 1.5,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "q_unrecovered": {
+          "value": 2.4210526315789473,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "q_conditioning_reject": {
+          "value": 0.07894736842105265,
+          "unit": "MMscfd",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "annual_delivered_mmscf": {
+          "value": 503.70000000000005,
+          "unit": "MMscf/yr",
+          "evidence": "synthetic",
+          "missing": null,
+          "source_id": null,
+          "note": null
+        },
+        "controlling_constraint": "destination_demand",
+        "balance_residual": 0.0
+      },
+      "conditions": [
+        "Confirm recovered-gas composition meets destination specification",
+        "Enabler: Confirm deck space and weight allowance for recovery package"
+      ],
+      "status": "conditional",
+      "economics": {
+        "label": "economic_screen_negative",
+        "bridge": {
+          "q_captured_mmscfd": 1.5789473684210527,
+          "q_delivered_mmscfd": 1.5,
+          "controlling_constraint": "destination_demand",
+          "annual_delivered_mmscf": 503.70000000000005,
+          "lhv_ratio": 1.15,
+          "reference_equivalent_mmscf": 579.255,
+          "energy_mmbtu": 579255.0,
+          "gross_value_musd": 1.853616,
+          "recovery_power_mwh": 2290.5094736842107,
+          "recovery_power_cost_musd": 0.13743056842105264,
+          "opex_musd": 1.1,
+          "net_annual_musd": 0.6161854315789472
+        },
+        "cashflows_musd": [
+          -17.0,
+          0.6161854315789472,
+          0.6161854315789472,
+          0.6161854315789472,
+          0.6161854315789472,
+          0.6161854315789472,
+          0.6161854315789472,
+          0.6161854315789472,
+          0.6161854315789472,
+          0.6161854315789472,
+          0.6161854315789472
+        ],
+        "npv_musd": -13.21380726610556,
+        "irr": -0.1517945721931756,
+        "payback_years": null,
+        "break_even_flow_mmscfd": null,
+        "break_even_fuel_value_usd_mmbtu": 6.912503857165575,
+        "tornado": [
+          {
+            "parameter": "fuel_value",
+            "unit": "USD/MMBtu",
+            "low_value": 2.5,
+            "high_value": 6.0,
+            "npv_at_low": -15.705297119276032,
+            "npv_at_high": -3.247847853423658,
+            "base_npv": -13.21380726610556,
+            "swing": 12.457449265852375
+          },
+          {
+            "parameter": "capex",
+            "unit": "MUSD",
+            "low_value": 18.0,
+            "high_value": 9.0,
+            "npv_at_low": -14.21380726610556,
+            "npv_at_high": -5.213807266105559,
+            "base_npv": -13.21380726610556,
+            "swing": 9.0
+          },
+          {
+            "parameter": "opex",
+            "unit": "MUSD/yr",
+            "low_value": 1.4,
+            "high_value": 0.7,
+            "npv_at_low": -15.057177397816963,
+            "npv_at_high": -10.755980423823686,
+            "base_npv": -13.21380726610556,
+            "swing": 4.301196973993276
+          },
+          {
+            "parameter": "availability",
+            "unit": "fraction",
+            "low_value": 0.85,
+            "high_value": 0.96,
+            "npv_at_low": -14.016160699270637,
+            "npv_at_high": -12.755319590011231,
+            "base_npv": -13.21380726610556,
+            "swing": 1.260841109259406
+          },
+          {
+            "parameter": "discount_rate",
+            "unit": "fraction",
+            "low_value": 0.12,
+            "high_value": 0.08,
+            "npv_at_low": -13.518414884721347,
+            "npv_at_high": -12.865345597263401,
+            "base_npv": -13.21380726610556,
+            "swing": 0.6530692874579458
+          },
+          {
+            "parameter": "q_routine",
+            "unit": "MMscfd",
+            "low_value": 2.8,
+            "high_value": 5.0,
+            "npv_at_low": -13.21380726610556,
+            "npv_at_high": -13.21380726610556,
+            "base_npv": -13.21380726610556,
+            "swing": 0.0
+          },
+          {
+            "parameter": "capture_efficiency",
+            "unit": "fraction",
+            "low_value": 0.8,
+            "high_value": 0.95,
+            "npv_at_low": -13.21380726610556,
+            "npv_at_high": -13.21380726610556,
+            "base_npv": -13.21380726610556,
+            "swing": 0.0
+          }
+        ],
+        "stress": {
+          "low": {
+            "label": "Low (P90)",
+            "npv_musd": -19.068009506015052,
+            "irr": null,
+            "payback_years": null,
+            "note": "Stress cases: probability not assigned."
+          },
+          "base": {
+            "label": "Base (P50)",
+            "npv_musd": -13.21380726610556,
+            "irr": -0.1517945721931756,
+            "payback_years": null,
+            "note": "Stress cases: probability not assigned."
+          },
+          "high": {
+            "label": "High (P10)",
+            "npv_musd": 9.675727963685222,
+            "irr": 0.2838236863538621,
+            "payback_years": 3.233648118450975,
+            "note": "Stress cases: probability not assigned."
+          }
+        },
+        "regulatory_cost_included": false,
+        "carbon_credit_included": false,
+        "notes": [
+          "Stress cases: probability not assigned.",
+          "Petroleum convention: P90 = low, P50 = base, P10 = high."
+        ],
+        "evidence": "synthetic"
+      },
+      "emissions": {
+        "baseline_tco2_per_year": 35368.010798113515,
+        "project_tco2_per_year": 3028.1807504319922,
+        "project_reject_flared_tco2": 1768.4005399056762,
+        "project_recovery_power_tco2": 1259.780210526316,
+        "net_co2_avoided_t_per_year": 32339.830047681524,
+        "basis": "illustrative CO2-only",
+        "carbon_credit_eligibility": "not_assessed",
+        "abatement_cost_usd_per_t": 66.49652389184153
+      }
+    }
+  },
+  "economics_label": "economic_screen_positive_but_sensitive",
+  "decision": "screened",
+  "headline": "Screening economics positive but sensitive: verify the swing inputs before spending further."
+}
