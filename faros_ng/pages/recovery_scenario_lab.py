@@ -6,6 +6,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from faros_ng.audit import record
 from faros_ng.cases import ALL_CASES
 from faros_ng.core.decision import evaluate_case
 from faros_ng.core.evidence import OperatingMode
@@ -25,6 +26,11 @@ if not available:
 name = st.selectbox("Case", list(available))
 case = available[name]
 res = evaluate_case(case)
+if st.session_state.get("_last_logged") != res["run_id"]:
+    record("evaluate_case", mode.value, case_id=case.case_id, run_id=res["run_id"], decision=res["decision"],
+           economics_label=res["economics_label"], engine_version=res["engine_version"],
+           assumption_version=res["assumption_version"])
+    st.session_state["_last_logged"] = res["run_id"]
 st.caption(f"{case.description}  \nrun_id `{res['run_id'][:16]}…` · engine {res['engine_version']} · "
            f"assumptions {res['assumption_version']}")
 

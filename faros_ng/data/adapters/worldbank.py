@@ -64,7 +64,13 @@ def load_sites(path: Path | None = None, country: str = "Nigeria", verify: bool 
 def to_observations(df: pd.DataFrame) -> pd.DataFrame:
     """Canonical observation table (annual volume, million m3, retrieved)."""
     loc = df["Location"].str.upper().map({"ONSHORE": "onshore", "OFFSHORE": "offshore"}).fillna("unknown")
-    vol = pd.to_numeric(df["Flaring Vol (million m3)"], errors="coerce")
+    raw = pd.to_numeric(df["Flaring Vol (million m3)"], errors="coerce")
+    # A 0 in the tracker means the catalogued site had no VIIRS detection that year: a non-detection,
+    # not an evidenced zero flow. Keep the value empty and say why.
+    missing = pd.Series([None] * len(df), dtype=object)
+    missing[raw.isna()] = "not_available"
+    missing[raw == 0] = "not_detected_during_valid_observation"
+    vol = raw.where(raw > 0)
     year = df["Year"].astype(int)
     out = pd.DataFrame({
         "obs_id": SOURCE_ID + ":" + df["id"].astype(str) + ":" + year.astype(str),
@@ -83,8 +89,8 @@ def to_observations(df: pd.DataFrame) -> pd.DataFrame:
         "metric": "flare_volume",
         "value": vol,
         "unit": "million_m3_per_year",
-        # The tracker lists only detected site-years; an absent year is not_observed, never zero.
-        "missing": vol.isna().map({True: "not_available", False: None}),
+        # Absent site-years (none in the 2026 release) become not_observed in complete_site_years.
+        "missing": missing.values,
         "evidence": EvidenceClass.RETRIEVED.value,
         "flare_level": df.get("Flare Level"),
     })
@@ -115,6 +121,6 @@ def complete_site_years(obs: pd.DataFrame, years: range = range(2012, 2026)) -> 
     grid = sites.merge(pd.DataFrame({"year": list(years)}), how="cross")
     full = grid.merge(obs[["flare_site_id", "year", "value", "missing"]], on=["flare_site_id", "year"], how="left")
     full["missing"] = full["missing"].astype(object)
-    absent = full["value"].isna() & full["missing"].isna()
+    absent = full["value"].isna() & full["missing"].isna()  # only rows with no source record at all
     full.loc[absent, "missing"] = "not_observed"
     return full

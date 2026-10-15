@@ -30,10 +30,14 @@ def current_mode() -> OperatingMode:
 
 
 def mode_selector() -> OperatingMode:
+    from .audit import record
+
     options = [m.value for m in OperatingMode]
+    if "mode" not in st.session_state:
+        st.session_state["mode"] = options[0]
     st.sidebar.selectbox("Operating mode", options, key="mode",
                          format_func=lambda v: v.replace("_", " ").title(),
-                         index=options.index(st.session_state.get("mode", options[0])))
+                         on_change=lambda: record("mode_switch", st.session_state["mode"]))
     return current_mode()
 
 

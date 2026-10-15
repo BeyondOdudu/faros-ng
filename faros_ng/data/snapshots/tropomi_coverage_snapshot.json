@@ -1,0 +1,77 @@
+[
+  {
+    "start": "2025-12-01",
+    "end": "2026-03-01",
+    "granules": 1271,
+    "dataset": "COPERNICUS/S5P/OFFL/L3_CH4",
+    "grid_note": "1.1 km processing grid; native footprint ~7 x 5.5 km",
+    "onshore": {
+      "cell_fraction_with_retrieval": 0.4180578065468157,
+      "mean_retrievals_per_cell": 1.4010493492277702
+    },
+    "offshore": {
+      "cell_fraction_with_retrieval": 0.10590631739534126,
+      "mean_retrievals_per_cell": 0.16330555047282602
+    },
+    "xch4_ppb_p10_p50_p90": [
+      1883.4345071549735,
+      1931.5445149156785,
+      1950.544372076727
+    ],
+    "era5_mean_u10_v10": [
+      1.8725603418120371,
+      1.8551886871761443
+    ],
+    "label": "Dry season (Dec-Feb)"
+  },
+  {
+    "start": "2026-03-01",
+    "end": "2026-06-01",
+    "granules": 1289,
+    "dataset": "COPERNICUS/S5P/OFFL/L3_CH4",
+    "grid_note": "1.1 km processing grid; native footprint ~7 x 5.5 km",
+    "onshore": {
+      "cell_fraction_with_retrieval": 0.10215922800229488,
+      "mean_retrievals_per_cell": 0.11139817961099188
+    },
+    "offshore": {
+      "cell_fraction_with_retrieval": 0.11278443064585661,
+      "mean_retrievals_per_cell": 0.11502350675858256
+    },
+    "xch4_ppb_p10_p50_p90": [
+      1877.3348984727297,
+      1918.4842120063404,
+      1951.491269938769
+    ],
+    "era5_mean_u10_v10": [
+      1.5177528331769174,
+      2.1546933733497498
+    ],
+    "label": "Transition (Mar-May)"
+  },
+  {
+    "start": "2026-06-01",
+    "end": "2026-10-01",
+    "granules": 1730,
+    "dataset": "COPERNICUS/S5P/OFFL/L3_CH4",
+    "grid_note": "1.1 km processing grid; native footprint ~7 x 5.5 km",
+    "onshore": {
+      "cell_fraction_with_retrieval": 0.010437703023665439,
+      "mean_retrievals_per_cell": 0.010437703023665439
+    },
+    "offshore": {
+      "cell_fraction_with_retrieval": 0.003548213356053606,
+      "mean_retrievals_per_cell": 0.003548213356053606
+    },
+    "xch4_ppb_p10_p50_p90": [
+      1872.0090252903524,
+      1906.390105600996,
+      1925.9672464074329
+    ],
+    "era5_mean_u10_v10": [
+      2.206438088947426,
+      2.50782394969383
+    ],
+    "label": "Wet season (Jun-Sep)"
+  }
+]

@@ -32,8 +32,11 @@ yr = obs[(obs["year"] == year) & (obs["location"].isin(loc))].merge(pers, on="fl
 yr = yr.merge(att[["flare_site_id", "candidate_asset", "candidate_operator"]], on="flare_site_id", how="left")
 yr["status"] = yr["low_coverage"].map({True: "low coverage (greyed)", False: "adequate coverage"})
 
+nondet = int((yr["missing"] == "not_detected_during_valid_observation").sum())
+yr = yr[yr["value"].notna()]
 k1, k2, k3, k4 = st.columns(4)
-k1.metric(f"Sites with {year} estimate", f"{len(yr):,}")
+k1.metric(f"Sites detected in {year}", f"{len(yr):,}", help=f"{nondet} catalogued sites had no detection "
+          "(not_detected_during_valid_observation, not zero flow)")
 k2.metric(f"{year} volume (bcm)", f"{yr['value'].sum() / 1000:.2f}")
 k3.metric("Offshore share", f"{yr.loc[yr.location == 'offshore', 'value'].sum() / max(yr['value'].sum(), 1e-9):.0%}")
 k4.metric("Evidence class", "retrieved")

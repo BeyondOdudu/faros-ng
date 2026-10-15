@@ -10,3 +10,4 @@ faros_ng/data/snapshots/raw/worldbank_2026/*.xlsx
 faros_ng/data/snapshots/raw/vnf/
 *.log
 .claude/
+audit/
