@@ -143,6 +143,9 @@ def _solve(f: Callable[[float], float], lo: float, hi: float, tol: float = 1e-6)
     return (lo + hi) / 2
 
 
+solve_root = _solve
+
+
 def break_even_flow(p: dict, hi_factor: float = 20.0) -> float | None:
     """Routine flow (MMscfd) at which NPV = 0, or None if not reached (e.g. capacity-limited)."""
     return _solve(lambda q: npv_of({**p, "q_routine": q}), 0.0, max(p["q_routine"], 1e-6) * hi_factor)

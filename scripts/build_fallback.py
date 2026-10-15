@@ -5,7 +5,7 @@ Author: Oduduabasi Uwah (FAROS-NG)
 import json
 from pathlib import Path
 
-from faros_ng.cases import ALL_CASES
+from faros_ng.cases import ALL_CASES, operator_template
 from faros_ng.core.decision import evaluate_case
 
 OUT = Path(__file__).resolve().parents[1] / "presentation_fallback"
@@ -23,6 +23,9 @@ def main() -> None:
         index[name] = {"slug": slug, "run_id": res["run_id"], "decision": res["decision"],
                        "economics_label": res["economics_label"]}
     (OUT / "index.json").write_text(json.dumps(index, indent=2))
+    tpl = OUT.parent / "docs" / "templates"
+    tpl.mkdir(parents=True, exist_ok=True)
+    (tpl / "operator_case_template.json").write_text(operator_template().model_dump_json(indent=2))
     print(json.dumps(index, indent=2))
 
 

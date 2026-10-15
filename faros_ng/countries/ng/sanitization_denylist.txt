@@ -1,0 +1,30 @@
+# Names that identify a real Nigerian operator, facility or field. A sanitized operator case containing any of
+# these in free text is refused. Extend locally as needed; matching is whole-word and case-insensitive.
+SNEPCo
+Shell
+Bonga
+Bonga North
+Bonga South West
+Erha
+Agbami
+Akpo
+Egina
+Usan
+Abo
+Ofon
+Usari
+Amenam
+Forcados
+Bonny
+Escravos
+Brass
+Qua Iboe
+Afremo
+EA
+NNPC
+TotalEnergies
+ExxonMobil
+Chevron
+Eni
+Agip
+Seplat

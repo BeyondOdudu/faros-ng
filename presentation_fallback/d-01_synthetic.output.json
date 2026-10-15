@@ -1,7 +1,7 @@
 {
-  "run_id": "0c2b6a054a78b2d35ab61a1f8213d0039c97b248b6b958bdae69b84aad7c0867",
-  "engine_version": "0.1.0",
-  "assumption_version": "AR-2026-10-15",
+  "run_id": "72a8307eef73393a7cf3831d88f57cbf659fb4efce303cf9ebefcf0545f5bf83",
+  "engine_version": "0.2.0",
+  "assumption_version": "AR-2026-10-15b",
   "mode": "SYNTHETIC_DEMONSTRATION",
   "case_id": "D-01",
   "banner": "Preliminary decision support. Not facility attribution, regulatory accounting, detailed design or investment approval.",
@@ -373,18 +373,18 @@
           {
             "parameter": "opex",
             "unit": "MUSD/yr",
-            "low_value": 1.4,
-            "high_value": 0.7,
-            "npv_at_low": 1.7186619273827168,
-            "npv_at_high": 6.019858901375992,
+            "low_value": 1.35,
+            "high_value": 0.7200000000000001,
+            "npv_at_low": 2.02589028266795,
+            "npv_at_high": 5.896967559261897,
             "base_npv": 4.790945480235057,
-            "swing": 4.3011969739932745
+            "swing": 3.8710772765939474
           },
           {
             "parameter": "discount_rate",
             "unit": "fraction",
             "low_value": 0.12,
-            "high_value": 0.08,
+            "high_value": 0.08000000000000002,
             "npv_at_low": 3.440076605744075,
             "npv_at_high": 6.336297577898112,
             "base_npv": 4.790945480235057,
@@ -393,12 +393,12 @@
           {
             "parameter": "availability",
             "unit": "fraction",
-            "low_value": 0.85,
-            "high_value": 0.96,
-            "npv_at_low": 3.0926042723265237,
-            "npv_at_high": 5.761426170468507,
+            "low_value": 0.8464,
+            "high_value": 0.9568000000000001,
+            "npv_at_low": 3.005261010205512,
+            "npv_at_high": 5.683787715249824,
             "base_npv": 4.790945480235057,
-            "swing": 2.6688218981419833
+            "swing": 2.6785267050443125
           },
           {
             "parameter": "q_routine",
@@ -413,8 +413,8 @@
           {
             "parameter": "capture_efficiency",
             "unit": "fraction",
-            "low_value": 0.8,
-            "high_value": 0.95,
+            "low_value": 0.801,
+            "high_value": 0.9450000000000001,
             "npv_at_low": 4.790945480235057,
             "npv_at_high": 4.790945480235057,
             "base_npv": 4.790945480235057,
@@ -424,8 +424,8 @@
         "stress": {
           "low": {
             "label": "Low (P90)",
-            "npv_musd": -16.20336542814747,
-            "irr": -0.23298123100656085,
+            "npv_musd": -15.949883757662404,
+            "irr": -0.21920133696985436,
             "payback_years": null,
             "note": "Stress cases: probability not assigned."
           },
@@ -438,9 +438,9 @@
           },
           "high": {
             "label": "High (P10)",
-            "npv_musd": 25.25758459231472,
-            "irr": 0.5606474104896189,
-            "payback_years": 1.7628426904336074,
+            "npv_musd": 24.993534159097305,
+            "irr": 0.5561330372281372,
+            "payback_years": 1.7765358643744102,
             "note": "Stress cases: probability not assigned."
           }
         },
@@ -452,6 +452,157 @@
         ],
         "evidence": "synthetic"
       },
+      "params": {
+        "q_routine": 4.0,
+        "capture_efficiency": 0.9,
+        "fgr_capacity": 3.0,
+        "demand": 2.5,
+        "conditioning_efficiency": 0.95,
+        "availability": 0.92,
+        "lhv_recovered": 1150.0,
+        "lhv_reference": 1000.0,
+        "fuel_value": 4.0,
+        "power_kw_per_mmscfd": 180.0,
+        "power_cost": 60.0,
+        "opex": 0.9,
+        "capex": 12.0,
+        "discount_rate": 0.1,
+        "life_years": 10.0
+      },
+      "ranges": {
+        "q_routine": [
+          2.8,
+          5.0
+        ],
+        "fuel_value": [
+          2.5,
+          6.0
+        ],
+        "capex": [
+          18.0,
+          9.0
+        ],
+        "availability": [
+          0.8464,
+          0.9568000000000001
+        ],
+        "opex": [
+          1.35,
+          0.7200000000000001
+        ],
+        "capture_efficiency": [
+          0.801,
+          0.9450000000000001
+        ],
+        "discount_rate": [
+          0.12,
+          0.08000000000000002
+        ]
+      },
+      "voi": [
+        {
+          "parameter": "fuel_value",
+          "unit": "USD/MMBtu",
+          "base_value": 4.0,
+          "adverse_value": 2.5,
+          "favourable_value": 6.0,
+          "decision_threshold": 3.192371904850006,
+          "npv_at_adverse": -4.107232566802354,
+          "npv_at_favourable": 16.65518287628494,
+          "swing": 20.762415443087292,
+          "status": "could_change_decision",
+          "verification_action": "Netback or fuel-displacement value agreement",
+          "base_npv": 4.790945480235057
+        },
+        {
+          "parameter": "capex",
+          "unit": "MUSD",
+          "base_value": 12.0,
+          "adverse_value": 18.0,
+          "favourable_value": 9.0,
+          "decision_threshold": 16.790945738554,
+          "npv_at_adverse": -1.2090545197649434,
+          "npv_at_favourable": 7.790945480235057,
+          "swing": 9.0,
+          "status": "could_change_decision",
+          "verification_action": "Class 4 cost estimate",
+          "base_npv": 4.790945480235057
+        },
+        {
+          "parameter": "opex",
+          "unit": "MUSD/yr",
+          "base_value": 0.9,
+          "adverse_value": 1.35,
+          "favourable_value": 0.7200000000000001,
+          "decision_threshold": null,
+          "npv_at_adverse": 2.02589028266795,
+          "npv_at_favourable": 5.896967559261897,
+          "swing": 3.8710772765939474,
+          "status": "no_change_within_range",
+          "verification_action": "OPEX estimate for the recovery package",
+          "base_npv": 4.790945480235057
+        },
+        {
+          "parameter": "discount_rate",
+          "unit": "fraction",
+          "base_value": 0.1,
+          "adverse_value": 0.12,
+          "favourable_value": 0.08000000000000002,
+          "decision_threshold": null,
+          "npv_at_adverse": 3.440076605744075,
+          "npv_at_favourable": 6.336297577898112,
+          "swing": 2.896220972154037,
+          "status": "no_change_within_range",
+          "verification_action": "Corporate hurdle rate (a policy choice, not verifiable)",
+          "base_npv": 4.790945480235057
+        },
+        {
+          "parameter": "availability",
+          "unit": "fraction",
+          "base_value": 0.92,
+          "adverse_value": 0.8464,
+          "favourable_value": 0.9568000000000001,
+          "decision_threshold": null,
+          "npv_at_adverse": 3.005261010205512,
+          "npv_at_favourable": 5.683787715249824,
+          "swing": 2.6785267050443125,
+          "status": "no_change_within_range",
+          "verification_action": "Reliability data for comparable recovery packages",
+          "base_npv": 4.790945480235057
+        },
+        {
+          "parameter": "q_routine",
+          "unit": "MMscfd",
+          "base_value": 4.0,
+          "adverse_value": 2.8,
+          "favourable_value": 5.0,
+          "decision_threshold": null,
+          "npv_at_adverse": 3.8445327111193968,
+          "npv_at_favourable": 4.790945480235057,
+          "swing": 0.9464127691156601,
+          "status": "no_change_within_range",
+          "verification_action": "Metered or reconciled routine flare flow (flare-duty split)",
+          "base_npv": 4.790945480235057
+        },
+        {
+          "parameter": "capture_efficiency",
+          "unit": "fraction",
+          "base_value": 0.9,
+          "adverse_value": 0.801,
+          "favourable_value": 0.9450000000000001,
+          "decision_threshold": null,
+          "npv_at_adverse": 4.790945480235057,
+          "npv_at_favourable": 4.790945480235057,
+          "swing": 0.0,
+          "status": "no_change_within_range",
+          "verification_action": "Flare-header pressure and composition survey; vendor capture estimate",
+          "base_npv": 4.790945480235057
+        }
+      ],
+      "verification_priorities": [
+        "fuel_value",
+        "capex"
+      ],
       "emissions": {
         "baseline_tco2_per_year": 58946.68466352252,
         "project_tco2_per_year": 5046.967917386658,
@@ -565,50 +716,50 @@
         "break_even_fuel_value_usd_mmbtu": 6.912503857165575,
         "tornado": [
           {
-            "parameter": "fuel_value",
-            "unit": "USD/MMBtu",
-            "low_value": 2.5,
-            "high_value": 6.0,
-            "npv_at_low": -15.705297119276032,
-            "npv_at_high": -3.247847853423658,
-            "base_npv": -13.21380726610556,
-            "swing": 12.457449265852375
-          },
-          {
             "parameter": "capex",
             "unit": "MUSD",
-            "low_value": 18.0,
-            "high_value": 9.0,
-            "npv_at_low": -14.21380726610556,
-            "npv_at_high": -5.213807266105559,
+            "low_value": 25.5,
+            "high_value": 12.75,
+            "npv_at_low": -21.713807266105558,
+            "npv_at_high": -8.96380726610556,
             "base_npv": -13.21380726610556,
-            "swing": 9.0
+            "swing": 12.749999999999998
+          },
+          {
+            "parameter": "fuel_value",
+            "unit": "USD/MMBtu",
+            "low_value": 2.0,
+            "high_value": 4.800000000000001,
+            "npv_at_low": -17.484932728683518,
+            "npv_at_high": -7.518973316001613,
+            "base_npv": -13.21380726610556,
+            "swing": 9.965959412681904
           },
           {
             "parameter": "opex",
             "unit": "MUSD/yr",
-            "low_value": 1.4,
-            "high_value": 0.7,
-            "npv_at_low": -15.057177397816963,
-            "npv_at_high": -10.755980423823686,
+            "low_value": 1.6500000000000001,
+            "high_value": 0.8800000000000001,
+            "npv_at_low": -16.593319174243135,
+            "npv_at_high": -11.86200250285053,
             "base_npv": -13.21380726610556,
-            "swing": 4.301196973993276
+            "swing": 4.731316671392605
           },
           {
             "parameter": "availability",
             "unit": "fraction",
-            "low_value": 0.85,
-            "high_value": 0.96,
-            "npv_at_low": -14.016160699270637,
-            "npv_at_high": -12.755319590011231,
+            "low_value": 0.8464,
+            "high_value": 0.9568000000000001,
+            "npv_at_low": -14.057424590119126,
+            "npv_at_high": -12.791998604098772,
             "base_npv": -13.21380726610556,
-            "swing": 1.260841109259406
+            "swing": 1.2654259860203538
           },
           {
             "parameter": "discount_rate",
             "unit": "fraction",
             "low_value": 0.12,
-            "high_value": 0.08,
+            "high_value": 0.08000000000000002,
             "npv_at_low": -13.518414884721347,
             "npv_at_high": -12.865345597263401,
             "base_npv": -13.21380726610556,
@@ -627,8 +778,8 @@
           {
             "parameter": "capture_efficiency",
             "unit": "fraction",
-            "low_value": 0.8,
-            "high_value": 0.95,
+            "low_value": 0.801,
+            "high_value": 0.9450000000000001,
             "npv_at_low": -13.21380726610556,
             "npv_at_high": -13.21380726610556,
             "base_npv": -13.21380726610556,
@@ -638,7 +789,7 @@
         "stress": {
           "low": {
             "label": "Low (P90)",
-            "npv_musd": -19.068009506015052,
+            "npv_musd": -29.515087600185407,
             "irr": null,
             "payback_years": null,
             "note": "Stress cases: probability not assigned."
@@ -652,9 +803,9 @@
           },
           "high": {
             "label": "High (P10)",
-            "npv_musd": 9.675727963685222,
-            "irr": 0.2838236863538621,
-            "payback_years": 3.233648118450975,
+            "npv_musd": -0.21078252579566414,
+            "irr": 0.0763207581778988,
+            "payback_years": 6.822876946867222,
             "note": "Stress cases: probability not assigned."
           }
         },
@@ -666,6 +817,154 @@
         ],
         "evidence": "synthetic"
       },
+      "params": {
+        "q_routine": 4.0,
+        "capture_efficiency": 0.9,
+        "fgr_capacity": 3.0,
+        "demand": 1.5,
+        "conditioning_efficiency": 0.95,
+        "availability": 0.92,
+        "lhv_recovered": 1150.0,
+        "lhv_reference": 1000.0,
+        "fuel_value": 3.2,
+        "power_kw_per_mmscfd": 180.0,
+        "power_cost": 60.0,
+        "opex": 1.1,
+        "capex": 17.0,
+        "discount_rate": 0.1,
+        "life_years": 10.0
+      },
+      "ranges": {
+        "q_routine": [
+          2.8,
+          5.0
+        ],
+        "fuel_value": [
+          2.0,
+          4.800000000000001
+        ],
+        "capex": [
+          25.5,
+          12.75
+        ],
+        "availability": [
+          0.8464,
+          0.9568000000000001
+        ],
+        "opex": [
+          1.6500000000000001,
+          0.8800000000000001
+        ],
+        "capture_efficiency": [
+          0.801,
+          0.9450000000000001
+        ],
+        "discount_rate": [
+          0.12,
+          0.08000000000000002
+        ]
+      },
+      "voi": [
+        {
+          "parameter": "capex",
+          "unit": "MUSD",
+          "base_value": 17.0,
+          "adverse_value": 25.5,
+          "favourable_value": 12.75,
+          "decision_threshold": null,
+          "npv_at_adverse": -21.713807266105558,
+          "npv_at_favourable": -8.96380726610556,
+          "swing": 12.749999999999998,
+          "status": "no_change_within_range",
+          "verification_action": "Class 4 cost estimate",
+          "base_npv": -13.21380726610556
+        },
+        {
+          "parameter": "fuel_value",
+          "unit": "USD/MMBtu",
+          "base_value": 3.2,
+          "adverse_value": 2.0,
+          "favourable_value": 4.800000000000001,
+          "decision_threshold": null,
+          "npv_at_adverse": -17.484932728683518,
+          "npv_at_favourable": -7.518973316001613,
+          "swing": 9.965959412681904,
+          "status": "no_change_within_range",
+          "verification_action": "Netback or fuel-displacement value agreement",
+          "base_npv": -13.21380726610556
+        },
+        {
+          "parameter": "opex",
+          "unit": "MUSD/yr",
+          "base_value": 1.1,
+          "adverse_value": 1.6500000000000001,
+          "favourable_value": 0.8800000000000001,
+          "decision_threshold": null,
+          "npv_at_adverse": -16.593319174243135,
+          "npv_at_favourable": -11.86200250285053,
+          "swing": 4.731316671392605,
+          "status": "no_change_within_range",
+          "verification_action": "OPEX estimate for the recovery package",
+          "base_npv": -13.21380726610556
+        },
+        {
+          "parameter": "availability",
+          "unit": "fraction",
+          "base_value": 0.92,
+          "adverse_value": 0.8464,
+          "favourable_value": 0.9568000000000001,
+          "decision_threshold": null,
+          "npv_at_adverse": -14.057424590119126,
+          "npv_at_favourable": -12.791998604098772,
+          "swing": 1.2654259860203538,
+          "status": "no_change_within_range",
+          "verification_action": "Reliability data for comparable recovery packages",
+          "base_npv": -13.21380726610556
+        },
+        {
+          "parameter": "discount_rate",
+          "unit": "fraction",
+          "base_value": 0.1,
+          "adverse_value": 0.12,
+          "favourable_value": 0.08000000000000002,
+          "decision_threshold": null,
+          "npv_at_adverse": -13.518414884721347,
+          "npv_at_favourable": -12.865345597263401,
+          "swing": 0.6530692874579458,
+          "status": "no_change_within_range",
+          "verification_action": "Corporate hurdle rate (a policy choice, not verifiable)",
+          "base_npv": -13.21380726610556
+        },
+        {
+          "parameter": "q_routine",
+          "unit": "MMscfd",
+          "base_value": 4.0,
+          "adverse_value": 2.8,
+          "favourable_value": 5.0,
+          "decision_threshold": null,
+          "npv_at_adverse": -13.21380726610556,
+          "npv_at_favourable": -13.21380726610556,
+          "swing": 0.0,
+          "status": "no_change_within_range",
+          "verification_action": "Metered or reconciled routine flare flow (flare-duty split)",
+          "base_npv": -13.21380726610556
+        },
+        {
+          "parameter": "capture_efficiency",
+          "unit": "fraction",
+          "base_value": 0.9,
+          "adverse_value": 0.801,
+          "favourable_value": 0.9450000000000001,
+          "decision_threshold": null,
+          "npv_at_adverse": -13.21380726610556,
+          "npv_at_favourable": -13.21380726610556,
+          "swing": 0.0,
+          "status": "no_change_within_range",
+          "verification_action": "Flare-header pressure and composition survey; vendor capture estimate",
+          "base_npv": -13.21380726610556
+        }
+      ],
+      "verification_priorities": [],
       "emissions": {
         "baseline_tco2_per_year": 35368.010798113515,
         "project_tco2_per_year": 3028.1807504319922,

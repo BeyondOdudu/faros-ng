@@ -13,7 +13,14 @@ Author: Oduduabasi Uwah.
 * **Guards**: missing values raise instead of becoming 0. Synthetic values cannot overwrite public ones. No
   regulatory cost, avoided penalty or carbon credit is counted. The enabler is never ranked. The LP always keeps a
   residual safe-disposal term.
-* **UI**: Streamlit AppTest checks that economics never render when blocked or rejected.
+* **UI**: Streamlit AppTest checks that economics never render when blocked or rejected, that every page renders
+  in all three modes, and that Monte Carlo appears only in synthetic mode.
+* **Value of information**: NPV at each reported threshold is ≈ 0 and the threshold lies inside its range. Inputs
+  marked `no_change_within_range` keep the NPV sign at both ends.
+* **Monte Carlo**: refused outside synthetic mode, reproducible with the fixed seed, P90 ≤ P50 ≤ P10, EVPI and
+  EVPPI ≥ 0.
+* **Operator upload**: unknown keys, synthetic values, names, coordinates and licence numbers are refused. The
+  template round-trips and is blocked until filled. Exports carry the banner, mode, run_id and credit.
 
 ## Known limitations
 

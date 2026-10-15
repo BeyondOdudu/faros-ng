@@ -15,8 +15,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .evidence import EvidenceClass, OperatingMode
 from .missingness import Missing
 
-ENGINE_VERSION = "0.1.0"
-ASSUMPTION_VERSION = "AR-2026-10-15"
+ENGINE_VERSION = "0.2.0"
+ASSUMPTION_VERSION = "AR-2026-10-15b"
 
 BANNER = ("Preliminary decision support. Not facility attribution, regulatory accounting, "
           "detailed design or investment approval.")
@@ -27,7 +27,7 @@ CREDIT = "Built by Oduduabasi Uwah"
 class Quantity(BaseModel):
     """A number that always carries its evidence class and missingness."""
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     value: float | None = None
     unit: str

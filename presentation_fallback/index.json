@@ -1,26 +1,32 @@
 {
   "D-01 (synthetic)": {
     "slug": "d-01_synthetic",
-    "run_id": "0c2b6a054a78b2d35ab61a1f8213d0039c97b248b6b958bdae69b84aad7c0867",
+    "run_id": "72a8307eef73393a7cf3831d88f57cbf659fb4efce303cf9ebefcf0545f5bf83",
     "decision": "screened",
     "economics_label": "economic_screen_positive_but_sensitive"
   },
   "D-01 (public view)": {
     "slug": "d-01_public_view",
-    "run_id": "07df8183b963d412cd95e610ae20d6643a1cf5e05582da882151957df7931627",
+    "run_id": "ac559c03e1d604c772c2b23385b8710f13dd8ef574e1740de12a1faae3b69bbb",
     "decision": "economics_blocked",
     "economics_label": "economics_blocked"
   },
   "D-02 (safety fail)": {
     "slug": "d-02_safety_fail",
-    "run_id": "087b1909f3ec73a5458db056ba327b0d6f4cf2e47e14af1c216650fdc12c2be5",
+    "run_id": "fce8932c26d55058f9ec6410b5788721855c0dd97037d31a96d9786d64bd57ed",
     "decision": "rejected",
     "economics_label": "economics_blocked"
   },
   "D-03 (unknown duty)": {
     "slug": "d-03_unknown_duty",
-    "run_id": "5ce1583175639ce0799976932bcff9487dd0db13062aaf0f883cb3dc287f67cb",
+    "run_id": "12b7a85744044dbba3c157c5a9b53f64ad8f3f6ddfcd8ca6834270ea1a3a79eb",
     "decision": "economics_blocked",
     "economics_label": "economics_blocked"
+  },
+  "O-01 (onshore synthetic)": {
+    "slug": "o-01_onshore_synthetic",
+    "run_id": "39b9babe4d433d6dc0aa510b19fea84e9524b78b936d977df37a6c0f51673b71",
+    "decision": "screened",
+    "economics_label": "economic_screen_positive_but_sensitive"
   }
 }

@@ -43,8 +43,51 @@ def test_safety_fail_case_shows_no_economics():
 
 
 def test_all_pages_render():
-    for page in sorted((ROOT / "faros_ng/pages").glob("*.py")):
-        if page.name == "__init__.py":
-            continue
-        at = _run(str(page), "PUBLIC_SCREENING")
-        assert not at.exception, page
+    for mode in ("PUBLIC_SCREENING", "SYNTHETIC_DEMONSTRATION", "SANITIZED_OPERATOR_REVIEW"):
+        for page in sorted((ROOT / "faros_ng/pages").glob("*.py")):
+            if page.name == "__init__.py":
+                continue
+            at = _run(str(page), mode)
+            assert not at.exception, (page, mode)
+
+
+def test_monte_carlo_toggle_synthetic_only():
+    at = _run(LAB, "SYNTHETIC_DEMONSTRATION")
+    assert len(at.toggle) >= 1
+    at.toggle[0].set_value(True).run()
+    assert not at.exception
+    assert any(m.label.startswith("P90 (low)") for m in at.metric)
+    assert len(_run(LAB, "PUBLIC_SCREENING").toggle) == 0
+
+
+def test_onshore_case_renders_lp():
+    at = AppTest.from_file(LAB, default_timeout=60)
+    at.session_state["mode"] = "SYNTHETIC_DEMONSTRATION"
+    at.run()
+    at.selectbox[0].set_value("O-01 (onshore synthetic)").run()
+    assert not at.exception
+    assert any("Allocation between competing" in s.value for s in at.subheader)
+
+
+def test_operator_mode_without_upload_offers_template_only():
+    at = _run(LAB, "SANITIZED_OPERATOR_REVIEW")
+    assert not at.exception
+    assert any("No case is loaded" in i.value for i in at.info)
+    assert not any("NPV" in m.label for m in at.metric)
+
+
+def test_operator_mode_with_sanitized_case_in_session():
+    import json
+
+    from faros_ng.cases import d01_synthetic
+    from faros_ng.core.case import CaseInput
+
+    data = json.loads(d01_synthetic().model_dump_json().replace('"synthetic"', '"observed"'))
+    data.update(mode="SANITIZED_OPERATOR_REVIEW", case_id="OP-01", title="Sanitized", description="De-identified.")
+    at = AppTest.from_file(LAB, default_timeout=60)
+    at.session_state["mode"] = "SANITIZED_OPERATOR_REVIEW"
+    at.session_state["operator_case"] = CaseInput.model_validate(data)
+    at.run()
+    assert not at.exception
+    assert any("NPV" in m.label for m in at.metric)
+    assert len(at.toggle) == 0  # no Monte Carlo outside synthetic mode

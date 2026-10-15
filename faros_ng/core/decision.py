@@ -18,6 +18,8 @@ from .flow import flow_balance
 from .gates import classify_duty, safety_gate, verification_gate
 from .optimization import allocate
 from .routes import ENABLERS, Reason, RouteStatus, screen_routes
+from .sanitize import validate_case_mode
+from .voi import decision_thresholds, verification_priorities
 from .schemas import ASSUMPTION_VERSION, BANNER, ENGINE_VERSION, EvidenceManifest, Quantity, make_run_id
 
 GROUP_SAFETY = "Safety design confirmation (operator)"
@@ -62,15 +64,23 @@ def _flat_params(case: CaseInput, route, q_routine: Quantity, enabler) -> tuple[
     return p, [], evid
 
 
+FRACTION_PARAMS = {"capture_efficiency", "conditioning_efficiency", "availability"}
+
+
 def _ranges(case: CaseInput, p: dict) -> dict[str, tuple[float, float]]:
+    """Stress multipliers -> absolute (adverse, favourable) values on this route's own base."""
     out = {}
-    for k, (lo, hi) in case.stress_low_high.items():
+    for k, (m_adv, m_fav) in case.stress_low_high.items():
         if k in p:
-            out[k] = (lo, hi)
+            adv, fav = p[k] * m_adv, p[k] * m_fav
+            if k in FRACTION_PARAMS:
+                adv, fav = min(max(adv, 0.0), 1.0), min(max(fav, 0.0), 1.0)
+            out[k] = (adv, fav)
     return out
 
 
 def evaluate_case(case: CaseInput, manifest: EvidenceManifest | None = None) -> dict[str, Any]:
+    validate_case_mode(case)  # synthetic values never cross into public or operator modes
     manifest = manifest or EvidenceManifest()
     run_id = make_run_id(manifest, case)
     safety = safety_gate(case)
@@ -167,9 +177,14 @@ def evaluate_case(case: CaseInput, manifest: EvidenceManifest | None = None) -> 
         if p is None:
             entry["economics"] = {"label": "not_calculated", "missing": missing}
         else:
-            econ = evaluate_economics(p, _ranges(case, p))
+            ranges = _ranges(case, p)
+            econ = evaluate_economics(p, ranges)
             econ["evidence"] = combine(evid).value
             entry["economics"] = econ
+            entry["params"] = p
+            entry["ranges"] = {k: list(v) for k, v in ranges.items()}
+            entry["voi"] = decision_thresholds(p, ranges)
+            entry["verification_priorities"] = verification_priorities(entry["voi"])
             entry["emissions"] = emissions_ledger(p, econ["npv_musd"], econ["bridge"]["recovery_power_mwh"])
             b = econ["bridge"]
             unit_value = ((b["gross_value_musd"] - b["recovery_power_cost_musd"]) / b["q_captured_mmscfd"]
@@ -189,10 +204,9 @@ def evaluate_case(case: CaseInput, manifest: EvidenceManifest | None = None) -> 
         result["optimization"] = allocate(alloc_inputs, q_avail)
 
     labels = [e["economics"]["label"] for e in per_route.values()]
-    result["economics_label"] = (EconLabel.POSITIVE_BUT_SENSITIVE.value if EconLabel.POSITIVE_BUT_SENSITIVE.value in labels
-                                 else EconLabel.POSITIVE.value if EconLabel.POSITIVE.value in labels
-                                 else EconLabel.NEGATIVE.value if EconLabel.NEGATIVE.value in labels
-                                 else "not_calculated")
+    # Overall label reports the best admitted route; each route keeps its own label.
+    order = [EconLabel.POSITIVE.value, EconLabel.POSITIVE_BUT_SENSITIVE.value, EconLabel.NEGATIVE.value]
+    result["economics_label"] = next((lab for lab in order if lab in labels), "not_calculated")
     result["decision"] = "screened"
     result["headline"] = {
         EconLabel.POSITIVE.value: "Screening economics positive for at least one admitted route (not an investment approval).",

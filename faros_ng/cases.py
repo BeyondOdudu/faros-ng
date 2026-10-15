@@ -34,15 +34,17 @@ def g(state: Tri, ev: E = SYN, note: str | None = None) -> GateInput:
 
 
 STRESS = {
-    # parameter: (adverse value, favourable value)
-    "q_routine": (2.8, 5.0),
-    "fuel_value": (2.5, 6.0),
-    "capex": (18.0, 9.0),
-    "availability": (0.85, 0.96),
-    "opex": (1.4, 0.7),
-    "capture_efficiency": (0.80, 0.95),
-    "discount_rate": (0.12, 0.08),
+    # parameter: (adverse multiplier, favourable multiplier) on each route's own base value
+    "q_routine": (0.70, 1.25),
+    "fuel_value": (0.625, 1.50),
+    "capex": (1.50, 0.75),
+    "availability": (0.92, 1.04),
+    "opex": (1.50, 0.80),
+    "capture_efficiency": (0.89, 1.05),
+    "discount_rate": (1.20, 0.80),
 }
+
+NA_VALUE = Quantity.absent("USD/MMBtu", Missing.NOT_APPLICABLE, E.ASSUMED, note="enabler has no benefit of its own")
 
 
 def d01_synthetic() -> CaseInput:
@@ -87,7 +89,7 @@ def d01_synthetic() -> CaseInput:
                        destination_available=g(Tri.PASS), gas_specification_known=g(Tri.PASS),
                        compression_power_sufficient=g(Tri.PASS), space_weight_verified=g(Tri.UNKNOWN),
                        demand=q(3.0, "MMscfd"), capex_musd=q(8.0, "MUSD"), opex_musd_per_year=q(0.5, "MUSD/yr"),
-                       benefit_basis="enabler: no benefit of its own", fuel_value_usd_per_mmbtu=q(0.0, "USD/MMBtu")),
+                       benefit_basis="enabler: no benefit of its own", fuel_value_usd_per_mmbtu=NA_VALUE),
             RouteInput(route=RouteId.FUEL_GAS_SUBSTITUTION,
                        destination_available=g(Tri.PASS), gas_specification_known=g(Tri.PASS),
                        compression_power_sufficient=g(Tri.PASS), space_weight_verified=g(Tri.PASS),
@@ -164,9 +166,100 @@ def d03_unknown_duty() -> CaseInput:
                                 "streams": streams, "verification": verif})
 
 
+def o01_onshore_synthetic() -> CaseInput:
+    """SYNTHETIC onshore flow station: exercises the onshore routes and the asset-context gate."""
+    P, U, F = Tri.PASS, Tri.UNKNOWN, Tri.FAIL
+
+    def route(rid, dest, spec, power, space, demand, capex, opex, basis, value, ev=E.SCENARIO):
+        return RouteInput(route=rid, destination_available=g(dest), gas_specification_known=g(spec),
+                          compression_power_sufficient=g(power), space_weight_verified=g(space),
+                          demand=q(demand, "MMscfd"), capex_musd=q(capex, "MUSD"),
+                          opex_musd_per_year=q(opex, "MUSD/yr"), benefit_basis=basis,
+                          fuel_value_usd_per_mmbtu=value if isinstance(value, Quantity) else q(value, "USD/MMBtu", ev))
+
+    return CaseInput(
+        case_id="O-01",
+        title="O-01 synthetic onshore flow station",
+        mode=OperatingMode.SYNTHETIC_DEMONSTRATION,
+        asset_context=AssetContext.ONSHORE,
+        description="Fabricated onshore associated-gas flow station. Not any real facility.",
+        streams=[
+            FlareStream(name="Associated gas from separators (continuous)", duty=FlareDuty.ROUTINE,
+                        flow=q(6.0, "MMscfd")),
+            FlareStream(name="Planned maintenance flaring", duty=FlareDuty.MAINTENANCE, flow=q(0.4, "MMscfd")),
+            FlareStream(name="Pilot", duty=FlareDuty.PILOT, flow=q(0.1, "MMscfd")),
+            FlareStream(name="Emergency relief (annualised)", duty=FlareDuty.EMERGENCY, flow=q(0.3, "MMscfd")),
+        ],
+        safety=SafetyGates(safe_bypass_to_flare_retained=g(P), emergency_relief_capacity_unaffected=g(P),
+                           purge_and_pilot_retained=g(P), oxygen_ingress_controlled=g(P)),
+        verification=VerificationGates(flare_duty_classification_verified=g(P), routine_flow_basis_verified=g(P)),
+        recovery=RecoveryParameters(
+            capture_efficiency=q(0.92, "fraction", E.ASSUMED),
+            fgr_capacity_mmscfd=q(3.8, "MMscfd"),
+            conditioning_efficiency=q(0.93, "fraction", E.ASSUMED),
+            availability=q(0.90, "fraction", E.ASSUMED),
+            lhv_recovered_btu_scf=q(1250.0, "Btu/scf"),
+            lhv_reference_btu_scf=q(1000.0, "Btu/scf", E.ASSUMED),
+            recovery_power_kw_per_mmscfd=q(160.0, "kW per MMscfd", E.ASSUMED),
+            power_cost_usd_per_mwh=q(70.0, "USD/MWh", E.ASSUMED),
+        ),
+        finance=FinanceParameters(discount_rate=q(0.10, "fraction", E.ASSUMED), project_life_years=10),
+        routes=[
+            route(RouteId.LP_FLARE_GAS_RECOVERY, P, P, P, P, 3.8, 10.0, 0.6, "enabler: no benefit of its own",
+                  NA_VALUE),
+            route(RouteId.GAS_TO_POWER, P, P, P, P, 3.0, 4.0, 0.5,
+                  "gas sold to an existing power plant (energy basis)", 3.0),
+            route(RouteId.CNG, P, U, P, P, 1.0, 8.0, 1.0, "CNG displacing diesel for industrial users (energy basis)",
+                  7.0),
+            route(RouteId.PIPELINE, U, P, P, P, 4.0, 12.0, 0.4, "sales gas into a trunk line (energy basis)", 2.8),
+            route(RouteId.MINI_LNG, F, P, P, P, 2.0, 40.0, 2.5, "small-scale LNG to off-grid buyers", 8.0),
+            route(RouteId.LPG_NGL, P, P, F, P, 1.5, 15.0, 1.2, "LPG/NGL liquids value (energy basis)", 9.0),
+            route(RouteId.EXPORT_TIE_IN, P, P, P, P, 2.0, 9.0, 0.6, "deepwater export route", 3.2),
+        ],
+        stress_low_high=STRESS,
+    )
+
+
+def operator_template() -> CaseInput:
+    """Blank SANITIZED_OPERATOR_REVIEW case: every operator input absent, every gate unknown."""
+    NA = Missing.NOT_AVAILABLE
+
+    def blank(unit):
+        return unk(unit, NA, note="operator to supply: set value, set missing to null, choose evidence class")
+
+    def r(rid, reservoir=False):
+        return RouteInput(route=rid, reservoir_acceptance=GateInput() if reservoir else None,
+                          demand=blank("MMscfd"), capex_musd=blank("MUSD"), opex_musd_per_year=blank("MUSD/yr"),
+                          benefit_basis="operator to state the single valuation basis",
+                          fuel_value_usd_per_mmbtu=blank("USD/MMBtu"))
+
+    return CaseInput(
+        case_id="OP-XX",
+        title="Sanitized operator case (template)",
+        mode=OperatingMode.SANITIZED_OPERATOR_REVIEW,
+        asset_context=AssetContext.DEEPWATER_FPSO,
+        description="De-identified. Do not include names, coordinates, licence numbers or header conditions.",
+        streams=[FlareStream(name=f"Stream {i + 1}", duty=d, flow=blank("MMscfd"))
+                 for i, d in enumerate([FlareDuty.ROUTINE, FlareDuty.MAINTENANCE, FlareDuty.PILOT,
+                                        FlareDuty.PROCESS_UPSET])],
+        safety=SafetyGates(),
+        verification=VerificationGates(),
+        recovery=RecoveryParameters(
+            capture_efficiency=blank("fraction"), fgr_capacity_mmscfd=blank("MMscfd"),
+            conditioning_efficiency=blank("fraction"), availability=blank("fraction"),
+            lhv_recovered_btu_scf=blank("Btu/scf"), lhv_reference_btu_scf=q(1000.0, "Btu/scf", E.ASSUMED),
+            recovery_power_kw_per_mmscfd=blank("kW per MMscfd"), power_cost_usd_per_mwh=blank("USD/MWh")),
+        finance=FinanceParameters(discount_rate=q(0.10, "fraction", E.ASSUMED), project_life_years=10),
+        routes=[r(RouteId.LP_FLARE_GAS_RECOVERY), r(RouteId.FUEL_GAS_SUBSTITUTION), r(RouteId.EXPORT_TIE_IN),
+                r(RouteId.GAS_REINJECTION, reservoir=True)],
+        stress_low_high=STRESS,
+    )
+
+
 ALL_CASES = {
     "D-01 (synthetic)": d01_synthetic,
     "D-01 (public view)": d01_public,
     "D-02 (safety fail)": d02_safety_fail,
     "D-03 (unknown duty)": d03_unknown_duty,
+    "O-01 (onshore synthetic)": o01_onshore_synthetic,
 }

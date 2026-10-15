@@ -57,6 +57,12 @@ Reason codes: `DESTINATION_UNAVAILABLE`, `RESERVOIR_ACCEPTANCE_UNKNOWN`, `GAS_SP
 `SAFETY_GATE_UNKNOWN`, `FLARE_DUTY_UNVERIFIED`, `DESTINATION_AVAILABILITY_UNKNOWN`, `RESERVOIR_ACCEPTANCE_FAILED`,
 `COMPRESSION_POWER_UNKNOWN`.
 
+## Value-of-information statuses
+
+`could_change_decision`: a value inside the stated range makes NPV = 0, and the threshold is reported.
+`no_change_within_range`: NPV keeps its sign across the whole range, so verifying this input cannot change the
+screening decision. Discount rate is a policy choice and is never listed as a verification priority.
+
 ## Economic result labels
 
 `economics_blocked`, `economic_screen_positive`, `economic_screen_negative`,

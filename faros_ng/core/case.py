@@ -9,10 +9,16 @@ from __future__ import annotations
 
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .evidence import EvidenceClass, OperatingMode
 from .schemas import Quantity
+
+
+class Strict(BaseModel):
+    """Unknown keys are refused, so nothing (e.g. coordinates) can ride along unseen in an upload."""
+
+    model_config = ConfigDict(extra="forbid")
 
 
 class Tri(str, Enum):
@@ -21,7 +27,7 @@ class Tri(str, Enum):
     FAIL = "fail"
 
 
-class GateInput(BaseModel):
+class GateInput(Strict):
     state: Tri = Tri.UNKNOWN
     evidence: EvidenceClass = EvidenceClass.ASSUMED
     note: str | None = None
@@ -37,7 +43,7 @@ class FlareDuty(str, Enum):
     UNKNOWN = "unknown"
 
 
-class FlareStream(BaseModel):
+class FlareStream(Strict):
     name: str
     duty: FlareDuty
     flow: Quantity  # MMscfd
@@ -66,7 +72,7 @@ class RouteId(str, Enum):
     LPG_NGL = "lpg_ngl"
 
 
-class RouteInput(BaseModel):
+class RouteInput(Strict):
     route: RouteId
     destination_available: GateInput = Field(default_factory=GateInput)
     gas_specification_known: GateInput = Field(default_factory=GateInput)
@@ -80,7 +86,7 @@ class RouteInput(BaseModel):
     fuel_value_usd_per_mmbtu: Quantity
 
 
-class SafetyGates(BaseModel):
+class SafetyGates(Strict):
     """Non-compensatory: any FAIL rejects, any UNKNOWN blocks economics."""
 
     safe_bypass_to_flare_retained: GateInput = Field(default_factory=GateInput)
@@ -89,12 +95,12 @@ class SafetyGates(BaseModel):
     oxygen_ingress_controlled: GateInput = Field(default_factory=GateInput)
 
 
-class VerificationGates(BaseModel):
+class VerificationGates(Strict):
     flare_duty_classification_verified: GateInput = Field(default_factory=GateInput)
     routine_flow_basis_verified: GateInput = Field(default_factory=GateInput)
 
 
-class RecoveryParameters(BaseModel):
+class RecoveryParameters(Strict):
     capture_efficiency: Quantity  # eta_c, fraction
     fgr_capacity_mmscfd: Quantity  # C_FGR
     conditioning_efficiency: Quantity  # eta_p, fraction delivered after conditioning
@@ -105,13 +111,13 @@ class RecoveryParameters(BaseModel):
     power_cost_usd_per_mwh: Quantity
 
 
-class FinanceParameters(BaseModel):
+class FinanceParameters(Strict):
     discount_rate: Quantity
     project_life_years: int = 10
     capex_year0_fraction: float = 1.0
 
 
-class CaseInput(BaseModel):
+class CaseInput(Strict):
     case_id: str
     title: str
     mode: OperatingMode
@@ -125,4 +131,5 @@ class CaseInput(BaseModel):
     routes: list[RouteInput]
     stress_low_high: dict[str, tuple[float, float]] = Field(
         default_factory=dict,
-        description="Parameter -> (low, high) multipliers or values used for stress cases and tornado.")
+        description=("Parameter -> (adverse multiplier, favourable multiplier) applied to each route's own base "
+                     "value for stress cases, tornado and decision thresholds. Fractions are clipped to [0, 1]."))

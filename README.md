@@ -31,6 +31,26 @@ Every screen and export shows one of three modes, and values never cross modes s
 | `SANITIZED_OPERATOR_REVIEW` | Operator-supplied, de-identified inputs |
 | `SYNTHETIC_DEMONSTRATION` | Fabricated inputs. Demo case D-01 is a synthetic deepwater FPSO and not any real facility |
 
+## Where verification money can change the decision
+
+For each admitted route, the scenario lab shows **decision thresholds**: for each uncertain input, whether some
+value inside its stated range flips the sign of NPV, at what value, and which confirmation would resolve it. Inputs
+that cannot flip the result are listed too, because verification spent on them cannot change the decision. In
+`SYNTHETIC_DEMONSTRATION` only, a fixed-seed Monte Carlo (documented triangular distributions and correlations)
+adds P90/P50/P10, P(NPV < 0), EVPI and per-input EVPPI.
+
+## Sanitized operator review
+
+1. Switch the sidebar to `SANITIZED_OPERATOR_REVIEW`.
+2. Download the blank template (also in `docs/templates/operator_case_template.json`). Every operator input
+   starts as `not_available` and every gate as `unknown`.
+3. For each value you supply, set `value`, set `missing` to `null` and pick an `evidence` class (`verified`,
+   `observed`, `derived`, `assumed` or `scenario`). Set each gate `state` to `pass`, `unknown` or `fail`.
+4. Upload the file. It is held in the browser session only and never written to disk. FAROS refuses files with
+   unknown keys, synthetic values, coordinate-like text, licence numbers or names on the deny-list.
+
+Every export (Markdown report or full JSON run) carries the banner, mode, run_id and credit.
+
 ## Quick start (Windows)
 
 ```powershell
@@ -55,7 +75,8 @@ faros_ng/data/adapters/     worldbank, (nosdra, tropomi_gee, era5_gee, vnf_defer
 faros_ng/data/snapshots/    immutable raw data (gitignored if large) + Nigeria extracts + checksum manifests
 faros_ng/countries/ng/      country pack: AOI, prices, regulations as dated context, asset candidates
 faros_ng/pages/             Streamlit pages
-faros_ng/cases.py           D-01 synthetic / public view, D-02 and D-03 failure cases
+faros_ng/cases.py           D-01 synthetic / public view, D-02 and D-03 failure cases, O-01 onshore,
+                            blank operator template
 tests/                      pytest (engine) + Streamlit AppTest (blocked-economics suppression)
 presentation_fallback/      offline synthetic inputs and precomputed outputs
 docs/                       assumption register, data dictionary, validation and limitations, pilot roadmap

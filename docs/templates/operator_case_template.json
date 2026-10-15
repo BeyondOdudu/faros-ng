@@ -1,0 +1,437 @@
+{
+  "case_id": "OP-XX",
+  "title": "Sanitized operator case (template)",
+  "mode": "SANITIZED_OPERATOR_REVIEW",
+  "asset_context": "deepwater_fpso",
+  "description": "De-identified. Do not include names, coordinates, licence numbers or header conditions.",
+  "streams": [
+    {
+      "name": "Stream 1",
+      "duty": "routine",
+      "flow": {
+        "value": null,
+        "unit": "MMscfd",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "duty_evidence": "assumed"
+    },
+    {
+      "name": "Stream 2",
+      "duty": "maintenance",
+      "flow": {
+        "value": null,
+        "unit": "MMscfd",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "duty_evidence": "assumed"
+    },
+    {
+      "name": "Stream 3",
+      "duty": "pilot",
+      "flow": {
+        "value": null,
+        "unit": "MMscfd",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "duty_evidence": "assumed"
+    },
+    {
+      "name": "Stream 4",
+      "duty": "process_upset",
+      "flow": {
+        "value": null,
+        "unit": "MMscfd",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "duty_evidence": "assumed"
+    }
+  ],
+  "safety": {
+    "safe_bypass_to_flare_retained": {
+      "state": "unknown",
+      "evidence": "assumed",
+      "note": null
+    },
+    "emergency_relief_capacity_unaffected": {
+      "state": "unknown",
+      "evidence": "assumed",
+      "note": null
+    },
+    "purge_and_pilot_retained": {
+      "state": "unknown",
+      "evidence": "assumed",
+      "note": null
+    },
+    "oxygen_ingress_controlled": {
+      "state": "unknown",
+      "evidence": "assumed",
+      "note": null
+    }
+  },
+  "verification": {
+    "flare_duty_classification_verified": {
+      "state": "unknown",
+      "evidence": "assumed",
+      "note": null
+    },
+    "routine_flow_basis_verified": {
+      "state": "unknown",
+      "evidence": "assumed",
+      "note": null
+    }
+  },
+  "recovery": {
+    "capture_efficiency": {
+      "value": null,
+      "unit": "fraction",
+      "evidence": "assumed",
+      "missing": "not_available",
+      "source_id": null,
+      "note": "operator to supply: set value, set missing to null, choose evidence class"
+    },
+    "fgr_capacity_mmscfd": {
+      "value": null,
+      "unit": "MMscfd",
+      "evidence": "assumed",
+      "missing": "not_available",
+      "source_id": null,
+      "note": "operator to supply: set value, set missing to null, choose evidence class"
+    },
+    "conditioning_efficiency": {
+      "value": null,
+      "unit": "fraction",
+      "evidence": "assumed",
+      "missing": "not_available",
+      "source_id": null,
+      "note": "operator to supply: set value, set missing to null, choose evidence class"
+    },
+    "availability": {
+      "value": null,
+      "unit": "fraction",
+      "evidence": "assumed",
+      "missing": "not_available",
+      "source_id": null,
+      "note": "operator to supply: set value, set missing to null, choose evidence class"
+    },
+    "lhv_recovered_btu_scf": {
+      "value": null,
+      "unit": "Btu/scf",
+      "evidence": "assumed",
+      "missing": "not_available",
+      "source_id": null,
+      "note": "operator to supply: set value, set missing to null, choose evidence class"
+    },
+    "lhv_reference_btu_scf": {
+      "value": 1000.0,
+      "unit": "Btu/scf",
+      "evidence": "assumed",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "recovery_power_kw_per_mmscfd": {
+      "value": null,
+      "unit": "kW per MMscfd",
+      "evidence": "assumed",
+      "missing": "not_available",
+      "source_id": null,
+      "note": "operator to supply: set value, set missing to null, choose evidence class"
+    },
+    "power_cost_usd_per_mwh": {
+      "value": null,
+      "unit": "USD/MWh",
+      "evidence": "assumed",
+      "missing": "not_available",
+      "source_id": null,
+      "note": "operator to supply: set value, set missing to null, choose evidence class"
+    }
+  },
+  "finance": {
+    "discount_rate": {
+      "value": 0.1,
+      "unit": "fraction",
+      "evidence": "assumed",
+      "missing": null,
+      "source_id": null,
+      "note": null
+    },
+    "project_life_years": 10,
+    "capex_year0_fraction": 1.0
+  },
+  "routes": [
+    {
+      "route": "lp_flare_gas_recovery",
+      "destination_available": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "gas_specification_known": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "compression_power_sufficient": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "space_weight_verified": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "reservoir_acceptance": null,
+      "demand": {
+        "value": null,
+        "unit": "MMscfd",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "capex_musd": {
+        "value": null,
+        "unit": "MUSD",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "opex_musd_per_year": {
+        "value": null,
+        "unit": "MUSD/yr",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "benefit_basis": "operator to state the single valuation basis",
+      "fuel_value_usd_per_mmbtu": {
+        "value": null,
+        "unit": "USD/MMBtu",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      }
+    },
+    {
+      "route": "fuel_gas_substitution",
+      "destination_available": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "gas_specification_known": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "compression_power_sufficient": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "space_weight_verified": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "reservoir_acceptance": null,
+      "demand": {
+        "value": null,
+        "unit": "MMscfd",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "capex_musd": {
+        "value": null,
+        "unit": "MUSD",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "opex_musd_per_year": {
+        "value": null,
+        "unit": "MUSD/yr",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "benefit_basis": "operator to state the single valuation basis",
+      "fuel_value_usd_per_mmbtu": {
+        "value": null,
+        "unit": "USD/MMBtu",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      }
+    },
+    {
+      "route": "export_tie_in",
+      "destination_available": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "gas_specification_known": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "compression_power_sufficient": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "space_weight_verified": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "reservoir_acceptance": null,
+      "demand": {
+        "value": null,
+        "unit": "MMscfd",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "capex_musd": {
+        "value": null,
+        "unit": "MUSD",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "opex_musd_per_year": {
+        "value": null,
+        "unit": "MUSD/yr",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "benefit_basis": "operator to state the single valuation basis",
+      "fuel_value_usd_per_mmbtu": {
+        "value": null,
+        "unit": "USD/MMBtu",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      }
+    },
+    {
+      "route": "gas_reinjection",
+      "destination_available": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "gas_specification_known": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "compression_power_sufficient": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "space_weight_verified": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "reservoir_acceptance": {
+        "state": "unknown",
+        "evidence": "assumed",
+        "note": null
+      },
+      "demand": {
+        "value": null,
+        "unit": "MMscfd",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "capex_musd": {
+        "value": null,
+        "unit": "MUSD",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "opex_musd_per_year": {
+        "value": null,
+        "unit": "MUSD/yr",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      },
+      "benefit_basis": "operator to state the single valuation basis",
+      "fuel_value_usd_per_mmbtu": {
+        "value": null,
+        "unit": "USD/MMBtu",
+        "evidence": "assumed",
+        "missing": "not_available",
+        "source_id": null,
+        "note": "operator to supply: set value, set missing to null, choose evidence class"
+      }
+    }
+  ],
+  "stress_low_high": {
+    "q_routine": [
+      0.7,
+      1.25
+    ],
+    "fuel_value": [
+      0.625,
+      1.5
+    ],
+    "capex": [
+      1.5,
+      0.75
+    ],
+    "availability": [
+      0.92,
+      1.04
+    ],
+    "opex": [
+      1.5,
+      0.8
+    ],
+    "capture_efficiency": [
+      0.89,
+      1.05
+    ],
+    "discount_rate": [
+      1.2,
+      0.8
+    ]
+  }
+}

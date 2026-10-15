@@ -1,6 +1,6 @@
 # Assumption register
 
-Version `AR-2026-10-15`. Author: Oduduabasi Uwah. Every value is tagged with an evidence class. A value marked
+Version `AR-2026-10-15b`. Author: Oduduabasi Uwah. Every value is tagged with an evidence class. A value marked
 `assumed` here is an engineering default, not a measurement.
 
 ## Engineering and economic defaults (D-01 synthetic case)
@@ -22,7 +22,34 @@ Version `AR-2026-10-15`. Author: Oduduabasi Uwah. Every value is tagged with an 
 | A-13 | CO₂ factor | 56.1 t/TJ (NCV) → 0.0592 t/MMBtu | assumed | IPCC 2006 default for natural gas |
 | A-14 | Flare combustion efficiency | 0.98 | assumed | CO₂-only ledger. Methane slip excluded |
 | A-15 | Recovery power CO₂ | 0.55 t/MWh | assumed | Simple-cycle gas turbine |
-| A-16 | Stress ranges | see `faros_ng/cases.py::STRESS` | scenario | (adverse, favourable). Probability not assigned |
+| A-16 | Stress ranges | multipliers on each route's own base: routine flow 0.70/1.25, fuel value 0.625/1.50, capex 1.50/0.75, opex 1.50/0.80, availability 0.92/1.04, capture efficiency 0.89/1.05, discount rate 1.20/0.80 | scenario | (adverse, favourable). Fractions clipped to [0, 1]. Probability not assigned. Also the bounds for decision thresholds and Monte Carlo |
+
+## Monte Carlo (SYNTHETIC_DEMONSTRATION only)
+
+| ID | Item | Value | Note |
+|---|---|---|---|
+| M-01 | Distribution | Triangular (min, mode = base, max) from the A-16 range | Documented assumption, not measured uncertainty |
+| M-02 | Correlations (Gaussian copula) | capex~opex 0.5; capture efficiency~availability 0.3; routine flow~fuel value 0 | Larger packages cost more to run; better-engineered systems capture and run better |
+| M-03 | Held fixed | discount rate, project life | Policy choices, not uncertainties |
+| M-04 | Samples, seed | 4,000; seed 20261104 | Reproducible run to run |
+| M-05 | EVPI / EVPPI | Invest vs do-not-invest decision; EVPPI by 20 quantile bins per input | Upper bound on what resolving that uncertainty is worth |
+
+The engine refuses to run Monte Carlo in PUBLIC_SCREENING or SANITIZED_OPERATOR_REVIEW (`ModeViolation`). Outside
+synthetic mode, value of information is given as **decision thresholds** instead: for each input, whether a value
+inside its stated range flips the sign of NPV, and at what value.
+
+## O-01 synthetic onshore flow station
+
+| ID | Parameter | Value | Class |
+|---|---|---|---|
+| O-01a | Routine flow / maintenance / pilot / emergency | 6.0 / 0.4 / 0.1 / 0.3 MMscfd | synthetic |
+| O-01b | FGR capacity (shared constraint) | 3.8 MMscfd | synthetic |
+| O-01c | Capture / conditioning / availability | 0.92 / 0.93 / 0.90 | assumed |
+| O-01d | LHV recovered | 1250 Btu/scf | synthetic |
+| O-01e | Gas-to-power: demand, capex, opex, value | 3.0 MMscfd, 4 MUSD, 0.5 MUSD/yr, 3.0 USD/MMBtu | synthetic / scenario |
+| O-01f | CNG: demand, capex, opex, value | 1.0 MMscfd, 8 MUSD, 1.0 MUSD/yr, 7.0 USD/MMBtu (diesel displacement) | synthetic / scenario |
+| O-01g | Enabler (LP FGR) capex, opex | 10 MUSD, 0.6 MUSD/yr | synthetic |
+| O-01h | Route outcomes forced for demonstration | pipeline destination unknown; mini-LNG destination unavailable; LPG/NGL compression power insufficient; export tie-in not applicable onshore | synthetic |
 
 ## Data and method choices (picked as defaults so work could continue)
 
@@ -39,3 +66,8 @@ Version `AR-2026-10-15`. Author: Oduduabasi Uwah. Every value is tagged with an 
 | D-09 | Refusals are grouped into three themes: safety design, flare duty and routine flow, destination and route | Gives a short, actionable confirmation list |
 | D-10 | NUPRC Tier 2 (Q3 2026) and Tier 3 (by January 2027) appear only as dated context | Never a cost or penalty in the model |
 | D-11 | Dependencies are pinned to older wheels (numpy 2.2.6, pandas 2.2.3, PuLP 2.9.0) | Windows Smart App Control blocked newer unsigned binaries |
+| D-12 | The LP allocates captured gas between admitted routes as if both were built, by net value per MMscfd (gross energy value minus recovery power). It ignores capex | An operating allocation, not an investment choice. Standalone route economics carry capex |
+| D-13 | Operator cases are uploaded as JSON, held in the browser session only, never written to disk. Unknown keys, synthetic values, names on the deny-list, coordinate-like text and licence numbers are refused, not silently cleaned | Confidentiality. The deny-list is `faros_ng/countries/ng/sanitization_denylist.txt` |
+| D-14 | Synthetic-class values are refused outside SYNTHETIC_DEMONSTRATION, and operator-verified values are refused in PUBLIC_SCREENING | Values never cross modes silently |
+| D-15 | When several admitted routes differ, the overall label reports the best route. Each route keeps its own label | One weak route should not hide a positive one, or the reverse |
+| D-16 | LPG/NGL recovery is treated as taking a volume share of captured gas in the LP | Screening simplification. Liquids extraction really strips a fraction of each molecule stream |
