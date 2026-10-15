@@ -1,13 +1,17 @@
-"""Presentation mode: offline walk-through from precomputed synthetic outputs.
+"""Presentation mode: offline walk-through from precomputed synthetic outputs and local public snapshots.
 
 Author: Oduduabasi Uwah (FAROS-NG)
 """
 import json
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
 
-from faros_ng.ui import footer, header
+from faros_ng.core.persistence import annual_persistence
+from faros_ng.core.priority import portfolio
+from faros_ng.data.adapters.worldbank import complete_site_years
+from faros_ng.ui import SNAP, footer, header
 
 header("Presentation mode")
 FB = Path(__file__).resolve().parents[2] / "presentation_fallback"
@@ -18,26 +22,54 @@ def load(name: str) -> dict:
     return json.loads((FB / f"{index[name]['slug']}.output.json").read_text())
 
 
-steps = ["1 · The question", "2 · Same asset, two modes", "3 · Why refusal is the right answer",
-         "4 · Synthetic screen", "5 · Where the money is"]
-step = st.radio("Step", steps, horizontal=True, label_visibility="collapsed")
-st.caption("Runs from presentation_fallback/ with no network. All numbers are from synthetic case D-01, "
-           "which is not any real facility.")
+QUESTION, VERIFY, MODES, REFUSAL, SCREEN, MONEY = (
+    "1 · The question", "2 · Where to verify", "3 · Same asset, two modes", "4 · Why refusal is right",
+    "5 · Synthetic screen", "6 · Where the money is")
+step = st.radio("Step", [QUESTION, VERIFY, MODES, REFUSAL, SCREEN, MONEY], horizontal=True,
+                label_visibility="collapsed")
+st.caption("Runs from presentation_fallback/ and local data snapshots with no network. Case numbers come from "
+           "synthetic case D-01, which is not any real facility.")
 
 pub, syn = load("D-01 (public view)"), load("D-01 (synthetic)")
 
-if step == steps[0]:
+
+@st.cache_data(show_spinner=False)
+def national():
+    obs = pd.read_csv(SNAP / "ng_worldbank_2026_observations.csv")
+    ctx = pd.read_csv(SNAP / "ng_site_context.csv")
+    last = int(obs["year"].max())
+    y = obs[obs["year"] == last]
+    pers = annual_persistence(complete_site_years(obs), range(last - 4, last + 1))
+    pf = portfolio(y, pers, ctx)
+    return last, y, pf[pf["value"].notna()]
+
+
+last, y, pf = national()
+
+if step == QUESTION:
     st.markdown("### Which flares are worth recovering, and which claims can we not yet make?")
-    st.markdown("Nigeria flared **6.60 bcm in 2025** across 476 satellite-detected sites (World Bank 2026 "
-                "tracker). FAROS-NG screens the candidates and then refuses to price any of them until safety, "
-                "flare duty and a destination are confirmed.")
-elif step == steps[1]:
+    st.markdown(f"Nigeria has **{y['flare_site_id'].nunique()} catalogued flare sites**. In {last}, "
+                f"**{int(y['value'].notna().sum())}** were detected, flaring **{y['value'].sum() / 1000:.2f} bcm** "
+                "(World Bank 2026 tracker). FAROS-NG ranks where verification could matter, then refuses to price "
+                "any site until safety, flare duty and a destination are confirmed.")
+elif step == VERIFY:
+    g = pf.groupby("priority").agg(sites=("flare_site_id", "size"), volume=("value", "sum"))
+    c = st.columns(3)
+    for col, lvl in zip(c, ["high", "medium", "low"]):
+        col.metric(f"{lvl.title()} verification priority", f"{int(g.loc[lvl, 'sites']) if lvl in g.index else 0} sites",
+                   f"{(g.loc[lvl, 'volume'] if lvl in g.index else 0) / pf['value'].sum():.0%} of {last} volume",
+                   delta_color="off")
+    st.markdown("**High**: confirming that at most half of a site's observed flaring is routine would put a generic "
+                "recovery package at break-even. This is where a flare-duty survey is worth paying for.")
+    st.caption("Generic archetype costs are assumed (register G-01 to G-04). This is a verification priority, not "
+               "an economic result for any site.")
+elif step == MODES:
     a, b = st.columns(2)
     with a:
         st.markdown("#### PUBLIC_SCREENING")
         st.warning(pub["headline"])
-        for g in pub["required_confirmations"]:
-            st.markdown(f"- **{g['group']}** ({len(g['items'])} items)")
+        for gr in pub["required_confirmations"]:
+            st.markdown(f"- **{gr['group']}** ({len(gr['items'])} items)")
         st.caption(f"run_id {pub['run_id'][:16]}…")
     with b:
         st.markdown("#### SYNTHETIC_DEMONSTRATION")
@@ -45,14 +77,14 @@ elif step == steps[1]:
         e = syn["per_route"]["fuel_gas_substitution"]["economics"]
         st.metric("Fuel-gas substitution NPV (MUSD)", f"{e['npv_musd']:.1f}")
         st.caption(f"run_id {syn['run_id'][:16]}…")
-elif step == steps[2]:
+elif step == REFUSAL:
     st.markdown("""
 - Satellite volume is **annual and duty-blind**: it cannot separate routine flaring from upset, emergency, purge or pilot flaring.
 - World Bank and NOSDRA both use **VIIRS**, so they count as one confirmation, not two.
-- TROPOMI methane is regional context. Over the Niger Delta, **under 1 %** of cells have a valid retrieval in the wet season.
+- TROPOMI methane is regional context. Over the Niger Delta, **about 1 %** of cells have a valid retrieval in the wet season.
 - A failed safety gate rejects the case whatever the NPV. Nothing is traded off in a weighted score.
 """)
-elif step == steps[3]:
+elif step == SCREEN:
     e = syn["per_route"]["fuel_gas_substitution"]
     ec = e["economics"]
     c = st.columns(4)
@@ -61,13 +93,15 @@ elif step == steps[3]:
     c[2].metric("Break-even routine flow", f"{ec['break_even_flow_mmscfd']:.2f} MMscfd")
     c[3].metric("Break-even fuel value", f"${ec['break_even_fuel_value_usd_mmbtu']:.2f}/MMBtu")
     st.markdown(f"Label **{ec['label']}**. Low case (P90) NPV {ec['stress']['low']['npv_musd']:.1f} MUSD "
-                "(probability not assigned). Largest swing: **" + ec["tornado"][0]["parameter"] + "**.")
+                "(probability not assigned).")
+    st.markdown("Only **" + "** and **".join(e.get("verification_priorities", [])) + "** can flip this result "
+                "inside their ranges: verify those first.")
     st.markdown("Conditional on: " + "; ".join(e["conditions"]))
 else:
     st.markdown("""
 1. **Recovered gas to a verified destination**, valued incrementally on an energy basis.
-2. **Verification spend only where it changes the decision**: the break-even flow tells the operator how much routine flow must be confirmed before the case holds.
-3. **Methane-reporting readiness** (NUPRC Tier 2 from Q3 2026, Tier 3 by January 2027) through an independent screening and reconciliation layer.
+2. **Verification spend only where it changes the decision**: decision thresholds and the national priority map show where confirmation is worth buying.
+3. **Methane-reporting readiness** (NUPRC Tier 2 from Q3 2026, Tier 3 by January 2027) through independent reconciliation of reported against satellite volumes.
 
 Never from penalties or carbon credits.
 """)

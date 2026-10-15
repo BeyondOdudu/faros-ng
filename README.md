@@ -39,6 +39,21 @@ that cannot flip the result are listed too, because verification spent on them c
 `SYNTHETIC_DEMONSTRATION` only, a fixed-seed Monte Carlo (documented triangular distributions and correlations)
 adds P90/P50/P10, P(NPV < 0), EVPI and per-input EVPPI.
 
+## Verification priority (public mode)
+
+For each detected flare site, FAROS states what share of its observed flaring would have to be confirmed as
+routine for the most favourable generic recovery archetype in its inferred context (deepwater, shallow water,
+onshore; from the tracker label and ETOPO1 depth) to break even. High, medium and low priority show where a
+flare-duty survey is worth paying for. Archetype costs are register assumptions and can be edited in the app. This
+is never an economic result for a public site.
+
+## Reporting reconciliation (NUPRC readiness)
+
+Operators can upload reported annual flare volumes per de-identified reporting unit, linked to public flare site
+IDs. FAROS compares them with the satellite estimates and classifies each unit-year as within tolerance, below,
+above, not detected or not reported. It does not decide which number is right. It shows where Tier 2/3
+measurement effort should go first. Regulations appear as dated context only.
+
 ## Sanitized operator review
 
 1. Switch the sidebar to `SANITIZED_OPERATOR_REVIEW`.
@@ -79,7 +94,8 @@ faros_ng/cases.py           D-01 synthetic / public view, D-02 and D-03 failure 
                             blank operator template
 tests/                      pytest (engine) + Streamlit AppTest (blocked-economics suppression)
 presentation_fallback/      offline synthetic inputs and precomputed outputs
-docs/                       assumption register, data dictionary, validation and limitations, pilot roadmap
+docs/                       assumption register, data dictionary, validation and limitations, pilot roadmap,
+                            data-access spike, SPE-format note (spe_note.md), operator templates
 ```
 
 `evaluate_case(case_input, evidence_manifest)` is deterministic. `run_id` is the SHA-256 of the canonical JSON

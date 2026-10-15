@@ -51,6 +51,24 @@ def test_all_pages_render():
             assert not at.exception, (page, mode)
 
 
+def test_archetype_overrides_flow_to_screening_pages():
+    for page in ("national_screening.py", "site_assessment.py"):
+        at = AppTest.from_file(str(ROOT / "faros_ng/pages" / page), default_timeout=60)
+        at.session_state["mode"] = "PUBLIC_SCREENING"
+        at.session_state["archetype_overrides"] = (("SW-TIE", "capex", 12.0),)
+        at.run()
+        assert not at.exception, page
+        assert any("scenario" in c.value for c in at.caption), page
+
+
+def test_reconciliation_synthetic_flags_disagreements():
+    at = _run(str(ROOT / "faros_ng/pages/reporting_reconciliation.py"), "SYNTHETIC_DEMONSTRATION")
+    assert not at.exception
+    labels = {m.label: m.value for m in at.metric}
+    assert labels["Unit-years"] == "10"
+    assert labels["Within tolerance"] == "2"
+
+
 def test_monte_carlo_toggle_synthetic_only():
     at = _run(LAB, "SYNTHETIC_DEMONSTRATION")
     assert len(at.toggle) >= 1

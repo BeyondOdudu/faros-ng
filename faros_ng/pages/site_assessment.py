@@ -8,8 +8,11 @@ import streamlit as st
 
 from faros_ng.core.confidence import assess_site, independent_lineages, mm3_per_year_to_mmscfd
 from faros_ng.core.persistence import annual_persistence
+from faros_ng.core.priority import NOTE as PRIORITY_NOTE
+from faros_ng.core.priority import archetype_table, evidence_for, site_priority
 from faros_ng.data.adapters.worldbank import complete_site_years
-from faros_ng.ui import footer, header, load_wb_attribution, load_wb_observations, wb_manifest
+from faros_ng.ui import (archetype_overrides, footer, header, load_site_context, load_wb_attribution,
+                         load_wb_observations, wb_manifest)
 
 header("Site assessment")
 
@@ -80,6 +83,33 @@ if lab is not None:
                 f"**{lab.get('candidate_operator') or 'not_available'}** · version `{lab['attribution_version']}` · "
                 f"evidence *inferred*.")
 st.caption("Labels are indicative, versioned separately from observations, and never auto-selected by proximity.")
+
+st.subheader("Verification priority")
+ov = archetype_overrides()
+ctx_all = load_site_context(sha)
+crow = ctx_all[ctx_all["flare_site_id"] == site]
+context = crow["asset_context_inferred"].iloc[0] if len(crow) else "unknown"
+sp = site_priority(v, None if pd.isna(p["persistence"]) else float(p["persistence"]), float(p["coverage"]),
+                   context, ov)
+depth = crow["etopo1_elevation_m"].iloc[0] if len(crow) else None
+conflict = bool(crow["label_depth_conflict"].iloc[0]) if len(crow) else False
+st.markdown(f"Inferred asset context: **{context}** (World Bank label + ETOPO1 "
+            f"{'elevation' if depth is not None and depth >= 0 else 'depth'} "
+            f"{'n/a' if depth is None else f'{abs(depth):.0f} m'}; evidence *inferred*)"
+            + (" ⚠️ label/depth conflict on the 1.8 km grid" if conflict else ""))
+lvl = sp["priority"]
+(st.error if lvl == "high" else st.warning if lvl == "medium" else st.info)(
+    f"**{lvl.replace('_', ' ').title()} verification priority**: {sp['reason']}.")
+arch = archetype_table(ov)
+arch = arch[arch["context"] == context].copy()
+if v is not None and len(arch):
+    rate = mm3_per_year_to_mmscfd(v)
+    arch["routine share needed"] = arch["break_even_mmscfd"].map(lambda b: None if pd.isna(b) else b / rate)
+st.dataframe(arch, hide_index=True, use_container_width=True,
+             column_config={"break_even_mmscfd": st.column_config.NumberColumn(format="%.2f"),
+                            "routine share needed": st.column_config.NumberColumn(format="%.2f")})
+st.caption(PRIORITY_NOTE + f" Evidence class: {evidence_for(ov)}. Archetype assumptions are editable on the "
+           "National screening page.")
 
 st.subheader("Verification pack")
 st.markdown("""

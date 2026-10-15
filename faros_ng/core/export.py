@@ -23,6 +23,24 @@ def export_json(case, result: dict) -> str:
     return json.dumps(payload, indent=2, default=str)
 
 
+def export_reconciliation_markdown(rec, summ: dict, mode: str, tolerance: float, tolerance_evidence: str) -> str:
+    L = ["# FAROS-NG reporting reconciliation note", "", f"> **{BANNER}**", "",
+         f"Mode: **{mode}** · exported {date.today().isoformat()} · screening tolerance ±{tolerance:.0%} "
+         f"({tolerance_evidence})", "",
+         "Reported flare volumes compared with public satellite estimates (World Bank GGFT 2026, VIIRS lineage) "
+         "for the flare sites each unit links to. FAROS does not decide which number is right. It shows where "
+         "the two disagree by more than the tolerance, so Tier 2/3 measurement effort goes there first.", "",
+         f"Unit-years: {summ['unit_years']} · reported total {summ['reported_total_mm3']:.1f} million m³ · "
+         f"satellite total {summ['satellite_total_mm3']:.1f} million m³", "",
+         "| Unit | Year | Reported | Satellite | Ratio | Status | Action |", "|---|---|---|---|---|---|---|"]
+    for r in rec.itertuples():
+        L.append(f"| {r.unit_id} | {r.year} | {_fmt(r.reported_mm3, '.1f', none='not reported')} | "
+                 f"{_fmt(r.satellite_mm3, '.1f', none=r.satellite_status)} | "
+                 f"{_fmt(r.ratio_reported_to_satellite, '.2f', none='-')} | {r.status} | {r.action} |")
+    L += ["", "---", f"{CREDIT}. {BANNER}"]
+    return "\n".join(L)
+
+
 def _fmt(x, spec=".2f", unit="", none="not reached"):
     return none if x is None else f"{format(x, spec)}{unit}"
 

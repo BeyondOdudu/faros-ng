@@ -7,8 +7,13 @@ import streamlit as st
 
 from faros_ng.core.evidence import OperatingMode
 from faros_ng.core.persistence import LOW_COVERAGE, annual_persistence
+from faros_ng.core.priority import NOTE as PRIORITY_NOTE
+from faros_ng.core.priority import evidence_for, portfolio
 from faros_ng.data.adapters.worldbank import complete_site_years
-from faros_ng.ui import footer, header, load_wb_attribution, load_wb_observations, wb_manifest
+from faros_ng.ui import (archetype_editor, archetype_overrides, footer, header, load_site_context,
+                         load_wb_attribution, load_wb_observations, wb_manifest)
+
+PRIORITY_COLOURS = {"high": "#b2182b", "medium": "#ef8a62", "low": "#67a9cf", "not_assessed": "#bdbdbd"}
 
 mode = header("National screening")
 
@@ -41,33 +46,76 @@ k2.metric(f"{year} volume (bcm)", f"{yr['value'].sum() / 1000:.2f}")
 k3.metric("Offshore share", f"{yr.loc[yr.location == 'offshore', 'value'].sum() / max(yr['value'].sum(), 1e-9):.0%}")
 k4.metric("Evidence class", "retrieved")
 
+ov = archetype_overrides()
+ctx = load_site_context(sha)
+prio = portfolio(obs[obs["year"] == year], pers, ctx, ov)
+yr = yr.merge(prio[["flare_site_id", "asset_context_inferred", "label_depth_conflict", "archetype",
+                    "required_routine_fraction", "priority", "reason"]], on="flare_site_id", how="left")
+
+colour_by = st.radio("Colour sites by", ["Annual persistence", "Verification priority"], horizontal=True)
 yr["size"] = yr["value"].clip(lower=1)
-fig = px.scatter_map(
-    yr, lat="lat", lon="lon", size="size", size_max=28, zoom=6.2, height=560,
-    color="persistence", color_continuous_scale="YlOrRd", range_color=(0, 1),
-    hover_name="flare_site_id",
-    hover_data={"value": ":.1f", "location": True, "persistence": ":.2f", "coverage": ":.2f",
-                "candidate_asset": True, "candidate_operator": True, "size": False, "lat": ":.3f", "lon": ":.3f"},
-    map_style="carto-positron",
-)
+hover = {"value": ":.1f", "location": True, "asset_context_inferred": True, "persistence": ":.2f",
+         "coverage": ":.2f", "priority": True, "candidate_asset": True, "candidate_operator": True,
+         "size": False, "lat": ":.3f", "lon": ":.3f"}
+if colour_by == "Annual persistence":
+    fig = px.scatter_map(yr, lat="lat", lon="lon", size="size", size_max=28, zoom=6.2, height=560,
+                         color="persistence", color_continuous_scale="YlOrRd", range_color=(0, 1),
+                         hover_name="flare_site_id", hover_data=hover, map_style="carto-positron")
+    fig.update_layout(coloraxis_colorbar_title="Annual<br>persistence")
+else:
+    fig = px.scatter_map(yr, lat="lat", lon="lon", size="size", size_max=28, zoom=6.2, height=560,
+                         color="priority", color_discrete_map=PRIORITY_COLOURS,
+                         category_orders={"priority": list(PRIORITY_COLOURS)},
+                         hover_name="flare_site_id", hover_data=hover, map_style="carto-positron")
 low = yr[yr["low_coverage"]]
 if len(low):
     fig.add_scattermap(lat=low["lat"], lon=low["lon"], mode="markers", marker={"color": "#9e9e9e", "size": 9},
                        name="low coverage", hovertext=low["flare_site_id"])
-fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), coloraxis_colorbar_title="Annual<br>persistence")
+fig.update_layout(margin=dict(l=0, r=0, t=0, b=0))
 st.plotly_chart(fig, use_container_width=True)
 st.caption(
-    f"Bubble size: {year} flare volume (million m³, retrieved). Colour: share of valid annual estimates with a "
-    f"detection in the {window}-year window. Sites with coverage below {LOW_COVERAGE:.0%} are greyed. "
+    f"Bubble size: {year} flare volume (million m³, retrieved). Persistence: share of valid annual estimates with "
+    f"a detection in the {window}-year window. Sites with coverage below {LOW_COVERAGE:.0%} are greyed. "
     "Persistence here is annual; nightly persistence cannot be derived from annual estimates. "
     "Labels (field, operator) are the tracker's indicative source labels, versioned separately; proximity is "
     "not attribution.")
 
+st.subheader("Verification priority")
+st.info(PRIORITY_NOTE, icon=":material/rule:")
+pv = yr.groupby("priority", as_index=False).agg(sites=("flare_site_id", "size"), volume=("value", "sum"))
+pm = st.columns(4)
+for col, level in zip(pm, ["high", "medium", "low", "not_assessed"]):
+    row = pv[pv["priority"] == level]
+    n = int(row["sites"].iloc[0]) if len(row) else 0
+    v = float(row["volume"].iloc[0]) if len(row) else 0.0
+    col.metric("Not assessed" if level == "not_assessed" else f"{level.title()} priority", f"{n} sites",
+               f"{v:,.0f} million m³ in {year}", delta_color="off")
+no_arch = yr[(yr["priority"] == "low") & yr["archetype"].isna()]
+for c, g in no_arch.groupby("asset_context_inferred"):
+    st.warning(f"No generic archetype breaks even for **{c.replace('_', ' ')}** sites at the current assumptions, so "
+               f"all {len(g)} of them ({g['value'].sum():,.0f} million m³) show as low priority. This is driven by "
+               "assumed package costs and value, not by the flare data: test it in the archetype table below.",
+               icon=":material/warning:")
+st.caption(f"High: break-even if at most half of the observed flaring is confirmed routine. Medium: only if more "
+           f"than half is. Low: intermittent, or no generic package breaks even even at 100 % routine. Evidence "
+           f"class: **{evidence_for(ov)}** (generic archetype costs). Asset context is inferred from the World Bank "
+           f"label and ETOPO1 depth (> 200 m = deepwater); {int(ctx['label_depth_conflict'].sum())} offshore-labelled "
+           "sites sit at or above sea level on the 1.8 km grid and are flagged.")
+with st.expander("Archetype assumptions (edit to test sensitivity)"):
+    archetype_editor()
+    st.caption("Defaults are register values G-01 to G-04 (assumed). Any edit makes the priority evidence "
+               "`scenario` and is written to the audit log.")
+
 st.subheader("Screening candidates")
-st.caption("Ranked by volume only to order the list; this is not a recommendation.")
-cols = ["flare_site_id", "location", "value", "persistence", "coverage", "candidate_asset", "candidate_operator"]
+st.caption("Ordered by volume only to make the list readable; this is not a recommendation.")
+cols = ["flare_site_id", "location", "asset_context_inferred", "value", "persistence", "coverage", "priority",
+        "required_routine_fraction", "candidate_asset", "candidate_operator"]
 st.dataframe(yr.sort_values("value", ascending=False)[cols].rename(columns={"value": f"{year} volume (million m³)"}),
-             hide_index=True, use_container_width=True)
+             hide_index=True, use_container_width=True,
+             column_config={"required_routine_fraction": st.column_config.NumberColumn(
+                 "routine share needed for break-even", format="%.2f"),
+                 "persistence": st.column_config.NumberColumn(format="%.2f"),
+                 "coverage": st.column_config.NumberColumn(format="%.2f")})
 
 st.subheader("National trend")
 trend = obs.groupby(["year", "location"], as_index=False)["value"].sum()

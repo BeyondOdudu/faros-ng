@@ -77,3 +77,44 @@ def load_wb_attribution(manifest_sha: str) -> pd.DataFrame:
 
 def wb_manifest() -> dict:
     return json.loads((SNAP / "ng_worldbank_2026_manifest.json").read_text())
+
+
+@st.cache_data(show_spinner=False)
+def load_site_context(manifest_sha: str) -> pd.DataFrame:
+    return pd.read_csv(SNAP / "ng_site_context.csv")
+
+
+EDITABLE_ARCHETYPE = {"capex_musd": "capex", "opex_musd_yr": "opex", "fuel_value_usd_mmbtu": "fuel_value",
+                      "capacity_mmscfd": "fgr_capacity", "demand_mmscfd": "demand"}
+
+
+def archetype_overrides() -> tuple:
+    return st.session_state.get("archetype_overrides", ())
+
+
+def archetype_editor() -> tuple:
+    """Editable archetype assumptions. Any edit turns the affected archetype's evidence into `scenario`."""
+    from .audit import record
+    from .core.priority import archetype_table
+
+    base = archetype_table(())
+    shown = archetype_table(archetype_overrides())
+    edited = st.data_editor(
+        shown, hide_index=True, use_container_width=True, key="archetype_editor_widget",
+        disabled=[c for c in shown.columns if c not in EDITABLE_ARCHETYPE],
+        column_config={"break_even_mmscfd": st.column_config.NumberColumn("break-even routine flow", format="%.2f")})
+    ov = []
+    for (_, b), (_, e) in zip(base.iterrows(), edited.iterrows()):
+        for col, key in EDITABLE_ARCHETYPE.items():
+            if abs(float(e[col]) - float(b[col])) > 1e-12:
+                ov.append((b["archetype"], key, float(e[col])))
+    ov = tuple(ov)
+    if ov != archetype_overrides():
+        st.session_state["archetype_overrides"] = ov
+        record("archetype_override", current_mode().value, overrides=list(ov))
+        st.rerun()
+    if st.button("Reset to register defaults", disabled=not ov):
+        st.session_state["archetype_overrides"] = ()
+        st.session_state.pop("archetype_editor_widget", None)
+        st.rerun()
+    return ov

@@ -38,6 +38,31 @@ The engine refuses to run Monte Carlo in PUBLIC_SCREENING or SANITIZED_OPERATOR_
 synthetic mode, value of information is given as **decision thresholds** instead: for each input, whether a value
 inside its stated range flips the sign of NPV, and at what value.
 
+## Generic archetypes for public-mode verification priority (`faros_ng/countries/ng/archetypes.py`)
+
+All `assumed`. Common values: A-01 to A-09 (capture 0.90, conditioning 0.95, availability 0.92, LHV 1150/1000
+Btu/scf, 180 kW per MMscfd at 60 USD/MWh, 10 %, 10 years). Users can edit them on the National screening page;
+an edited archetype becomes `scenario` and the edit is logged.
+
+| ID | Archetype | Context | Capacity / demand (MMscfd) | Capex (MUSD) | Opex (MUSD/yr) | Value (USD/MMBtu) | Break-even routine flow |
+|---|---|---|---|---|---|---|---|
+| G-01 | DW-FGS: LP FGR + onboard fuel-gas substitution | deepwater | 3.0 / 2.5 | 12.0 | 0.9 | 4.0 | 2.30 MMscfd |
+| G-02 | SW-TIE: LP FGR + tie-in to existing gathering | shallow water | 5.0 / 4.5 | 20.0 | 1.5 | 2.8 | not reached |
+| G-03 | ON-G2P: LP FGR + gas-to-power | onshore | 3.8 / 3.0 | 14.0 | 1.1 | 3.0 | not reached |
+| G-04 | ON-CNG-S: small skid CNG (diesel displacement) | onshore | 0.6 / 0.5 | 3.5 | 0.35 | 7.0 | 0.41 MMscfd |
+
+Priority rules (P-01): **high** if break-even needs at most 50 % of the site's observed annual-average flaring to
+be routine; **medium** for 50-100 %; **low** if more than 100 % is needed, if no archetype breaks even in that
+context, or if 5-year annual persistence is below 0.6 (intermittent); **not assessed** if the site had no detection
+in the year, coverage is below 60 %, or context is unknown. The most favourable (lowest break-even) archetype in the
+context is used. This is a value-of-information statement, never an economic result for the site.
+
+| ID | Item | Value | Class |
+|---|---|---|---|
+| C-01 | Deepwater threshold | water depth > 200 m (ETOPO1 bedrock, 1 arc-minute) | inferred |
+| C-02 | Label/depth conflicts | 33 offshore-labelled sites at or above sea level on ETOPO1: kept as shallow water, flagged | inferred |
+| R-01 | Reconciliation screening tolerance | ±30 % (user-adjustable; edits become `scenario`) | assumed |
+
 ## O-01 synthetic onshore flow station
 
 | ID | Parameter | Value | Class |
@@ -71,3 +96,6 @@ inside its stated range flips the sign of NPV, and at what value.
 | D-14 | Synthetic-class values are refused outside SYNTHETIC_DEMONSTRATION, and operator-verified values are refused in PUBLIC_SCREENING | Values never cross modes silently |
 | D-15 | When several admitted routes differ, the overall label reports the best route. Each route keeps its own label | One weak route should not hide a positive one, or the reverse |
 | D-16 | LPG/NGL recovery is treated as taking a volume share of captured gas in the LP | Screening simplification. Liquids extraction really strips a fraction of each molecule stream |
+| D-17 | Reconciliation compares operator-reported annual volumes with the sum of World Bank estimates for the public site IDs the operator links to each reporting unit. A non-detection is never summed as zero | Operator links are the attribution; FAROS never auto-assigns sites to units |
+| D-18 | The synthetic reconciliation demo uses synthetic units and synthetic satellite values, never real public sites | Fabricated reports must never sit next to a real operator's flares |
+| D-19 | Reported-volume uploads accept only de-identified unit IDs, the five template columns, known public site IDs and non-synthetic evidence classes | Confidentiality and mode integrity |

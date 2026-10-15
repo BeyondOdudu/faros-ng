@@ -256,6 +256,31 @@ def operator_template() -> CaseInput:
     )
 
 
+def synthetic_reconciliation():
+    """SYNTHETIC reporting units and SYNTHETIC satellite values (never real public sites), so fabricated operator
+    reports are never paired with a real operator's flares. Returns (reported, satellite_obs)."""
+    import pandas as pd
+
+    sat = {  # site: {year: million m3 or None (not detected)}
+        "syn:s_01": {2024: 70.0, 2025: 64.0}, "syn:s_02": {2024: 50.0, 2025: 46.0},
+        "syn:s_03": {2024: 80.0, 2025: 85.0},
+        "syn:s_04": {2024: 30.0, 2025: 28.0},
+        "syn:s_05": {2024: None, 2025: None},
+        "syn:s_06": {2024: 22.0, 2025: 25.0},
+    }
+    obs = pd.DataFrame([{"flare_site_id": s, "year": y, "value": v,
+                         "missing": None if v is not None else "not_detected_during_valid_observation",
+                         "evidence": "synthetic"} for s, ys in sat.items() for y, v in ys.items()])
+    rep = [("SYN-U1", "syn:s_01;syn:s_02", {2024: 115.0, 2025: 104.0}),
+           ("SYN-U2", "syn:s_03", {2024: 40.0, 2025: 45.0}),
+           ("SYN-U3", "syn:s_04", {2024: 50.0, 2025: 47.0}),
+           ("SYN-U4", "syn:s_05", {2024: 3.0, 2025: 2.6}),
+           ("SYN-U5", "syn:s_06", {2024: None, 2025: None})]
+    reported = pd.DataFrame([{"unit_id": u, "year": y, "reported_flare_volume_mm3": v, "evidence": "synthetic",
+                              "linked_flare_site_ids": links} for u, links, ys in rep for y, v in ys.items()])
+    return reported, obs
+
+
 ALL_CASES = {
     "D-01 (synthetic)": d01_synthetic,
     "D-01 (public view)": d01_public,

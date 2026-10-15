@@ -17,6 +17,7 @@ pages = {
     ],
     "Decide": [
         st.Page(P + "recovery_scenario_lab.py", title="Recovery scenario lab", icon=":material/science:"),
+        st.Page(P + "reporting_reconciliation.py", title="Reporting reconciliation", icon=":material/balance:"),
         st.Page(P + "action_audit_log.py", title="Action and audit log", icon=":material/history:"),
     ],
     "Assure and present": [

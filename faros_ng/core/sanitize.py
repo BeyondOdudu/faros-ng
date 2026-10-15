@@ -67,6 +67,19 @@ def _denylist() -> list[str]:
             if w.strip() and not w.startswith("#")]
 
 
+def identifying_text(v: str, deny: list[str] | None = None) -> list[str]:
+    """Reasons a free-text value could identify a real facility (empty list = none found)."""
+    deny = _denylist() if deny is None else deny
+    out = []
+    if COORD.search(v):
+        out.append("looks like a coordinate or location reference")
+    if LICENCE.search(v):
+        out.append("contains a licence/lease number")
+    out += [f"contains the identifying name '{w}'" for w in deny
+            if re.search(rf"\b{re.escape(w)}\b", v, re.IGNORECASE)]
+    return out
+
+
 def sanitization_issues(case) -> list[str]:
     """Blocking issues for a SANITIZED_OPERATOR_REVIEW case (empty list = acceptable)."""
     issues = []
@@ -75,11 +88,5 @@ def sanitization_issues(case) -> list[str]:
         if not isinstance(v, str) or path.endswith(("unit", "mode", "evidence", "missing", "duty", "route",
                                                     "asset_context", "state", "duty_evidence")):
             continue
-        if COORD.search(v):
-            issues.append(f"{path}: looks like a coordinate or location reference")
-        if LICENCE.search(v):
-            issues.append(f"{path}: contains a licence/lease number")
-        for w in deny:
-            if re.search(rf"\b{re.escape(w)}\b", v, re.IGNORECASE):
-                issues.append(f"{path}: contains the identifying name '{w}'")
+        issues += [f"{path}: {reason}" for reason in identifying_text(v, deny)]
     return issues
