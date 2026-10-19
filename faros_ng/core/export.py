@@ -116,7 +116,7 @@ def export_screening_markdown(table, year: int, mode: str, window: int, priority
         L += ["## Verification priority (not an economic result; evidence: " + priority_evidence + ")", "",
               "| Priority | Sites | Volume (million m³) | Share |", "|---|---|---|---|"]
         g = table.groupby("priority")[volume_col].agg(["size", "sum"])
-        for lvl in ("high", "medium", "low", "not_assessed"):
+        for lvl in ("high", "medium", "cost_sensitive", "low", "not_assessed"):
             if lvl in g.index:
                 L.append(f"| {lvl} | {int(g.loc[lvl, 'size'])} | {g.loc[lvl, 'sum']:,.0f} | "
                          f"{g.loc[lvl, 'sum'] / total:.0%} |")

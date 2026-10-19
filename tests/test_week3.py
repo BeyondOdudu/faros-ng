@@ -42,6 +42,27 @@ def test_priority_levels():
     assert P.site_priority(to_mm3(10), 1.0, 1.0, "unknown")["priority"] == P.NOT_ASSESSED
 
 
+def test_cost_sensitive_when_capex_close_and_site_fills_package():
+    thr = P.archetype_capex_threshold("SW-TIE")
+    capex = P.archetype_params("SW-TIE")["capex"]
+    assert P.archetype_break_even("SW-TIE") is None and 0.7 <= thr / capex < 1.0
+    to_mm3 = lambda mmscfd: mmscfd * 365 / 35.3147  # noqa: E731
+    fill = P.fill_flow("SW-TIE")
+    big = P.site_priority(to_mm3(fill * 2), 1.0, 1.0, "shallow_water")
+    assert big["priority"] == P.COST_SENSITIVE and math.isclose(big["capex_threshold_musd"], thr)
+    assert P.site_priority(to_mm3(fill * 0.5), 1.0, 1.0, "shallow_water")["priority"] == P.LOW  # cannot fill it
+    assert P.site_priority(to_mm3(fill * 2), 0.4, 1.0, "shallow_water")["priority"] == P.LOW  # intermittent
+    # Gas-to-power at the regulated price is far from break-even: stays low, not cost-sensitive.
+    assert P.archetype_capex_threshold("ON-G2P") / P.archetype_params("ON-G2P")["capex"] < 0.7
+
+
+def test_capex_threshold_gives_zero_npv_at_full_use():
+    for aid in ARCHETYPES:
+        thr = P.archetype_capex_threshold(aid)
+        p = {**P.archetype_params(aid), "capex": thr, "q_routine": P.fill_flow(aid) * 1.5}
+        assert abs(npv_of(p)) < 1e-6
+
+
 def test_priority_is_never_an_economic_result():
     out = P.site_priority(500.0, 1.0, 1.0, "deepwater")
     assert not any(k in out for k in ("npv", "npv_musd", "irr"))

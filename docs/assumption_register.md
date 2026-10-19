@@ -1,6 +1,6 @@
 # Assumption register
 
-Version `AR-2026-10-15c`. Author: Oduduabasi Uwah. Every value is tagged with an evidence class. A value marked
+Version `AR-2026-10-19` (frozen at tag v1.0.0). Author: Oduduabasi Uwah. Every value is tagged with an evidence class. A value marked
 `assumed` here is an engineering default, not a measurement.
 
 ## Engineering and economic defaults (D-01 synthetic case)
@@ -52,8 +52,11 @@ an edited archetype becomes `scenario` and the edit is logged.
 | G-04 | ON-CNG-S: small skid CNG (diesel displacement) | onshore | 0.6 / 0.5 | 3.5 | 0.35 | 7.0 | 0.41 MMscfd |
 
 Priority rules (P-01): **high** if break-even needs at most 50 % of the site's observed annual-average flaring to
-be routine; **medium** for 50-100 %; **low** if more than 100 % is needed, if no archetype breaks even in that
-context, or if 5-year annual persistence is below 0.6 (intermittent); **not assessed** if the site had no detection
+be routine; **medium** for 50-100 %; **cost-sensitive** if no archetype breaks even at its assumed cost but one
+would at an all-in capex at least 70 % of the assumption, and the site is persistent and large enough to fill that
+package (shallow-water tie-in: break-even capex 18.1 vs 20 MUSD assumed); **low** if more than 100 % is needed, if
+no archetype is close to break-even in that context, if the site cannot fill the package, or if 5-year annual
+persistence is below 0.6 (intermittent); **not assessed** if the site had no detection
 in the year, coverage is below 60 %, or context is unknown. The most favourable (lowest break-even) archetype in the
 context is used. This is a value-of-information statement, never an economic result for the site.
 

@@ -63,7 +63,8 @@ deepwater | unknown), label_depth_conflict, context_evidence (inferred), context
 ## Verification priority (per site, public mode)
 
 `archetype, break_even_mmscfd, rate_mmscfd (annual volume / 365, derived), required_routine_fraction,
-priority (high | medium | low | not_assessed), reason, evidence (assumed, or scenario after an edit)`. Never an
+priority (high | medium | cost_sensitive | low | not_assessed), capex_threshold_musd (break-even all-in capex at
+full use), reason, evidence (assumed, or scenario after an edit)`. Never an
 economic result.
 
 ## Reporting reconciliation

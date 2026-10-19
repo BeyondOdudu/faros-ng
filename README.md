@@ -74,8 +74,13 @@ python -m venv $env:USERPROFILE\.venvs\faros-ng
 & $env:USERPROFILE\.venvs\faros-ng\Scripts\python.exe scripts\fetch_raw.py      # World Bank workbook + checksum check
 & $env:USERPROFILE\.venvs\faros-ng\Scripts\python.exe -m scripts.build_wb_snapshot
 & $env:USERPROFILE\.venvs\faros-ng\Scripts\python.exe -m pytest
+& $env:USERPROFILE\.venvs\faros-ng\Scripts\python.exe -m scripts.preflight --tests   # GO / NO-GO
 & $env:USERPROFILE\.venvs\faros-ng\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
+
+No internet? Set `$env:FAROS_OFFLINE = "1"` before launching. Every page works offline, and the map draws
+without background tiles. The frozen release is tag `v1.0.0`; see `docs/freeze.md` and
+`docs/presentation_runsheet.md`.
 
 Keep the venv outside OneDrive, because sync locks files during installs. The pinned versions in
 `requirements.txt` load under Windows Smart App Control.

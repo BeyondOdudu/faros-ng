@@ -21,7 +21,8 @@ CARBON_CREDIT_INCLUDED = False
 HOURS_PER_YEAR = 8760.0
 DAYS_PER_YEAR = 365.0
 STRESS_NOTE = "Stress cases: probability not assigned."
-CONVENTION_NOTE = "Petroleum convention: P90 = low, P50 = base, P10 = high."
+CONVENTION_NOTE = ("Low / base / high are deterministic stress cases with no probability. P90 / P50 / P10 "
+                   "(petroleum convention: P90 = low) appear only in the synthetic Monte Carlo.")
 
 
 class EconLabel(str, Enum):
@@ -168,11 +169,11 @@ def tornado(p: dict, ranges: dict[str, tuple[float, float]]) -> list[dict]:
 
 
 def stress_cases(p: dict, ranges: dict[str, tuple[float, float]]) -> dict[str, dict]:
-    """Low (P90) / base (P50) / high (P10) cases. Each range is (adverse value, favourable value)."""
+    """Low / base / high stress cases (no probability). Each range is (adverse value, favourable value)."""
     low = {**p, **{k: v[0] for k, v in ranges.items()}}
     high = {**p, **{k: v[1] for k, v in ranges.items()}}
     out = {}
-    for name, label, q in (("low", "Low (P90)", low), ("base", "Base (P50)", p), ("high", "High (P10)", high)):
+    for name, label, q in (("low", "Low", low), ("base", "Base", p), ("high", "High", high)):
         cfs = cashflows(q)
         out[name] = {"label": label, "npv_musd": npv(q["discount_rate"], cfs), "irr": irr(cfs),
                      "payback_years": payback_years(cfs), "note": STRESS_NOTE}

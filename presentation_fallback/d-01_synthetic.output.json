@@ -1,7 +1,7 @@
 {
-  "run_id": "08912ee8094ce81924407a3e3661d0014eb86ed7ae16fdbc470b7a61a1c30402",
-  "engine_version": "0.3.0",
-  "assumption_version": "AR-2026-10-15c",
+  "run_id": "e7e266340b2be7e720575e4313d5820b7db68b8dbaf4559bf20c3ed8a4a75d88",
+  "engine_version": "1.0.0",
+  "assumption_version": "AR-2026-10-19",
   "mode": "SYNTHETIC_DEMONSTRATION",
   "case_id": "D-01",
   "banner": "Preliminary decision support. Not facility attribution, regulatory accounting, detailed design or investment approval.",
@@ -423,21 +423,21 @@
         ],
         "stress": {
           "low": {
-            "label": "Low (P90)",
+            "label": "Low",
             "npv_musd": -15.949883757662404,
             "irr": -0.21920133696985436,
             "payback_years": null,
             "note": "Stress cases: probability not assigned."
           },
           "base": {
-            "label": "Base (P50)",
+            "label": "Base",
             "npv_musd": 4.790945480235057,
             "irr": 0.18655677081318567,
             "payback_years": 4.391343260285778,
             "note": "Stress cases: probability not assigned."
           },
           "high": {
-            "label": "High (P10)",
+            "label": "High",
             "npv_musd": 24.993534159097305,
             "irr": 0.5561330372281372,
             "payback_years": 1.7765358643744102,
@@ -448,7 +448,7 @@
         "carbon_credit_included": false,
         "notes": [
           "Stress cases: probability not assigned.",
-          "Petroleum convention: P90 = low, P50 = base, P10 = high."
+          "Low / base / high are deterministic stress cases with no probability. P90 / P50 / P10 (petroleum convention: P90 = low) appear only in the synthetic Monte Carlo."
         ],
         "evidence": "synthetic"
       },
@@ -804,21 +804,21 @@
         ],
         "stress": {
           "low": {
-            "label": "Low (P90)",
+            "label": "Low",
             "npv_musd": -29.515087600185407,
             "irr": null,
             "payback_years": null,
             "note": "Stress cases: probability not assigned."
           },
           "base": {
-            "label": "Base (P50)",
+            "label": "Base",
             "npv_musd": -13.21380726610556,
             "irr": -0.1517945721931756,
             "payback_years": null,
             "note": "Stress cases: probability not assigned."
           },
           "high": {
-            "label": "High (P10)",
+            "label": "High",
             "npv_musd": -0.21078252579566414,
             "irr": 0.0763207581778988,
             "payback_years": 6.822876946867222,
@@ -829,7 +829,7 @@
         "carbon_credit_included": false,
         "notes": [
           "Stress cases: probability not assigned.",
-          "Petroleum convention: P90 = low, P50 = base, P10 = high."
+          "Low / base / high are deterministic stress cases with no probability. P90 / P50 / P10 (petroleum convention: P90 = low) appear only in the synthetic Monte Carlo."
         ],
         "evidence": "synthetic"
       },

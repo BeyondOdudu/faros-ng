@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from faros_ng.core.persistence import annual_persistence
-from faros_ng.core.priority import portfolio
+from faros_ng.core.priority import archetype_capex_threshold, archetype_params, portfolio
 from faros_ng.data.adapters.worldbank import complete_site_years
 from faros_ng.ui import SNAP, footer, header
 
@@ -21,6 +21,9 @@ index = json.loads((FB / "index.json").read_text())
 def load(name: str) -> dict:
     return json.loads((FB / f"{index[name]['slug']}.output.json").read_text())
 
+
+PARAM_NAMES = {"fuel_value": "fuel value", "capex": "capex", "opex": "opex", "q_routine": "routine flow",
+               "availability": "availability", "capture_efficiency": "capture efficiency"}
 
 QUESTION, VERIFY, MODES, REFUSAL, SCREEN, MONEY = (
     "1 · The question", "2 · Where to verify", "3 · Same asset, two modes", "4 · Why refusal is right",
@@ -54,15 +57,17 @@ if step == QUESTION:
                 "any site until safety, flare duty and a destination are confirmed.")
 elif step == VERIFY:
     g = pf.groupby("priority").agg(sites=("flare_site_id", "size"), volume=("value", "sum"))
-    c = st.columns(3)
-    for col, lvl in zip(c, ["high", "medium", "low"]):
-        col.metric(f"{lvl.title()} verification priority", f"{int(g.loc[lvl, 'sites']) if lvl in g.index else 0} sites",
+    c = st.columns(4)
+    for col, lvl in zip(c, ["high", "medium", "cost_sensitive", "low"]):
+        col.metric(f"{lvl.replace('_', '-').capitalize()} priority", f"{int(g.loc[lvl, 'sites']) if lvl in g.index else 0} sites",
                    f"{(g.loc[lvl, 'volume'] if lvl in g.index else 0) / pf['value'].sum():.0%} of {last} volume",
                    delta_color="off")
     st.markdown("**High**: confirming that at most half of a site's observed flaring is routine would put a generic "
                 "recovery package at break-even. This is where a flare-duty survey is worth paying for.")
     st.caption("Generic archetype costs are assumed (register G-01 to G-04). This is a verification priority, not "
-               "an economic result for any site.")
+               "an economic result for any site. Cost-sensitive: shallow-water sites big enough to fill a tie-in that would "
+               f"break even at {archetype_capex_threshold('SW-TIE'):.1f} MUSD all-in capex, against "
+               f"{archetype_params('SW-TIE')['capex']:.0f} MUSD assumed.")
 elif step == MODES:
     a, b = st.columns(2)
     with a:
@@ -92,9 +97,10 @@ elif step == SCREEN:
     c[1].metric("IRR", f"{ec['irr']:.1%}")
     c[2].metric("Break-even routine flow", f"{ec['break_even_flow_mmscfd']:.2f} MMscfd")
     c[3].metric("Break-even fuel value", f"${ec['break_even_fuel_value_usd_mmbtu']:.2f}/MMBtu")
-    st.markdown(f"Label **{ec['label']}**. Low case (P90) NPV {ec['stress']['low']['npv_musd']:.1f} MUSD "
+    st.markdown(f"Label **{ec['label']}**. Low stress case NPV {ec['stress']['low']['npv_musd']:.1f} MUSD "
                 "(probability not assigned).")
-    st.markdown("Only **" + "** and **".join(e.get("verification_priorities", [])) + "** can flip this result "
+    st.markdown("Only **" + "** and **".join(PARAM_NAMES.get(v, v) for v in e.get("verification_priorities", []))
+                + "** can flip this result "
                 "inside their ranges: verify those first.")
     st.markdown("Conditional on: " + "; ".join(e["conditions"]))
 else:

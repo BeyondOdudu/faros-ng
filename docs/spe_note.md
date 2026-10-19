@@ -3,7 +3,7 @@
 **Oduduabasi Uwah**
 
 *Draft note in SPE paper format, October 2026. Figures reproduce with `python -m scripts.note_figures`
-(engine 0.3.0, assumption register AR-2026-10-15c).*
+(engine 1.0.0, assumption register AR-2026-10-19, tag v1.0.0).*
 
 > Preliminary decision support. Not facility attribution, regulatory accounting, detailed design or investment
 > approval.
@@ -81,23 +81,24 @@ even. Monte Carlo (triangular inputs, Gaussian-copula correlations, fixed seed) 
 
 **National verification priority (2025, register-assumed archetypes).**
 
-| Context | High | Medium | Low |
-|---|---|---|---|
-| Deepwater (> 200 m) | 5 sites, 483 Mm³ | 2 sites, 68 Mm³ | 4 sites, 35 Mm³ |
-| Onshore | 71 sites, 3,783 Mm³ | 17 sites, 107 Mm³ | 99 sites, 145 Mm³ |
-| Shallow water | 0 | 0 | 61 sites, 1,980 Mm³ |
+| Context | High | Medium | Cost-sensitive | Low |
+|---|---|---|---|---|
+| Deepwater (> 200 m) | 5 sites, 483 Mm³ | 2 sites, 68 Mm³ | 0 | 4 sites, 35 Mm³ |
+| Onshore | 71 sites, 3,783 Mm³ | 17 sites, 107 Mm³ | 0 | 99 sites, 145 Mm³ |
+| Shallow water | 0 | 0 | 10 sites, 1,436 Mm³ | 51 sites, 544 Mm³ |
 
 The deepwater fuel-gas archetype breaks even at 2.30 MMscfd of routine flow and the small onshore CNG skid at 0.41
-MMscfd. The shallow-water tie-in does not break even at its assumed cost, and onshore gas-to-power does not break
-even at the regulated 2026 domestic base price for power (USD 2.18/MMBtu; NMDPRA, reported). All
-shallow-water sites therefore read as low priority, a result driven by assumed package cost rather than flare data
-and flagged as such in the tool.
+MMscfd. Onshore gas-to-power does not break even at the regulated 2026 domestic base price for power (USD
+2.18/MMBtu; NMDPRA, reported) unless its capex halves. The shallow-water tie-in misses break-even at its assumed 20
+MUSD but would break even at 18.1 MUSD. The 10 shallow-water sites large and persistent enough to fill it are
+therefore classed *cost-sensitive*: for them a cost estimate is worth more than a flare-duty survey. This turns a
+missing cost benchmark into a stated threshold instead of a hidden assumption.
 
 **Synthetic deepwater FPSO (D-01).** In public mode FAROS returns *economics blocked* with three confirmation
 groups: safety design, flare-duty split with routine flow basis, and destination availability. In synthetic mode,
 onboard fuel-gas substitution screens *positive but sensitive*: NPV +4.8 MUSD at 10 %, IRR 18.7 %, payback 4.4
 years, break-even 2.30 MMscfd routine flow or 3.19 USD/MMBtu fuel value. Stress cases (probability not assigned)
-span −16.0 to +25.0 MUSD. Only fuel value (threshold 3.19 USD/MMBtu) and capex (16.8 MUSD) can flip the result
+span −15.9 to +25.0 MUSD. Only fuel value (threshold 3.19 USD/MMBtu) and capex (16.8 MUSD) can flip the result
 inside their ranges, so they are the only inputs worth paying to verify. The export tie-in stays negative even with
 every input at its favourable value (−0.2 MUSD), so verification spent on it cannot change the decision. The
 synthetic Monte Carlo gives P90/P50/P10 of −2.4/3.7/10.3 MUSD, P(NPV < 0) of 24 % and EVPI of 0.60 MUSD, of which

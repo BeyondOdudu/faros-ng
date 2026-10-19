@@ -2,6 +2,8 @@
 
 Author: Oduduabasi Uwah (FAROS-NG)
 """
+import os
+
 import plotly.express as px
 import streamlit as st
 
@@ -10,12 +12,16 @@ from faros_ng.core.evidence import OperatingMode
 from faros_ng.core.export import export_screening_csv, export_screening_markdown
 from faros_ng.core.persistence import LOW_COVERAGE, annual_persistence
 from faros_ng.core.priority import NOTE as PRIORITY_NOTE
-from faros_ng.core.priority import evidence_for, portfolio
+from faros_ng.core.priority import (COST_SENSITIVE, LEVELS, archetype_capex_threshold, archetype_params,
+                                    evidence_for, portfolio)
 from faros_ng.data.adapters.worldbank import complete_site_years
 from faros_ng.ui import (archetype_editor, archetype_overrides, footer, header, load_site_context,
                          load_wb_attribution, load_wb_observations, wb_manifest)
 
-PRIORITY_COLOURS = {"high": "#b2182b", "medium": "#ef8a62", "low": "#67a9cf", "not_assessed": "#bdbdbd"}
+OFFLINE_DEFAULT = os.environ.get("FAROS_OFFLINE") == "1"
+PRIORITY_COLOURS = {"high": "#b2182b", "medium": "#ef8a62", "cost_sensitive": "#7b3294", "low": "#67a9cf",
+                    "not_assessed": "#bdbdbd"}
+PRIORITY_LABELS = {"high": "High priority", "medium": "Medium priority", "cost_sensitive": "Cost-sensitive", "low": "Low priority", "not_assessed": "Not assessed"}
 
 mode = header("National screening")
 
@@ -54,7 +60,11 @@ prio = portfolio(obs[obs["year"] == year], pers, ctx, ov)
 yr = yr.merge(prio[["flare_site_id", "asset_context_inferred", "label_depth_conflict", "archetype",
                     "required_routine_fraction", "priority", "reason"]], on="flare_site_id", how="left")
 
-colour_by = st.radio("Colour sites by", ["Annual persistence", "Verification priority"], horizontal=True)
+mc1, mc2 = st.columns([3, 2])
+colour_by = mc1.radio("Colour sites by", ["Annual persistence", "Verification priority"], horizontal=True)
+offline = mc2.toggle("Offline basemap (no map tiles)", value=OFFLINE_DEFAULT,
+                     help="Use when there is no internet: sites still plot, without the background map.")
+map_style = "white-bg" if offline else "carto-positron"
 yr["size"] = yr["value"].clip(lower=1)
 hover = {"value": ":.1f", "location": True, "asset_context_inferred": True, "persistence": ":.2f",
          "coverage": ":.2f", "priority": True, "candidate_asset": True, "candidate_operator": True,
@@ -62,13 +72,13 @@ hover = {"value": ":.1f", "location": True, "asset_context_inferred": True, "per
 if colour_by == "Annual persistence":
     fig = px.scatter_map(yr, lat="lat", lon="lon", size="size", size_max=28, zoom=6.2, height=560,
                          color="persistence", color_continuous_scale="YlOrRd", range_color=(0, 1),
-                         hover_name="flare_site_id", hover_data=hover, map_style="carto-positron")
+                         hover_name="flare_site_id", hover_data=hover, map_style=map_style)
     fig.update_layout(coloraxis_colorbar_title="Annual<br>persistence")
 else:
     fig = px.scatter_map(yr, lat="lat", lon="lon", size="size", size_max=28, zoom=6.2, height=560,
                          color="priority", color_discrete_map=PRIORITY_COLOURS,
                          category_orders={"priority": list(PRIORITY_COLOURS)},
-                         hover_name="flare_site_id", hover_data=hover, map_style="carto-positron")
+                         hover_name="flare_site_id", hover_data=hover, map_style=map_style)
 low = yr[yr["low_coverage"]]
 if len(low):
     fig.add_scattermap(lat=low["lat"], lon=low["lon"], mode="markers", marker={"color": "#9e9e9e", "size": 9},
@@ -85,21 +95,22 @@ st.caption(
 st.subheader("Verification priority")
 st.info(PRIORITY_NOTE, icon=":material/rule:")
 pv = yr.groupby("priority", as_index=False).agg(sites=("flare_site_id", "size"), volume=("value", "sum"))
-pm = st.columns(4)
-for col, level in zip(pm, ["high", "medium", "low", "not_assessed"]):
+pm = st.columns(5)
+for col, level in zip(pm, LEVELS):
     row = pv[pv["priority"] == level]
     n = int(row["sites"].iloc[0]) if len(row) else 0
     v = float(row["volume"].iloc[0]) if len(row) else 0.0
-    col.metric("Not assessed" if level == "not_assessed" else f"{level.title()} priority", f"{n} sites",
-               f"{v:,.0f} million m³ in {year}", delta_color="off")
-no_arch = yr[(yr["priority"] == "low") & yr["archetype"].isna()]
-for c, g in no_arch.groupby("asset_context_inferred"):
-    st.warning(f"No generic archetype breaks even for **{c.replace('_', ' ')}** sites at the current assumptions, so "
-               f"all {len(g)} of them ({g['value'].sum():,.0f} million m³) show as low priority. This is driven by "
-               "assumed package costs and value, not by the flare data: test it in the archetype table below.",
-               icon=":material/warning:")
+    col.metric(PRIORITY_LABELS[level], f"{n} sites", f"{v:,.0f} million m³ in {year}", delta_color="off")
+cs = yr[yr["priority"] == COST_SENSITIVE]
+for c, g in cs.groupby("asset_context_inferred"):
+    aid = g["archetype"].iloc[0]
+    st.warning(f"**{len(g)} {c.replace('_', ' ')} sites ({g['value'].sum():,.0f} million m³) are cost-sensitive.** No "
+               f"generic package breaks even at its assumed cost, but {aid} would if its all-in capex were at most "
+               f"{archetype_capex_threshold(aid, ov):.1f} MUSD (assumed {archetype_params(aid, ov)['capex']:.1f}). "
+               "For these sites, a cost estimate is worth more than a flare-duty survey.", icon=":material/warning:")
 st.caption(f"High: break-even if at most half of the observed flaring is confirmed routine. Medium: only if more "
-           f"than half is. Low: intermittent, or no generic package breaks even even at 100 % routine. Evidence "
+           f"than half is. Cost-sensitive: no package breaks even at assumed cost, but one would at a capex within "
+           f"30 % below it. Low: intermittent, too small, or no package close to break-even. Evidence "
            f"class: **{evidence_for(ov)}** (generic archetype costs). Asset context is inferred from the World Bank "
            f"label and ETOPO1 depth (> 200 m = deepwater); {int(ctx['label_depth_conflict'].sum())} offshore-labelled "
            "sites sit at or above sea level on the 1.8 km grid and are flagged.")

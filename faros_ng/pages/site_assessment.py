@@ -124,7 +124,7 @@ st.markdown(f"Inferred asset context: **{context}** (World Bank label + ETOPO1 "
             f"{'n/a' if depth is None else f'{abs(depth):.0f} m'}; evidence *inferred*)"
             + (" ⚠️ label/depth conflict on the 1.8 km grid" if conflict else ""))
 lvl = sp["priority"]
-(st.error if lvl == "high" else st.warning if lvl == "medium" else st.info)(
+(st.error if lvl == "high" else st.warning if lvl in ("medium", "cost_sensitive") else st.info)(
     f"**{lvl.replace('_', ' ').title()} verification priority**: {sp['reason']}.")
 arch = archetype_table(ov)
 arch = arch[arch["context"] == context].copy()
@@ -133,6 +133,8 @@ if v is not None and len(arch):
     arch["routine share needed"] = arch["break_even_mmscfd"].map(lambda b: None if pd.isna(b) else b / rate)
 st.dataframe(arch, hide_index=True, use_container_width=True,
              column_config={"break_even_mmscfd": st.column_config.NumberColumn(format="%.2f"),
+                            "capex_threshold_musd": st.column_config.NumberColumn("break-even capex (MUSD)",
+                                                                                  format="%.1f"),
                             "routine share needed": st.column_config.NumberColumn(format="%.2f")})
 st.caption(PRIORITY_NOTE + f" Evidence class: {evidence_for(ov)}. Archetype assumptions are editable on the "
            "National screening page.")

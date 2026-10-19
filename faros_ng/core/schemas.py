@@ -15,8 +15,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .evidence import EvidenceClass, OperatingMode
 from .missingness import Missing
 
-ENGINE_VERSION = "0.3.0"
-ASSUMPTION_VERSION = "AR-2026-10-15c"
+ENGINE_VERSION = "1.0.0"
+ASSUMPTION_VERSION = "AR-2026-10-19"
 
 BANNER = ("Preliminary decision support. Not facility attribution, regulatory accounting, "
           "detailed design or investment approval.")

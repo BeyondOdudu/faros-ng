@@ -17,9 +17,12 @@ import pandas as pd
 
 from ..countries.ng import archetypes as A
 from .confidence import mm3_per_year_to_mmscfd
-from .economics import break_even_flow
+from .economics import break_even_flow, npv_of
 
 HIGH, MEDIUM, LOW, NOT_ASSESSED = "high", "medium", "low", "not_assessed"
+COST_SENSITIVE = "cost_sensitive"
+LEVELS = [HIGH, MEDIUM, COST_SENSITIVE, LOW, NOT_ASSESSED]
+COST_SENSITIVE_MIN_RATIO = 0.7  # break-even capex within 30 % below the assumed capex
 HIGH_MAX_FRACTION = 0.5  # break-even reached if half or less of the observed flaring is routine
 PERSISTENCE_MIN = 0.6
 COVERAGE_MIN = 0.6
@@ -44,6 +47,20 @@ def archetype_break_even(archetype_id: str, overrides: Overrides = ()) -> float 
     return break_even_flow(archetype_params(archetype_id, overrides), hi_factor=10.0)
 
 
+def fill_flow(archetype_id: str, overrides: Overrides = ()) -> float:
+    """Routine flow (MMscfd) that fills the package: the most it can usefully capture, divided by capture."""
+    p = archetype_params(archetype_id, overrides)
+    return min(p["fgr_capacity"], p["demand"] / p["conditioning_efficiency"]) / p["capture_efficiency"]
+
+
+@lru_cache(maxsize=256)
+def archetype_capex_threshold(archetype_id: str, overrides: Overrides = ()) -> float:
+    """Highest all-in capex (MUSD) at which the package breaks even when fully used. NPV is linear in capex."""
+    p = archetype_params(archetype_id, overrides)
+    full = {**p, "q_routine": fill_flow(archetype_id, overrides) * 1.5}
+    return p["capex"] + npv_of(full)
+
+
 def evidence_for(overrides: Overrides) -> str:
     return "scenario" if overrides else A.EVIDENCE
 
@@ -62,7 +79,7 @@ def best_archetype(context: str, overrides: Overrides = ()) -> tuple[str | None,
 
 def site_priority(volume_mm3: float | None, persistence: float | None, coverage: float, context: str,
                   overrides: Overrides = ()) -> dict:
-    out = {"archetype": None, "break_even_mmscfd": None, "rate_mmscfd": None,
+    out = {"archetype": None, "break_even_mmscfd": None, "rate_mmscfd": None, "capex_threshold_musd": None,
            "required_routine_fraction": None, "priority": NOT_ASSESSED, "reason": "",
            "evidence": evidence_for(overrides)}
     if context not in {"deepwater", "shallow_water", "onshore"}:
@@ -78,6 +95,25 @@ def site_priority(volume_mm3: float | None, persistence: float | None, coverage:
     rate = mm3_per_year_to_mmscfd(float(volume_mm3))
     out.update(archetype=aid, break_even_mmscfd=be, rate_mmscfd=rate)
     if aid is None:
+        # No archetype breaks even at assumed costs. If one would at a capex within 30 % of the assumption, and
+        # the site could fill it, the verdict hinges on package cost rather than on the flare: say so.
+        best = None
+        for cid, (ctx, _, _) in A.ARCHETYPES.items():
+            if ctx != context:
+                continue
+            thr, capex = archetype_capex_threshold(cid, overrides), archetype_params(cid, overrides)["capex"]
+            if best is None or thr / capex > best[1] / best[2]:
+                best = (cid, thr, capex)
+        persistent = persistence is not None and not pd.isna(persistence) and persistence >= PERSISTENCE_MIN
+        if best and best[1] > 0 and best[1] / best[2] >= COST_SENSITIVE_MIN_RATIO and persistent:
+            cid, thr, capex = best
+            need = fill_flow(cid, overrides)
+            out.update(archetype=cid, capex_threshold_musd=thr, required_routine_fraction=need / rate)
+            if rate >= need:
+                out["priority"] = COST_SENSITIVE
+                out["reason"] = (f"no generic package breaks even at assumed cost, but {cid} would if its all-in "
+                                 f"capex is at most {thr:.1f} MUSD (assumed {capex:.1f}): verify cost before duty")
+                return out
         out["priority"], out["reason"] = LOW, "no generic archetype reaches break-even in this context"
         return out
     frac = be / rate if rate > 0 else None
@@ -117,5 +153,6 @@ def archetype_table(overrides: Overrides = ()) -> pd.DataFrame:
                      "capacity_mmscfd": p["fgr_capacity"], "demand_mmscfd": p["demand"], "capex_musd": p["capex"],
                      "opex_musd_yr": p["opex"], "fuel_value_usd_mmbtu": p["fuel_value"],
                      "break_even_mmscfd": archetype_break_even(aid, overrides),
+                     "capex_threshold_musd": archetype_capex_threshold(aid, overrides),
                      "evidence": "scenario" if any(o[0] == aid for o in overrides) else A.EVIDENCE})
     return pd.DataFrame(rows)
