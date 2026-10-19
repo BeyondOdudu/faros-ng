@@ -25,6 +25,6 @@ runs from this tag.
 ## Known open items at freeze
 
 * VIIRS Nightfire nightly data: licence pending (adapter built, gated off).
-* SPE note: author affiliation line to be confirmed.
+* SPE note affiliation: confirmed (Department of Petroleum and Gas Engineering, University of Lagos) in v1.0.1.
 * Shallow-water tie-in cost: no public benchmark. It is shown as a break-even threshold (18.1 vs 20 MUSD), not
   hidden.

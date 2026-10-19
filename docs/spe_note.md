@@ -1,6 +1,6 @@
 # FAROS-NG: Evidence-Aware Screening of Flare-Gas Recovery Opportunities in Nigeria from Public Satellite Intelligence
 
-**Oduduabasi Uwah**
+**Oduduabasi Uwah**, Department of Petroleum and Gas Engineering, University of Lagos
 
 *Draft note in SPE paper format, October 2026. Figures reproduce with `python -m scripts.note_figures`
 (engine 1.0.0, assumption register AR-2026-10-19, tag v1.0.0).*
