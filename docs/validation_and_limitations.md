@@ -45,6 +45,9 @@ Author: Oduduabasi Uwah.
 * Economics are screening level (±40-50 %). The stress cases have no assigned probabilities.
 * D-01 is synthetic and is not calibrated to any real facility.
 * Archetype costs are generic assumptions. Shallow-water priority in particular depends on them.
+* The high-priority count depends on one unsourced value. 71 of the 76 high-priority sites (2025) qualify through
+  the small onshore CNG archetype at an assumed USD 7/MMBtu. The count holds down to USD 5/MMBtu (70 sites, 64 %
+  of volume) and falls to 5 sites (7 %) below that. It ranks where to verify first; it is not recoverable gas.
 * Neighbouring labels show which fields' flares sit nearby, not which facility a flare serves.
 * Gas-to-power uses the NMDPRA 2026 domestic base price taken from secondary summaries of the circular.
 * In all demo cases routine flow already fills the destination, so the maintenance scenario adds nothing.

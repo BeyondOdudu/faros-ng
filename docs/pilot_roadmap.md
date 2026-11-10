@@ -19,6 +19,12 @@ and give an independent check of reported flaring against public satellite estim
 | 31-60 | Sanitized operator review of the 2-3 candidates | Flare-duty split, metered routine flow, safety-design confirmations, destination constraints | Gate outcomes, route screen, admitted routes, or a justified refusal | Refusals closed out, or routes admitted |
 | 61-90 | Scenario economics and value of information for admitted routes | Cost estimates (Class 5/4), fuel or netback value basis | Screening economics, decision thresholds, verification priorities, exportable reports with run_id | Fund verification only where it can change the decision |
 
+## Before a paid pilot
+
+Commercial use needs commercial data licences. The Earth Engine project used for this build is registered for
+noncommercial use, and the VIIRS Nightfire licence applied for is academic. Days 0-15 therefore include putting
+commercial licences in place and confirming the terms of every data source.
+
 ## What success looks like
 
 * Every result traces to a run_id (datasets, inputs, assumption and engine versions).

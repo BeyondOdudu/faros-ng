@@ -68,6 +68,10 @@ elif step == VERIFY:
                "an economic result for any site. Cost-sensitive: shallow-water sites big enough to fill a tie-in that would "
                f"break even at {archetype_capex_threshold('SW-TIE'):.1f} MUSD all-in capex, against "
                f"{archetype_params('SW-TIE')['capex']:.0f} MUSD assumed.")
+    st.caption("This is a shortlist of where to verify first, not recoverable gas. Most high-priority sites are "
+               "onshore and qualify through the small CNG archetype (G-04). Its gas value, USD "
+               f"{archetype_params('ON-CNG-S')['fuel_value']:.0f}/MMBtu, is a scenario assumption with no quoted "
+               "source, and the high-priority count is sensitive to it.")
 elif step == MODES:
     a, b = st.columns(2)
     with a:

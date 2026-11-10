@@ -114,6 +114,12 @@ st.caption(f"High: break-even if at most half of the observed flaring is confirm
            f"class: **{evidence_for(ov)}** (generic archetype costs). Asset context is inferred from the World Bank "
            f"label and ETOPO1 depth (> 200 m = deepwater); {int(ctx['label_depth_conflict'].sum())} offshore-labelled "
            "sites sit at or above sea level on the 1.8 km grid and are flagged.")
+st.caption("High priority is a shortlist of where to verify first, not recoverable gas. At the register defaults, "
+           "most high-priority sites are onshore and qualify through the small CNG archetype (G-04). Its gas "
+           f"value, currently USD {archetype_params('ON-CNG-S', ov)['fuel_value']:.1f}/MMBtu, is a scenario "
+           "assumption with no quoted "
+           "source, and the high-priority count is sensitive to it: lower it in the editor below to see the "
+           "ranking move.")
 with st.expander("Archetype assumptions (edit to test sensitivity)"):
     archetype_editor()
     st.caption("Defaults are register values G-01 to G-04 (assumed). Any edit makes the priority evidence "

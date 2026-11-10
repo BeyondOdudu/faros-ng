@@ -51,6 +51,12 @@ an edited archetype becomes `scenario` and the edit is logged.
 | G-03 | ON-G2P: LP FGR + gas-to-power | onshore | 3.8 / 3.0 | 14.0 | 1.1 | 2.18 (NMDPRA 2026 domestic base price, retrieved) | not reached |
 | G-04 | ON-CNG-S: small skid CNG (diesel displacement) | onshore | 0.6 / 0.5 | 3.5 | 0.35 | 7.0 | 0.41 MMscfd |
 
+**G-04 drives the national headline.** Its gas value (USD 7/MMBtu) is a scenario with no quoted source, and 71 of
+the 76 high-priority sites in 2025 qualify through it. The ranking holds down to USD 5/MMBtu (70 sites, 64 % of
+volume). Below that the package no longer breaks even and high priority falls to 5 sites (7 % of volume). The
+headline is a verification shortlist, not recoverable gas: one generic package at each of the 76 sites would deliver about
+12 % of the flaring observed there (48 of 413 MMscfd). A sourced CNG price is an open item.
+
 Priority rules (P-01): **high** if break-even needs at most 50 % of the site's observed annual-average flaring to
 be routine; **medium** for 50-100 %; **cost-sensitive** if no archetype breaks even at its assumed cost but one
 would at an all-in capex at least 70 % of the assumption, and the site is persistent and large enough to fill that

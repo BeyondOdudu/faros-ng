@@ -40,7 +40,7 @@ The browser opens at http://localhost:8501. Press F11 for full screen and set th
 | # | Where | Say | Check on screen |
 |---|---|---|---|
 | 1 | Presentation mode · 1 The question | Satellites show where flaring is, not what it is | 476 sites, 259 detected in 2025, 6.60 bcm |
-| 2 | Presentation mode · 2 Where to verify | Public data can rank *where to verify*, not *what to build* | High 76 sites (65 %), medium 19 (3 %), cost-sensitive 10 (22 %), low 154 (11 %) |
+| 2 | Presentation mode · 2 Where to verify | Public data can rank *where to verify*, not *what to build*. Say the assumption out loud: most high-priority sites qualify through a small CNG package valued at an assumed USD 7/MMBtu | High 76 sites (65 %), medium 19 (3 %), cost-sensitive 10 (22 %), low 154 (11 %) |
 | 3 | National screening, colour by Verification priority | The map is a verification plan, not an investment list | Cost-sensitive warning: tie-in breaks even at 18.1 vs 20 MUSD |
 | 4 | Site assessment, largest site | One lineage caps confidence at 2. Attribution is indicative and the alternatives are listed | Lineage panel: 1 independent lineage, alternatives by distance |
 | 5 | Presentation mode · 3 Same asset, two modes | Same asset, two answers. The refusal is the correct public result | Public view: "Economics blocked; these 3 confirmations are required" |
@@ -75,6 +75,7 @@ The browser opens at http://localhost:8501. Press F11 for full screen and set th
   of cells have a valid retrieval in the wet season. It cannot attribute methane to a facility.
 * **Do carbon credits or avoided penalties improve the case?** They are deliberately excluded. Value comes only
   from recovered gas sent to a verified destination.
+* **What does "76 high-priority sites, 65 % of volume" rest on?** It is a shortlist of where to verify first, not recoverable gas. 71 of the 76 sites qualify through the small onshore CNG archetype (G-04), whose gas value of USD 7/MMBtu is a scenario assumption with no quoted source. The ranking holds down to USD 5/MMBtu (70 sites, 64 % of volume). Below that the CNG package no longer breaks even and high priority falls to 5 sites (7 % of volume). One generic package at each of the 76 sites would deliver about 12 % of the flaring observed there (48 of 413 MMscfd). The value can be changed live in the archetype editor on National screening.
 * **Where do the costs come from?** They are register assumptions, editable in the app. Where a result depends on
   cost (shallow water), FAROS shows the break-even capex instead of hiding the assumption.
 * **Why does gas-to-power fail?** At the regulated 2026 domestic base price (USD 2.18/MMBtu), a generic package

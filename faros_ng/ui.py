@@ -58,6 +58,9 @@ def footer() -> None:
         f"FAROS-NG v{ENGINE_VERSION} &middot; {SUBTITLE} &middot; Built by Oduduabasi Uwah.",
         "Flare data: World Bank Global Gas Flaring Tracker, 23 June 2026 release (site-level 2012-2025), "
         "GFMR / Payne Institute EOG.",
+        "Other data: Copernicus Sentinel-5P TROPOMI methane and ECMWF ERA5 wind (contains modified Copernicus "
+        "Sentinel data and Copernicus Climate Change Service information, 2025-2026) through Google Earth "
+        "Engine; NOAA ETOPO1 relief (Amante and Eakins 2009); NMDPRA 2026 gas prices from a secondary summary.",
         BANNER,
     ]
     if VNF_IN_USE:

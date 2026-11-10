@@ -47,6 +47,12 @@ onshore; from the tracker label and ETOPO1 depth) to break even. High, medium an
 flare-duty survey is worth paying for. Archetype costs are register assumptions and can be edited in the app. This
 is never an economic result for a public site.
 
+The 2025 headline (76 high-priority sites carrying 65 % of flare volume) is a shortlist of where to verify first,
+not recoverable gas. 71 of the 76 sites qualify through the small onshore CNG archetype (G-04), whose gas value of
+USD 7/MMBtu is a scenario assumption with no quoted source. The ranking holds down to USD 5/MMBtu (70 sites, 64 %
+of volume). Below that the CNG package no longer breaks even and high priority falls to 5 sites (7 % of volume).
+One generic package at each of the 76 sites would deliver about 12 % of the flaring observed there.
+
 ## Reporting reconciliation (NUPRC readiness)
 
 Operators can upload reported annual flare volumes per de-identified reporting unit, linked to public flare site
@@ -116,6 +122,12 @@ of datasets, inputs, assumption version and engine version.
   <https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data>
 * **Copernicus Sentinel-5P TROPOMI** CH4 (`COPERNICUS/S5P/OFFL/L3_CH4`) and **ECMWF ERA5** 10 m wind
   (`ECMWF/ERA5/HOURLY`) through Google Earth Engine (noncommercial project). Used as regional context only.
+* **NOAA ETOPO1** 1 arc-minute global relief model (`NOAA/NGDC/ETOPO1` through Google Earth Engine), used only to
+  infer asset context (onshore, shallow water, deepwater). Amante and Eakins (2009), NOAA Technical Memorandum
+  NESDIS NGDC-24, <https://doi.org/10.7289/V5C8276M>.
+* **NMDPRA 2026 domestic base price and wholesale gas prices** (effective 1 April 2026), used as dated price
+  references. Taken from a secondary summary, <https://www.mondaq.com/nigeria/oil-gas-electricity/1769114/>, and
+  to be confirmed against the NMDPRA circular.
 * **VIIRS Nightfire (VNF)**: deferred until the EOG academic licence is approved. When VNF data is used, this
   notice applies to the README, the app footer and every derived product:
   *This product was made utilizing VIIRS Nightfire (VNF) nightly data produced by the Earth Observation Group,

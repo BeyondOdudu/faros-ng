@@ -32,6 +32,10 @@ c2.markdown("**Gas-commercialisation bidders**  \nPre-screen flare sites before 
 c3.markdown("**Lenders and co-venturers**  \nAn independent, auditable screen of claimed recovery volumes, with "
             "explicit evidence classes and refusal conditions.")
 
+st.caption("Selling FAROS would need commercial data licences. The Earth Engine project used here is registered "
+           "for noncommercial use, and the VIIRS Nightfire licence applied for is academic. A paid pilot would "
+           "start by putting commercial licences in place and confirming the terms of every data source.")
+
 st.subheader("90-day operator pilot")
 st.markdown("""
 | Days | Work | Operator provides | Output |
