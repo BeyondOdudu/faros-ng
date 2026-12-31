@@ -1,0 +1,15 @@
+FAROS-NG: Flare Analytics and Recovery Opportunity Screening, Nigeria
+Copyright 2026 Oduduabasi Uwah
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+The Apache License covers the FAROS-NG source code and documentation. It does not cover third-party data, which
+stays under its provider's terms. The files in faros_ng/data/snapshots/, and any output computed from them, include
+or are derived from:
+
+* World Bank Global Gas Flaring Tracker, 2026 release. Flare gas volumes: NOAA, the Payne Institute at the
+  Colorado School of Mines, World Bank/GFMR. The Nigeria extracts are filtered and reformatted from the original.
+* Contains modified Copernicus Sentinel data 2025-2026 (Sentinel-5P TROPOMI CH4), processed in Google Earth Engine.
+* Contains modified Copernicus Climate Change Service information 2025-2026 (ECMWF ERA5 10 m wind), processed in
+  Google Earth Engine. Neither the European Commission nor ECMWF is responsible for any use made of it.
+* NOAA ETOPO1 1 arc-minute global relief model (Amante and Eakins 2009), https://doi.org/10.7289/V5C8276M.

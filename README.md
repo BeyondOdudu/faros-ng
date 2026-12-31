@@ -145,5 +145,12 @@ of datasets, inputs, assumption version and engine version.
 
 ## Licence and confidentiality
 
-This is a private repository. It contains no real operator data, coordinates of non-public facilities, flare-header
-conditions or gas compositions. © 2026 Oduduabasi Uwah.
+© 2026 Oduduabasi Uwah. The FAROS-NG source code and documentation are licensed under the
+[Apache License 2.0](LICENSE). Keep the [NOTICE](NOTICE) file with any copy you redistribute.
+
+The licence does not cover third-party data, which stays under its provider's terms. The World Bank page for the
+2026 site-level flare volumes names no licence, so check the World Bank's terms before you reuse the Nigeria
+extracts in `faros_ng/data/snapshots/`, above all for commercial work.
+
+This repository contains no real operator data, coordinates of non-public facilities, flare-header conditions or
+gas compositions. Please keep it that way in issues and pull requests.
